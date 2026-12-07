@@ -1,0 +1,18 @@
+{% load site_tags %}
+<section class="page-hero">
+  <div class="container page-hero-inner{% if page.homi_pose == 'none' and not page.homi_image %} no-homi{% endif %}">
+    <div class="page-hero-text">
+      {% if page.hero_kicker %}<p class="kicker">{{ page.hero_kicker }}</p>{% endif %}
+      <h1 class="page-title">{{ title|default:page.hero_title|default:page.menu_label }}</h1>
+      {% if text %}<p class="lead">{{ text }}</p>{% elif page.hero_text %}<div class="lead">{{ page.hero_text|safe }}</div>{% endif %}
+    </div>
+    {% if page.homi_pose != 'none' or page.homi_image %}
+      {% with bubble_text=bubble|default:page.homi_bubble %}
+      <div class="homi-spot homi-spot-sm">
+        {% if bubble_text %}<p class="bubble">{{ bubble_text }}</p>{% endif %}
+        <img class="homi" src="{% homi_src page.homi_pose page.homi_image %}" alt="" width="220" height="240">
+      </div>
+      {% endwith %}
+    {% endif %}
+  </div>
+</section>

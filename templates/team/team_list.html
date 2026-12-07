@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load site_tags thumbnail %}
+{% block content %}
+  {% include "partials/page_hero.html" %}
+  <section class="section section-flush-top">
+    <div class="container">
+      <ul class="team-grid">
+        {% for m in members %}
+          <li class="card team-card">
+            <div class="team-photo">
+              {% if m.photo %}
+                {% thumbnail m.photo "480x480" crop="center" as im %}<img src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}" alt="{{ m.full_name }}" loading="lazy">{% endthumbnail %}
+              {% else %}
+                <span class="team-initials" aria-hidden="true">{{ m.initials }}</span>
+              {% endif %}
+            </div>
+            <div class="team-body">
+              <h2 class="team-name">{{ m.full_name }}</h2>
+              <p class="team-title">{{ m.title }}</p>
+              {% if m.region %}<p class="team-region">{% icon "map-pin" %}{{ m.region }}</p>{% endif %}
+              <div class="team-actions">
+                {% if m.phone %}<a class="icon-btn" href="{{ m.phone|tel }}" aria-label="{{ m.full_name }} – ara">{% icon "phone" %}</a>{% endif %}
+                {% if m.whatsapp %}<a class="icon-btn is-wa" href="{% whatsapp m.whatsapp 'Merhaba '|add:m.full_name|add:', Homerum sitesinden ulaşıyorum.' %}" target="_blank" rel="noopener" aria-label="{{ m.full_name }} – WhatsApp">{% icon "whatsapp" %}</a>{% endif %}
+                {% if m.email %}<a class="icon-btn" href="mailto:{{ m.email }}" aria-label="{{ m.full_name }} – e-posta">{% icon "mail" %}</a>{% endif %}
+              </div>
+            </div>
+          </li>
+        {% empty %}
+          <li class="card empty-card"><p>Ekibimiz yakında burada.</p></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

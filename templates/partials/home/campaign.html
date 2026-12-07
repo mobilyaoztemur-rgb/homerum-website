@@ -1,0 +1,17 @@
+{% load site_tags %}
+{% for c in campaigns %}
+<section class="campaign campaign-{{ c.style }}">
+  <div class="container campaign-inner">
+    <div class="campaign-text">
+      {% if c.kicker %}<p class="campaign-kicker">{% icon "megaphone" %}{{ c.kicker }}</p>{% endif %}
+      <h2 class="campaign-title">{{ c.title }}</h2>
+      {% if c.text %}<p class="campaign-desc">{{ c.text }}</p>{% endif %}
+      {% if c.end_date %}<p class="campaign-date">{% icon "clock" %}Son gün: {{ c.end_date|date:"j F Y" }}</p>{% endif %}
+      {% if c.button_text %}
+        <a class="btn btn-paper btn-lg" href="{% if c.button_url %}{{ c.button_url }}{% else %}{% campaign_whatsapp site c %}{% endif %}"{% if not c.button_url %} target="_blank" rel="noopener"{% endif %}>{{ c.button_text }}</a>
+      {% endif %}
+    </div>
+    {% if c.image %}<img class="campaign-img" src="{{ c.image.url }}" alt="" loading="lazy">{% else %}<img class="campaign-img campaign-homi" src="{% homi_src 'oturan' %}" alt="" loading="lazy" width="260" height="243">{% endif %}
+  </div>
+</section>
+{% endfor %}

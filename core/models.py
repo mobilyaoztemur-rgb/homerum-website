@@ -1,0 +1,329 @@
+from django.core.validators import RegexValidator
+from django.db import models
+from django.urls import NoReverseMatch, reverse
+
+from .images import OptimizedImagesMixin
+
+ICON_CHOICES = [
+    ("home", "Ev"),
+    ("box", "Kutu / Ürün yelpazesi"),
+    ("tag", "Etiket / Fiyat"),
+    ("truck", "Kamyon / Teslimat"),
+    ("megaphone", "Megafon / Kampanya"),
+    ("star", "Yıldız"),
+    ("heart", "Kalp"),
+    ("shield", "Kalkan / Güven"),
+    ("users", "Ekip"),
+    ("map", "Harita"),
+    ("clock", "Saat"),
+    ("gift", "Hediye"),
+    ("sparkle", "Parıltı"),
+    ("handshake", "Anlaşma"),
+]
+
+BACKGROUND_CHOICES = [
+    ("cream", "Krem"),
+    ("white", "Beyaz"),
+    ("black", "Siyah"),
+    ("orange", "Turuncu"),
+    ("gold", "Altın"),
+]
+
+HOMI_POSE_CHOICES = [
+    ("ayakta", "Ayakta"),
+    ("oturan", "Oturan"),
+    ("none", "Homi gösterme"),
+]
+
+hex_color = RegexValidator(r"^#[0-9A-Fa-f]{6}$", "Renk #RRGGBB biçiminde olmalı (ör. #C9450F).")
+digits_only = RegexValidator(r"^\d{8,15}$", "Yalnızca rakam girin, ülke koduyla (ör. 905331234567).")
+
+
+class SingletonModel(models.Model):
+    """Tek kayıtlı ayar modelleri için temel sınıf."""
+
+    class Meta:
+        abstract = True
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        return (0, {})
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+
+class SiteSettings(OptimizedImagesMixin, SingletonModel):
+    # Marka
+    site_name = models.CharField("Site adı", max_length=80, default="Homerum")
+    slogan = models.CharField("Slogan", max_length=120, default="Eviniz için her şey Homi'de!")
+    logo = models.ImageField("Logo", upload_to="site/", blank=True, help_text="Boş bırakılırsa varsayılan logo kullanılır.")
+    logo_footer = models.ImageField("Alt bilgi logosu (koyu zemin)", upload_to="site/", blank=True)
+    favicon = models.ImageField("Sekme ikonu (favicon)", upload_to="site/", blank=True, help_text="Kare PNG, en az 64×64.")
+
+    # Renkler
+    color_cream = models.CharField("Krem (zemin)", max_length=7, default="#F3EEE4", validators=[hex_color])
+    color_black = models.CharField("Siyah (ana renk)", max_length=7, default="#161412", validators=[hex_color])
+    color_orange = models.CharField("Turuncu (vurgu)", max_length=7, default="#C9450F", validators=[hex_color])
+    color_white = models.CharField("Beyaz (kartlar)", max_length=7, default="#FFFFFF", validators=[hex_color])
+    color_gold = models.CharField("Altın (özel)", max_length=7, default="#D9B04A", validators=[hex_color])
+
+    # İletişim
+    phone = models.CharField("Telefon (görünen)", max_length=40, blank=True, default="+90 533 000 00 00")
+    whatsapp = models.CharField("WhatsApp numarası", max_length=15, blank=True, default="905330000000", validators=[digits_only])
+    whatsapp_message = models.CharField(
+        "WhatsApp hazır mesajı", max_length=200, blank=True, default="Merhaba Homerum, bilgi almak istiyorum."
+    )
+    price_message = models.CharField(
+        "\"Fiyat Sor\" mesaj şablonu",
+        max_length=200,
+        default="Merhaba, {urun} ({kod}) için fiyat almak istiyorum.",
+        help_text="{urun} ürün adıyla, {kod} ürün koduyla değiştirilir.",
+    )
+    email = models.EmailField("E-posta", blank=True, default="info@homerum.com")
+    instagram = models.CharField("Instagram kullanıcı adı", max_length=60, blank=True, default="homerum", help_text="@ olmadan yazın.")
+    facebook_url = models.URLField("Facebook adresi", blank=True)
+    address = models.TextField("Açık adres", blank=True, default="[Depo / mağaza adresi]")
+    latitude = models.DecimalField("Enlem", max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField("Boylam", max_digits=9, decimal_places=6, null=True, blank=True)
+    maps_url = models.URLField(
+        "Google Haritalar bağlantısı", blank=True, help_text="İşletme profilinizin paylaşım bağlantısı. Boşsa koordinatlar kullanılır."
+    )
+    working_hours = models.TextField("Çalışma saatleri", blank=True, default="Hafta içi 08:30 – 18:00\nCumartesi 09:00 – 14:00")
+    show_whatsapp_button = models.BooleanField("Sağ altta WhatsApp butonu göster", default=True)
+
+    # Alt bilgi
+    footer_text = models.TextField("Alt bilgi açıklaması", blank=True, default="Ev gereçlerinde toptan tedarik ortağınız.")
+    copyright_text = models.CharField("Telif yazısı", max_length=160, default="Homerum Wholesale Housewares. Tüm hakları saklıdır.")
+
+    # Bayi formu
+    dealer_success_title = models.CharField("Başvuru sonrası başlık", max_length=120, default="Teşekkürler!")
+    dealer_success_message = models.TextField(
+        "Başvuru sonrası mesaj", default="Homi başvurunuzu aldı, en kısa sürede sizi arayacağız."
+    )
+    notify_emails = models.CharField(
+        "Bildirim e-postaları",
+        max_length=500,
+        blank=True,
+        help_text="Yeni bayi başvurusu bu adreslere gönderilir. Birden fazlaysa virgülle ayırın.",
+    )
+    kvkk_consent_text = models.CharField(
+        "Onay kutusu metni",
+        max_length=255,
+        default="Kişisel verilerimin başvurumun değerlendirilmesi için işlenmesini kabul ediyorum.",
+    )
+
+    # SEO ve ölçüm
+    default_meta_description = models.CharField(
+        "Varsayılan açıklama (SEO)",
+        max_length=300,
+        default="Homerum: ortam kokuları, mutfak, banyo, dekorasyon, küllük ve çakmak gruplarında toptan ev gereçleri.",
+    )
+    og_image = models.ImageField("Paylaşım görseli", upload_to="site/", blank=True, help_text="Sosyal medyada paylaşılınca çıkan görsel (1200×630).")
+    ga_measurement_id = models.CharField("Google Analytics ölçüm kimliği", max_length=30, blank=True, help_text="Örn. G-XXXXXXX")
+    google_site_verification = models.CharField("Google Search Console doğrulama kodu", max_length=120, blank=True)
+    head_extra = models.TextField(
+        "Ek <head> kodu", blank=True, help_text="Uzman kullanım: doğrulama etiketleri vb. Yalnızca güvendiğiniz kodu ekleyin."
+    )
+
+    # Çerez bildirimi
+    cookie_banner_enabled = models.BooleanField("Çerez bildirimi göster", default=True)
+    cookie_banner_text = models.CharField(
+        "Çerez bildirimi metni",
+        max_length=300,
+        default="Sitemizi geliştirmek için çerezler kullanıyoruz. Ayrıntılar için Çerez Politikası'na göz atabilirsiniz.",
+    )
+
+    # Bakım modu
+    maintenance_mode = models.BooleanField(
+        "Bakım modu", default=False, help_text="Açıkken ziyaretçiler bakım sayfası görür; panele giriş yapmış yöneticiler siteyi görmeye devam eder."
+    )
+    maintenance_message = models.TextField("Bakım mesajı", default="Homi sitemizi yeniliyor. Çok yakında buradayız!")
+
+    class Meta:
+        verbose_name = "Genel site ayarları"
+        verbose_name_plural = "Genel site ayarları"
+
+    def __str__(self):
+        return "Genel site ayarları"
+
+    @property
+    def notify_email_list(self):
+        return [e.strip() for e in self.notify_emails.split(",") if e.strip()]
+
+
+class Page(OptimizedImagesMixin, models.Model):
+    KEY_CHOICES = [
+        ("home", "Anasayfa"),
+        ("products", "Ürünler"),
+        ("about", "Hakkında"),
+        ("team", "Kadromuz"),
+        ("contact", "İletişim"),
+        ("dealer", "Bayimiz Olun"),
+        ("kvkk", "KVKK Aydınlatma Metni"),
+        ("cookies", "Çerez Politikası"),
+    ]
+    URL_NAMES = {
+        "home": "core:home",
+        "products": "catalog:groups",
+        "about": "core:about",
+        "team": "team:list",
+        "contact": "core:contact",
+        "dealer": "dealers:apply",
+        "kvkk": "core:kvkk",
+        "cookies": "core:cookies",
+    }
+
+    key = models.CharField("Sayfa", max_length=20, choices=KEY_CHOICES, unique=True)
+    menu_label = models.CharField("Menü adı", max_length=40)
+    show_in_menu = models.BooleanField("Üst menüde göster", default=True)
+    show_in_footer = models.BooleanField("Alt bilgide göster", default=True)
+    menu_order = models.PositiveIntegerField("Sıra", default=0)
+
+    hero_kicker = models.CharField("Üst küçük başlık", max_length=80, blank=True)
+    hero_title = models.CharField("Sayfa başlığı", max_length=160, blank=True)
+    hero_text = models.TextField("Giriş metni", blank=True)
+    homi_pose = models.CharField("Homi pozu", max_length=10, choices=HOMI_POSE_CHOICES, default="ayakta")
+    homi_image = models.ImageField("Özel Homi görseli", upload_to="homi/", blank=True, help_text="Doluysa seçili pozun yerine kullanılır.")
+    homi_bubble = models.CharField("Homi konuşma balonu", max_length=200, blank=True)
+
+    body = models.TextField("Sayfa içeriği", blank=True, help_text="Hakkında hikâyesi veya yasal metinler gibi serbest içerik.")
+    extra_title = models.CharField("Ek bölüm başlığı", max_length=160, blank=True)
+    extra_body = models.TextField("Ek bölüm içeriği", blank=True, help_text="Ör. Hakkında sayfasında Homi'nin hikâyesi.")
+
+    seo_title = models.CharField("SEO başlığı", max_length=70, blank=True, help_text="Google'da görünen başlık (en fazla ~60 karakter).")
+    meta_description = models.CharField("SEO açıklaması", max_length=170, blank=True, help_text="Google'da görünen açıklama (~155 karakter).")
+    og_image = models.ImageField("Paylaşım görseli", upload_to="seo/", blank=True)
+    updated_at = models.DateTimeField("Güncellendi", auto_now=True)
+
+    class Meta:
+        verbose_name = "Sayfa"
+        verbose_name_plural = "Sayfalar & SEO"
+        ordering = ["menu_order", "id"]
+
+    def __str__(self):
+        return self.get_key_display()
+
+    def get_absolute_url(self):
+        try:
+            return reverse(self.URL_NAMES[self.key])
+        except (KeyError, NoReverseMatch):
+            return "/"
+
+
+class HomeSection(OptimizedImagesMixin, models.Model):
+    KEY_CHOICES = [
+        ("hero", "Karşılama (Hero)"),
+        ("groups", "Ürün Grupları"),
+        ("campaign", "Kampanya Bandı"),
+        ("family", "Homi Ailesi"),
+        ("why", "Neden Homerum?"),
+        ("stats", "Rakamlarla Homerum"),
+        ("dealer_cta", "Bayilik Çağrısı"),
+        ("instagram", "Instagram"),
+    ]
+
+    key = models.CharField("Bölüm", max_length=20, choices=KEY_CHOICES, unique=True)
+    is_active = models.BooleanField("Yayında", default=True)
+    order = models.PositiveIntegerField("Sıra", default=0, db_index=True)
+    background = models.CharField("Arka plan", max_length=10, choices=BACKGROUND_CHOICES, default="cream")
+    kicker = models.CharField("Üst küçük başlık", max_length=80, blank=True)
+    title = models.CharField("Başlık", max_length=160, blank=True)
+    subtitle = models.TextField("Alt metin", blank=True)
+    button_text = models.CharField("1. buton yazısı", max_length=40, blank=True)
+    button_url = models.CharField("1. buton bağlantısı", max_length=200, blank=True, help_text="Ör. /urunler/ veya tam adres")
+    button2_text = models.CharField("2. buton yazısı", max_length=40, blank=True)
+    button2_url = models.CharField("2. buton bağlantısı", max_length=200, blank=True)
+    image = models.ImageField("Görsel", upload_to="home/", blank=True, help_text="Karşılama bölümünde Homi yerine kullanılabilir.")
+    homi_bubble = models.CharField("Homi konuşma balonu", max_length=200, blank=True)
+    item_limit = models.PositiveIntegerField("Gösterilecek öğe sayısı", default=8, help_text="Kart listeleyen bölümler için.")
+
+    class Meta:
+        verbose_name = "Anasayfa bölümü"
+        verbose_name_plural = "Anasayfa bölümleri"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.get_key_display()
+
+
+class InfoCard(models.Model):
+    PLACEMENT_CHOICES = [
+        ("why", "Anasayfa · Neden Homerum?"),
+        ("values", "Hakkında · Değerlerimiz"),
+    ]
+
+    placement = models.CharField("Nerede", max_length=10, choices=PLACEMENT_CHOICES, default="why")
+    icon = models.CharField("İkon", max_length=20, choices=ICON_CHOICES, default="home")
+    title = models.CharField("Başlık", max_length=80)
+    text = models.CharField("Kısa metin", max_length=240, blank=True)
+    is_active = models.BooleanField("Yayında", default=True)
+    order = models.PositiveIntegerField("Sıra", default=0, db_index=True)
+
+    class Meta:
+        verbose_name = "Bilgi kartı"
+        verbose_name_plural = "Bilgi kartları"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
+
+
+class Stat(models.Model):
+    value = models.CharField("Rakam", max_length=20, help_text="Ör. 500, 2.000, 15")
+    suffix = models.CharField("Ek", max_length=10, blank=True, help_text="Ör. +, %, bin")
+    label = models.CharField("Açıklama", max_length=80)
+    is_active = models.BooleanField("Yayında", default=True)
+    order = models.PositiveIntegerField("Sıra", default=0, db_index=True)
+
+    class Meta:
+        verbose_name = "Rakam"
+        verbose_name_plural = "Rakamlarla Homerum"
+        ordering = ["order"]
+
+    def __str__(self):
+        return f"{self.value}{self.suffix} {self.label}"
+
+
+class HomiCharacter(OptimizedImagesMixin, models.Model):
+    image_max_size = 900
+
+    name = models.CharField("Ad", max_length=40)
+    role = models.CharField("Kim?", max_length=80, blank=True, help_text="Ör. Ortam kokularının bekçisi")
+    description = models.TextField("Hikâyesi", blank=True)
+    image = models.ImageField("Görsel", upload_to="homi-ailesi/", blank=True)
+    color = models.CharField("Kart rengi", max_length=7, default="#C9450F", validators=[hex_color])
+    stars_needed = models.PositiveIntegerField("Gereken yıldız", null=True, blank=True, help_text="Kupon sistemi için (isteğe bağlı).")
+    is_active = models.BooleanField("Yayında", default=True)
+    order = models.PositiveIntegerField("Sıra", default=0, db_index=True)
+
+    class Meta:
+        verbose_name = "Homi Ailesi karakteri"
+        verbose_name_plural = "Homi Ailesi"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.name
+
+
+class InstagramPost(OptimizedImagesMixin, models.Model):
+    image_max_size = 900
+
+    image = models.ImageField("Görsel", upload_to="instagram/")
+    url = models.URLField("Gönderi bağlantısı", blank=True)
+    caption = models.CharField("Açıklama", max_length=160, blank=True)
+    is_active = models.BooleanField("Yayında", default=True)
+    order = models.PositiveIntegerField("Sıra", default=0, db_index=True)
+
+    class Meta:
+        verbose_name = "Instagram görseli"
+        verbose_name_plural = "Instagram görselleri"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.caption or f"Görsel #{self.pk}"

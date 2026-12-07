@@ -1,0 +1,20 @@
+{% load site_tags %}
+{% if why_cards %}
+<section class="section bg-{{ section.background }}">
+  <div class="container why-layout">
+    <header class="section-head">
+      {% if section.kicker %}<p class="kicker">{{ section.kicker }}</p>{% endif %}
+      <h2 class="section-title">{{ section.title|default:"Neden Homerum?" }}</h2>
+      {% if section.subtitle %}<p class="section-sub">{{ section.subtitle }}</p>{% endif %}
+    </header>
+    <ul class="why-list">
+      {% for card in why_cards %}
+        <li class="why-item">
+          <span class="why-icon">{% icon card.icon %}</span>
+          <div><h3>{{ card.title }}</h3>{% if card.text %}<p>{{ card.text }}</p>{% endif %}</div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

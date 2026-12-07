@@ -1,0 +1,24 @@
+{% load site_tags thumbnail %}
+<section class="section bg-{{ section.background }}">
+  <div class="container">
+    <header class="section-head section-head-row">
+      <div>
+        {% if section.kicker %}<p class="kicker">{{ section.kicker }}</p>{% endif %}
+        <h2 class="section-title">{{ section.title|default:"Instagram'da biz" }}</h2>
+        {% if section.subtitle %}<p class="section-sub">{{ section.subtitle }}</p>{% endif %}
+      </div>
+      {% if site.instagram %}<a class="btn btn-outline" href="{{ site.instagram|instagram_url }}" target="_blank" rel="noopener">{% icon "instagram" %}{{ section.button_text|default:"Bizi takip edin" }}</a>{% endif %}
+    </header>
+    {% if instagram_posts %}
+      <ul class="insta-grid">
+        {% for post in instagram_posts %}
+          <li><a href="{% if post.url %}{{ post.url }}{% else %}{{ site.instagram|instagram_url }}{% endif %}" target="_blank" rel="noopener" aria-label="{{ post.caption|default:'Instagram gönderisi' }}">
+            {% thumbnail post.image "400x400" crop="center" as im %}<img src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}" alt="{{ post.caption }}" loading="lazy">{% endthumbnail %}
+          </a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="insta-empty">@{{ site.instagram }} hesabımızda yeni ürünleri ve kampanyaları ilk siz görün.</p>
+    {% endif %}
+  </div>
+</section>

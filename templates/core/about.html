@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static site_tags %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'vendor/swiper/swiper-bundle.min.css' %}">{% endblock %}
+{% block content %}
+  {% include "partials/page_hero.html" %}
+
+  {% if page.body %}
+  <section class="section section-flush-top">
+    <div class="container prose-layout">
+      <div class="prose">{{ page.body|safe }}</div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if values %}
+  <section class="section bg-white">
+    <div class="container">
+      <h2 class="section-title">Değerlerimiz</h2>
+      <ul class="value-grid">
+        {% for v in values %}
+          <li class="card value-card"><span class="why-icon">{% icon v.icon %}</span><h3>{{ v.title }}</h3>{% if v.text %}<p>{{ v.text }}</p>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if stats %}
+  <section class="section section-tight bg-black">
+    <div class="container">
+      <h2 class="section-title section-title-sm">Rakamlarla Homerum</h2>
+      <dl class="stats">
+        {% for s in stats %}<div class="stat"><dt>{{ s.label }}</dt><dd>{{ s.value }}<span>{{ s.suffix }}</span></dd></div>{% endfor %}
+      </dl>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section" id="homi">
+    <div class="container homi-story">
+      <div class="homi-spot homi-spot-md">
+        <p class="bubble">Merhaba, ben Homi!</p>
+        <img class="homi" src="{% static 'img/homi-oturan.webp' %}" alt="Homi" width="300" height="280" loading="lazy">
+      </div>
+      <div>
+        <h2 class="section-title">{{ page.extra_title|default:"Homi'nin hikâyesi" }}</h2>
+        {% if page.extra_body %}<div class="prose">{{ page.extra_body|safe }}</div>{% endif %}
+      </div>
+    </div>
+    {% if family %}
+    <div class="container">
+      <h3 class="subhead">Homi Ailesi</h3>
+      <ul class="family-grid">
+        {% for ch in family %}
+          <li class="card family-card" style="--char: {{ ch.color }}">
+            <div class="family-media"><img src="{% if ch.image %}{{ ch.image.url }}{% else %}{% homi_src 'oturan' %}{% endif %}" alt="{{ ch.name }}" loading="lazy" width="180" height="170"></div>
+            <h4 class="family-name">{{ ch.name }}</h4>
+            {% if ch.role %}<p class="family-role">{{ ch.role }}</p>{% endif %}
+            {% if ch.description %}<p class="family-desc">{{ ch.description }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+{% endblock %}

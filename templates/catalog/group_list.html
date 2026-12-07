@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  {% include "partials/page_hero.html" %}
+  <section class="section section-flush-top">
+    <div class="container">
+      <div class="group-grid group-grid-lg">
+        {% for group in groups %}{% include "partials/group_card.html" %}{% empty %}<p>Ürün grupları yakında burada.</p>{% endfor %}
+      </div>
+      <aside class="card note-card">
+        <h2>Fiyatları neden yazmıyoruz?</h2>
+        <p>Toptan fiyatlar sık güncellendiği için ürünlerde fiyat yerine <strong>Fiyat Sor</strong> butonu var. Dokunduğunuzda WhatsApp ürün adıyla açılır, satış ekibimiz size güncel fiyatı iletir.</p>
+      </aside>
+    </div>
+  </section>
+  {% include "partials/home/campaign.html" %}
+{% endblock %}

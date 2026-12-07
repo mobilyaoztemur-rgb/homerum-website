@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load site_tags %}
+{% block content %}
+  {% include "partials/page_hero.html" %}
+  <section class="section section-flush-top">
+    <div class="container contact-layout">
+      <ul class="contact-list">
+        {% if site.phone %}<li><a class="card contact-item" href="{{ site.phone|tel }}"><span class="contact-icon">{% icon "phone" %}</span><span><span class="contact-label">Telefon</span><strong>{{ site.phone }}</strong><span class="contact-hint">Dokunun, arayın</span></span></a></li>{% endif %}
+        {% if site.whatsapp %}<li><a class="card contact-item is-wa" href="{% whatsapp site.whatsapp site.whatsapp_message %}" target="_blank" rel="noopener"><span class="contact-icon">{% icon "whatsapp" %}</span><span><span class="contact-label">WhatsApp</span><strong>Mesaj gönderin</strong><span class="contact-hint">Sohbet hazır mesajla açılır</span></span></a></li>{% endif %}
+        {% if site.instagram %}<li><a class="card contact-item" href="{{ site.instagram|instagram_url }}" target="_blank" rel="noopener"><span class="contact-icon">{% icon "instagram" %}</span><span><span class="contact-label">Instagram</span><strong>@{{ site.instagram }}</strong><span class="contact-hint">Yeni ürünler ve kampanyalar</span></span></a></li>{% endif %}
+        {% if site.email %}<li><a class="card contact-item" href="mailto:{{ site.email }}"><span class="contact-icon">{% icon "mail" %}</span><span><span class="contact-label">E-posta</span><strong>{{ site.email }}</strong></span></a></li>{% endif %}
+        {% if site.address %}<li><a class="card contact-item" href="{{ site|place_url }}" target="_blank" rel="noopener"><span class="contact-icon">{% icon "map-pin" %}</span><span><span class="contact-label">Adres</span><strong>{{ site.address|linebreaksbr }}</strong><span class="contact-hint">Haritada açın</span></span></a></li>{% endif %}
+        {% if site.working_hours %}<li><div class="card contact-item is-static"><span class="contact-icon">{% icon "clock" %}</span><span><span class="contact-label">Çalışma saatleri</span>{% for line in site.working_hours|splitlines %}<strong class="hours-line">{{ line }}</strong>{% endfor %}</span></div></li>{% endif %}
+      </ul>
+      <div class="map-block">
+        <div class="card map-frame">
+          <iframe src="{{ site|map_embed_url }}" title="{{ site.site_name }} konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <a class="btn btn-orange btn-lg btn-block" href="{{ site|directions_url }}" target="_blank" rel="noopener" data-track="yol_tarifi">{% icon "navigation" %}Yol tarifi al</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

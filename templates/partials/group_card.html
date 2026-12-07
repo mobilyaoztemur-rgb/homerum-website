@@ -1,0 +1,16 @@
+{% load site_tags thumbnail %}
+<a class="card group-card accent-{{ group.accent }}" href="{{ group.get_absolute_url }}">
+  <span class="group-media">
+    {% if group.image %}
+      {% thumbnail group.image "560x420" crop="center" as im %}<img src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}" alt="" loading="lazy">{% endthumbnail %}
+    {% else %}
+      <span class="group-icon">{% icon group.icon %}</span>
+    {% endif %}
+    {% if group.badge %}<span class="badge">{{ group.badge }}</span>{% endif %}
+  </span>
+  <span class="group-body">
+    <span class="group-name">{{ group.name }}</span>
+    {% if group.short_description %}<span class="group-desc">{{ group.short_description }}</span>{% endif %}
+  </span>
+  {% icon "chevron-right" css="group-arrow" %}
+</a>

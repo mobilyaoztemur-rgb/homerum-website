@@ -1,0 +1,128 @@
+/* Homerum yönetim paneli – gösterge paneli ve küçük marka dokunuşları */
+
+.hd {
+  --hd-card: #fff;
+  --hd-border: var(--color-base-200, #e6dfd1);
+  --hd-text: var(--color-base-900, #1d1b18);
+  --hd-muted: var(--color-base-500, #7c7366);
+  --hd-orange: var(--color-primary-600, #c9450f);
+  --hd-soft: var(--color-base-100, #f3eee4);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--hd-text);
+}
+.dark .hd {
+  --hd-card: var(--color-base-900);
+  --hd-border: var(--color-base-800);
+  --hd-text: var(--color-base-100);
+  --hd-muted: var(--color-base-400);
+  --hd-soft: var(--color-base-800);
+}
+
+.hd a { color: inherit; text-decoration: none; }
+
+/* Karşılama */
+.hd-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(201, 69, 15, .35), transparent 45%),
+    #161412;
+  color: #f3eee4;
+  border: 2px solid #161412;
+}
+.hd-kicker { margin: 0 0 6px; color: #e46e3f; font-weight: 600; }
+.hd-title { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
+.hd-sub { margin: 6px 0 0; color: #d3c9b7; }
+.hd-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.hd .hd-quick-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 14px; border-radius: 999px;
+  background: rgba(243, 238, 228, .08);
+  border: 1px solid rgba(243, 238, 228, .18);
+  color: #f3eee4; font-weight: 600; font-size: 13px;
+  transition: background .15s ease, transform .15s ease;
+}
+.hd .hd-quick-btn:hover { background: #c9450f; border-color: #c9450f; transform: translateY(-1px); }
+.hd-quick-btn .material-symbols-outlined { font-size: 18px; }
+
+/* Kartlar */
+.hd-card {
+  background: var(--hd-card);
+  border: 1px solid var(--hd-border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(22, 20, 18, .04);
+}
+.hd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.hd-card-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.hd-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--hd-soft); color: var(--hd-muted); }
+.hd .hd-link { color: var(--hd-orange); font-weight: 600; font-size: 13px; }
+
+.hd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.hd .hd-kpi { position: relative; display: flex; flex-direction: column; gap: 4px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.hd .hd-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(22, 20, 18, .08); border-color: var(--hd-orange); }
+.hd-kpi-icon { position: absolute; top: 18px; right: 18px; font-size: 26px !important; color: var(--hd-orange); opacity: .85; }
+.hd-kpi-label { color: var(--hd-muted); font-weight: 600; font-size: 13px; }
+.hd-kpi-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.hd-kpi-hint { color: var(--hd-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd .hd-kpi.is-accent { background: #c9450f; border-color: #c9450f; color: #fff; }
+.hd-kpi.is-accent .hd-kpi-label, .hd-kpi.is-accent .hd-kpi-hint, .hd-kpi.is-accent .hd-kpi-icon { color: #fde6da; }
+
+.hd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.hd-span-2 { grid-column: span 2; }
+@media (max-width: 1100px) {
+  .hd-grid { grid-template-columns: 1fr; }
+  .hd-span-2 { grid-column: auto; }
+}
+
+/* Çubuk grafik */
+.hd-chart { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; height: 200px; align-items: end; }
+.hd-bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; padding-bottom: 22px; }
+.hd-bar-fill { width: 100%; min-height: 3px; border-radius: 6px 6px 3px 3px; background: var(--color-primary-200, #f6c3a9); transition: background .15s; }
+.hd-bar:hover .hd-bar-fill, .hd-bar.is-today .hd-bar-fill { background: var(--hd-orange); }
+.hd-bar-val { font-size: 11px; font-weight: 700; color: var(--hd-muted); margin-bottom: 4px; }
+.hd-bar-label { position: absolute; bottom: 0; font-size: 10px; color: var(--hd-muted); white-space: nowrap; }
+
+/* Durumlar */
+.hd-status { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.hd-status-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.hd-status-row strong { margin-left: auto; }
+.hd-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--hd-muted); }
+.hd-track { display: block; height: 6px; margin-top: 6px; border-radius: 999px; background: var(--hd-soft); overflow: hidden; }
+.hd-track-lg { height: 8px; margin: 0 0 14px; }
+.hd-track-fill { display: block; height: 100%; border-radius: inherit; background: var(--hd-muted); }
+.is-new.hd-dot, .is-new.hd-track-fill { background: #c9450f; }
+.is-contacted.hd-dot, .is-contacted.hd-track-fill { background: #3b82f6; }
+.is-meeting.hd-dot, .is-meeting.hd-track-fill { background: #d9b04a; }
+.is-approved.hd-dot, .is-approved.hd-track-fill { background: #16a34a; }
+.is-rejected.hd-dot, .is-rejected.hd-track-fill { background: #a69c8b; }
+
+/* Tablo */
+.hd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.hd-table th { text-align: left; font-weight: 700; color: var(--hd-muted); padding: 8px 10px; border-bottom: 1px solid var(--hd-border); }
+.hd-table td { padding: 10px; border-bottom: 1px solid var(--hd-border); vertical-align: middle; }
+.hd-table tr:last-child td { border-bottom: 0; }
+.hd-table small { color: var(--hd-muted); }
+.hd-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--hd-soft); }
+.hd-badge.is-new { background: #fbe3d6; color: #a5380d; }
+.hd-badge.is-contacted { background: #dbeafe; color: #1d4ed8; }
+.hd-badge.is-meeting { background: #fdf3d3; color: #8a6a12; }
+.hd-badge.is-approved { background: #dcfce7; color: #15803d; }
+.hd-empty { color: var(--hd-muted); margin: 0; }
+
+/* Kontrol listesi */
+.hd-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.hd-checks a { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; font-size: 13px; }
+.hd-checks a:hover { background: var(--hd-soft); }
+.hd-checks .material-symbols-outlined { font-size: 20px; }
+.hd-checks .is-ok .material-symbols-outlined { color: #16a34a; }
+.hd-checks .is-ok a { color: var(--hd-muted); }
+.hd-checks .is-todo .material-symbols-outlined { color: #c9450f; }
+.hd-checks .is-todo a { font-weight: 600; }

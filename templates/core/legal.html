@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  {% include "partials/page_hero.html" %}
+  <section class="section section-flush-top">
+    <div class="container prose-layout">
+      <div class="prose">{{ page.body|safe|default:"<p>Bu metin yakında eklenecek.</p>" }}</div>
+      {% if page.updated_at %}<p class="muted">Son güncelleme: {{ page.updated_at|date:"j F Y" }}</p>{% endif %}
+    </div>
+  </section>
+{% endblock %}

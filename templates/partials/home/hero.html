@@ -1,0 +1,22 @@
+{% load site_tags %}
+<section class="home-hero bg-{{ section.background }}">
+  <div class="container home-hero-inner">
+    <div class="home-hero-text">
+      {% if section.kicker %}<p class="kicker">{{ section.kicker }}</p>{% endif %}
+      <h1 class="display">{{ section.title|default:site.slogan }}</h1>
+      {% if section.subtitle %}<p class="lead">{{ section.subtitle }}</p>{% endif %}
+      <div class="btn-row">
+        {% if section.button_text %}<a class="btn btn-ink btn-lg" href="{{ section.button_url|default:'/urunler/' }}">{{ section.button_text }}</a>{% endif %}
+        {% if section.button2_text %}<a class="btn btn-orange btn-lg" href="{{ section.button2_url|default:'/bayimiz-olun/' }}">{{ section.button2_text }}</a>{% endif %}
+      </div>
+      {% if site.phone %}
+        <p class="hero-call">Hemen konuşalım: <a href="{{ site.phone|tel }}">{{ site.phone }}</a></p>
+      {% endif %}
+    </div>
+    <div class="homi-spot homi-spot-lg">
+      {% if section.homi_bubble %}<p class="bubble bubble-lg">{{ section.homi_bubble }}</p>{% endif %}
+      <img class="homi" src="{% if section.image %}{{ section.image.url }}{% else %}{% homi_src 'ayakta' %}{% endif %}" alt="Homerum maskotu Homi" width="420" height="460" fetchpriority="high">
+      <span class="homi-floor" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>

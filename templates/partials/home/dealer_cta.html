@@ -1,0 +1,14 @@
+{% load site_tags %}
+<section class="dealer-cta bg-{{ section.background }}">
+  <div class="container dealer-cta-inner">
+    <img class="dealer-cta-homi" src="{% if section.image %}{{ section.image.url }}{% else %}{% homi_src 'ayakta' %}{% endif %}" alt="" loading="lazy" width="200" height="220">
+    <div>
+      <h2 class="dealer-cta-title">{{ section.title|default:"Homerum bayisi olun" }}</h2>
+      {% if section.subtitle %}<p class="dealer-cta-text">{{ section.subtitle }}</p>{% endif %}
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ink btn-lg" href="{{ section.button_url|default:'/bayimiz-olun/' }}">{{ section.button_text|default:"Başvuru yap" }}</a>
+      {% if section.button2_text %}<a class="btn btn-paper btn-lg" href="{{ section.button2_url|default:'/iletisim/' }}">{{ section.button2_text }}</a>{% endif %}
+    </div>
+  </div>
+</section>

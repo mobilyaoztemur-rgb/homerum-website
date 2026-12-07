@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static site_tags %}
+{% block title %}{{ site.dealer_success_title }} | {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="section thanks">
+  <div class="container thanks-inner">
+    <div class="homi-spot homi-spot-md">
+      <p class="bubble">Başvurun bende!</p>
+      <img class="homi" src="{% static 'img/homi-ayakta.webp' %}" alt="" width="260" height="285">
+    </div>
+    <div>
+      <h1 class="page-title">{{ site.dealer_success_title }}</h1>
+      <p class="lead">{{ site.dealer_success_message }}</p>
+      <div class="btn-row">
+        <a class="btn btn-ink" href="{% url 'catalog:groups' %}">Ürünlere göz at</a>
+        <a class="btn btn-outline" href="{% url 'core:home' %}">Anasayfaya dön</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script nonce="{{ csp_nonce }}">window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"bayi_basvuru_tamamlandi"});</script>
+{% endblock %}

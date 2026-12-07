@@ -1,0 +1,9 @@
+{% load static %}<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{{ site.site_name }} | Bakımdayız</title>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<style nonce="{{ csp_nonce }}">:root{--cream:{{ site.color_cream }};--ink:{{ site.color_black }};--orange:{{ site.color_orange }};--paper:{{ site.color_white }};--gold:{{ site.color_gold }}}</style></head>
+<body><main class="section thanks"><div class="container thanks-inner">
+<div class="homi-spot homi-spot-md"><img class="homi" src="{% static 'img/homi-oturan.webp' %}" alt="" width="260" height="243"></div>
+<div><h1 class="page-title">Kısa bir moladayız</h1><p class="lead">{{ site.maintenance_message }}</p>
+{% if site.phone %}<p>Acil durumlar için: <a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></p>{% endif %}</div>
+</div></main></body></html>

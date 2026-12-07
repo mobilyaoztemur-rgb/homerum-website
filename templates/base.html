@@ -1,0 +1,107 @@
+{% load static site_tags %}<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% with seo_title=page.seo_title|default:page.hero_title %}
+  <title>{% block title %}{% if seo_title %}{{ seo_title }} | {% endif %}{{ site.site_name }}{% endblock %}</title>
+  {% endwith %}
+  <meta name="description" content="{% block description %}{{ page.meta_description|default:site.default_meta_description }}{% endblock %}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.site_name }}">
+  <meta property="og:title" content="{% block og_title %}{{ page.seo_title|default:site.site_name }}{% endblock %}">
+  <meta property="og:description" content="{{ page.meta_description|default:site.default_meta_description }}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  {% if page.og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ page.og_image.url }}">{% elif site.og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site.og_image.url }}">{% endif %}
+  <meta name="theme-color" content="{{ site.color_black }}">
+  {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+  <link rel="icon" type="image/png" href="{% if site.favicon %}{{ site.favicon.url }}{% else %}{% static 'img/favicon.png' %}{% endif %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@400..700&display=swap">
+  <link rel="stylesheet" href="{% static 'vendor/cookieconsent/cookieconsent.css' %}">
+  {% block extra_css %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <style nonce="{{ csp_nonce }}">:root{--cream:{{ site.color_cream }};--ink:{{ site.color_black }};--orange:{{ site.color_orange }};--paper:{{ site.color_white }};--gold:{{ site.color_gold }}}</style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Store","name":"{{ site.site_name|escapejs }}","slogan":"{{ site.slogan|escapejs }}","url":"{{ request.scheme }}://{{ request.get_host }}/","telephone":"{{ site.phone|escapejs }}","email":"{{ site.email|escapejs }}","address":{"@type":"PostalAddress","streetAddress":"{{ site.address|escapejs }}","addressCountry":"CY"}{% if site.latitude and site.longitude %},"geo":{"@type":"GeoCoordinates","latitude":{{ site.latitude }},"longitude":{{ site.longitude }}}{% endif %}{% if site.instagram %},"sameAs":["{{ site.instagram|instagram_url }}"]{% endif %}}
+  </script>
+  {% if site.head_extra %}{{ site.head_extra|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  {% include "partials/icons.svg" %}
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'core:home' %}" aria-label="{{ site.site_name }} anasayfa">
+        <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.png' %}{% endif %}" alt="{{ site.site_name }}" width="160" height="80">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">Menüyü aç</span>{% icon "menu" css="nav-toggle-open" %}{% icon "x" css="nav-toggle-close" %}
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü" data-nav>
+        <ul>
+          {% for p in menu_pages %}
+            <li><a href="{{ p.get_absolute_url }}"{% if request.path == p.get_absolute_url or p.key != 'home' and p.get_absolute_url in request.path %} aria-current="page"{% endif %}>{{ p.menu_label }}</a></li>
+          {% endfor %}
+        </ul>
+        {% if dealer_page and dealer_page.show_in_menu %}
+          <a class="btn btn-orange nav-cta" href="{{ dealer_page.get_absolute_url }}">{{ dealer_page.menu_label }}</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="roof-edge" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        {% if site.logo_footer %}<img src="{{ site.logo_footer.url }}" alt="{{ site.site_name }}" width="160" height="80">{% else %}<p class="footer-name">{{ site.site_name }}</p>{% endif %}
+        <p class="footer-slogan">{{ site.slogan }}</p>
+        {% if site.footer_text %}<p class="footer-text">{{ site.footer_text }}</p>{% endif %}
+      </div>
+      <div>
+        <h2 class="footer-title">Sayfalar</h2>
+        <ul class="footer-links">
+          {% for p in footer_pages %}<li><a href="{{ p.get_absolute_url }}">{{ p.menu_label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Bize ulaşın</h2>
+        <ul class="footer-contact">
+          {% if site.phone %}<li><a href="{{ site.phone|tel }}">{% icon "phone" %}{{ site.phone }}</a></li>{% endif %}
+          {% if site.whatsapp %}<li><a href="{% whatsapp site.whatsapp site.whatsapp_message %}" target="_blank" rel="noopener">{% icon "whatsapp" %}WhatsApp</a></li>{% endif %}
+          {% if site.instagram %}<li><a href="{{ site.instagram|instagram_url }}" target="_blank" rel="noopener">{% icon "instagram" %}@{{ site.instagram }}</a></li>{% endif %}
+          {% if site.email %}<li><a href="mailto:{{ site.email }}">{% icon "mail" %}{{ site.email }}</a></li>{% endif %}
+          {% if site.address %}<li><a href="{{ site|place_url }}" target="_blank" rel="noopener">{% icon "map-pin" %}{{ site.address|linebreaksbr }}</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© {% now "Y" %} {{ site.copyright_text }}</p>
+      {% if site.cookie_banner_enabled %}<button type="button" class="link-btn" data-cc="show-preferencesModal">Çerez tercihleri</button>{% endif %}
+    </div>
+  </footer>
+
+  {% if site.show_whatsapp_button and site.whatsapp %}
+    <a class="wa-float" href="{% whatsapp site.whatsapp site.whatsapp_message %}" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
+      {% icon "whatsapp" %}
+    </a>
+  {% endif %}
+
+  {% block extra_js %}{% endblock %}
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% if site.cookie_banner_enabled %}
+    {{ site.cookie_banner_text|json_script:"cc-text" }}
+    <script id="cc-config" type="application/json">{"ga": "{{ site.ga_measurement_id|escapejs }}", "policy": "{% url 'core:cookies' %}"}</script>
+    <script src="{% static 'vendor/cookieconsent/cookieconsent.umd.js' %}" defer></script>
+    <script src="{% static 'js/consent.js' %}" defer></script>
+  {% endif %}
+</body>
+</html>

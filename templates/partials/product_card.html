@@ -1,0 +1,25 @@
+{% load site_tags thumbnail %}
+<article class="card product-card" id="urun-{{ product.pk }}">
+  <div class="product-media">
+    {% if product.image %}
+      <a href="{{ product.image.url }}" class="glightbox" data-gallery="urun-{{ product.pk }}" data-title="{{ product.name }}" aria-label="{{ product.name }} fotoğrafını büyüt">
+        {% thumbnail product.image "480x480" crop="center" as im %}<img src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}" alt="{{ product.name }}" loading="lazy">{% endthumbnail %}
+        <span class="zoom">{% icon "zoom-in" %}</span>
+      </a>
+      {% for extra in product.images.all %}<a href="{{ extra.image.url }}" class="glightbox" data-gallery="urun-{{ product.pk }}" data-title="{{ extra.alt|default:product.name }}" hidden></a>{% endfor %}
+    {% else %}
+      <div class="product-placeholder">{% icon product.group.icon %}</div>
+    {% endif %}
+    {% if product.badge %}<span class="badge">{{ product.badge }}</span>{% endif %}
+  </div>
+  <div class="product-body">
+    <h3 class="product-name">{{ product.name }}</h3>
+    {% if product.code %}<p class="product-code">Kod: {{ product.code }}</p>{% endif %}
+    {% if product.short_description %}<p class="product-desc">{{ product.short_description }}</p>{% endif %}
+    {% if site.whatsapp %}
+      <a class="btn btn-ink btn-block" href="{% price_whatsapp site product %}" target="_blank" rel="noopener" data-track="fiyat_sor" data-product="{{ product.name }}">
+        {% icon "whatsapp" %}Fiyat Sor
+      </a>
+    {% endif %}
+  </div>
+</article>

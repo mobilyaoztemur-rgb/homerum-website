@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sayfa bulunamadı | {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="section thanks">
+  <div class="container thanks-inner">
+    <div class="homi-spot homi-spot-md">
+      <p class="bubble">Bu oda boş görünüyor…</p>
+      <img class="homi" src="{% static 'img/homi-oturan.webp' %}" alt="" width="260" height="243">
+    </div>
+    <div>
+      <h1 class="page-title">Aradığınız sayfa bulunamadı</h1>
+      <p class="lead">Adres değişmiş ya da yanlış yazılmış olabilir. Ürün gruplarından devam edebilirsiniz.</p>
+      <div class="btn-row">
+        <a class="btn btn-ink" href="{% url 'catalog:groups' %}">Ürünlere git</a>
+        <a class="btn btn-outline" href="{% url 'core:home' %}">Anasayfaya dön</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

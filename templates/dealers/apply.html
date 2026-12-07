@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load site_tags %}
+{% block content %}
+  {% include "partials/page_hero.html" %}
+  <section class="section section-flush-top">
+    <div class="container form-layout">
+      <form class="card form-card" method="post" novalidate data-track-form="bayi_basvuru">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-alert" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+        {% if form.errors and not form.non_field_errors %}<div class="form-alert" role="alert"><p>Bazı alanlar eksik ya da hatalı. İşaretli alanları kontrol edin.</p></div>{% endif %}
+
+        <div class="hp-field" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Web sitesi</label>{{ form.website }}</div>
+
+        <div class="form-grid">
+          {% for name in "full_name company phone email"|split_words %}
+            {% with field=form|field:name %}{% include "dealers/_field.html" %}{% endwith %}
+          {% endfor %}
+          {% with field=form.region %}{% include "dealers/_field.html" with wide=True %}{% endwith %}
+        </div>
+
+        <fieldset class="field field-choice{% if form.business_type.errors %} has-error{% endif %}">
+          <legend>{{ form.business_type.label }} <span class="req" aria-hidden="true">*</span></legend>
+          <div class="choice-pills">
+            {% for radio in form.business_type %}<label class="pill">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+          </div>
+          {% for e in form.business_type.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </fieldset>
+
+        <fieldset class="field field-choice">
+          <legend>{{ form.product_groups.label }} <span class="optional">(isteğe bağlı)</span></legend>
+          <div class="choice-pills">
+            {% for box in form.product_groups %}<label class="pill">{{ box.tag }}<span>{{ box.choice_label }}</span></label>{% endfor %}
+          </div>
+        </fieldset>
+
+        {% with field=form.message %}{% include "dealers/_field.html" with wide=True %}{% endwith %}
+
+        <div class="field consent{% if form.kvkk_consent.errors %} has-error{% endif %}">
+          <label class="check">{{ form.kvkk_consent }}<span>{{ form.kvkk_consent.label }} <a href="{% url 'core:kvkk' %}" target="_blank">Aydınlatma metnini okuyun</a></span></label>
+          {% for e in form.kvkk_consent.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+        </div>
+
+        {% if turnstile_site_key %}<div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-language="tr" data-theme="light"></div>{% endif %}
+
+        <button class="btn btn-orange btn-lg btn-block" type="submit">{% icon "send" %}Başvuruyu gönder</button>
+      </form>
+
+      <aside class="form-aside">
+        <div class="card aside-card">
+          <h2>Başvurudan sonra ne olur?</h2>
+          <ol class="steps">
+            <li>Başvurunuz satış ekibimize anında ulaşır.</li>
+            <li>Bölgenizin satış temsilcisi sizi arar.</li>
+            <li>Ürünleri ve bayilik koşullarını birlikte konuşuruz.</li>
+          </ol>
+        </div>
+        {% if site.phone or site.whatsapp %}
+        <div class="card aside-card aside-dark">
+          <h2>Beklemek istemiyor musunuz?</h2>
+          <div class="btn-col">
+            {% if site.phone %}<a class="btn btn-paper" href="{{ site.phone|tel }}">{% icon "phone" %}{{ site.phone }}</a>{% endif %}
+            {% if site.whatsapp %}<a class="btn btn-wa" href="{% whatsapp site.whatsapp 'Merhaba, Homerum bayiliği hakkında bilgi almak istiyorum.' %}" target="_blank" rel="noopener">{% icon "whatsapp" %}WhatsApp'tan yazın</a>{% endif %}
+          </div>
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+{% endblock %}
+{% block extra_js %}{% if turnstile_site_key %}<script nonce="{{ csp_nonce }}" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}{% endblock %}

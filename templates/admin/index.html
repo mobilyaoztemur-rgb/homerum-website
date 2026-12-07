@@ -1,0 +1,124 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="hd">
+    <section class="hd-hero">
+        <div>
+            <p class="hd-kicker">{{ greeting }}, {{ request.user.get_short_name|default:request.user.get_username }} 👋</p>
+            <h1 class="hd-title">Homerum gösterge paneli</h1>
+            <p class="hd-sub">Sitenin tüm içeriği, başvurular ve kampanyalar tek yerde.</p>
+        </div>
+        <div class="hd-quick">
+            {% for q in quick_links %}
+                <a href="{{ q.url }}" class="hd-quick-btn" {% if q.external %}target="_blank" rel="noopener"{% endif %}>
+                    <span class="material-symbols-outlined">{{ q.icon }}</span>{{ q.label }}
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="hd-kpis">
+        {% for k in kpis %}
+            <a href="{{ k.url }}" class="hd-card hd-kpi{% if k.accent and k.value %} is-accent{% endif %}">
+                <span class="material-symbols-outlined hd-kpi-icon">{{ k.icon }}</span>
+                <span class="hd-kpi-label">{{ k.label }}</span>
+                <strong class="hd-kpi-value">{{ k.value }}</strong>
+                <span class="hd-kpi-hint">{{ k.hint }}</span>
+            </a>
+        {% endfor %}
+    </section>
+
+    <section class="hd-grid">
+        <div class="hd-card hd-span-2">
+            <header class="hd-card-head">
+                <h2>Son 14 gün bayi başvuruları</h2>
+                <span class="hd-pill">{{ chart_total }} başvuru</span>
+            </header>
+            <div class="hd-chart" role="img" aria-label="Son 14 gün günlük başvuru sayıları">
+                {% for d in chart %}
+                    <div class="hd-bar{% if d.today %} is-today{% endif %}" title="{{ d.label }}: {{ d.value }} başvuru">
+                        <span class="hd-bar-val">{% if d.value %}{{ d.value }}{% endif %}</span>
+                        <span class="hd-bar-fill" style="height: {{ d.pct|default:0 }}%"></span>
+                        <span class="hd-bar-label">{{ d.label }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="hd-card">
+            <header class="hd-card-head"><h2>Başvuru durumları</h2></header>
+            <ul class="hd-status">
+                {% for s in statuses %}
+                    <li>
+                        <a href="{{ s.url }}">
+                            <span class="hd-status-row"><span class="hd-dot is-{{ s.key }}"></span>{{ s.label }}<strong>{{ s.count }}</strong></span>
+                            <span class="hd-track"><span class="hd-track-fill is-{{ s.key }}" style="width: {{ s.pct }}%"></span></span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="hd-card hd-span-2">
+            <header class="hd-card-head">
+                <h2>Son başvurular</h2>
+                <a class="hd-link" href="{% url 'admin:dealers_dealerapplication_changelist' %}">Tümünü gör →</a>
+            </header>
+            {% if recent_apps %}
+                <table class="hd-table">
+                    <thead><tr><th>Firma</th><th>Bölge</th><th>Tür</th><th>Durum</th><th>Tarih</th></tr></thead>
+                    <tbody>
+                    {% for a in recent_apps %}
+                        <tr>
+                            <td><a href="{% url 'admin:dealers_dealerapplication_change' a.pk %}"><strong>{{ a.company }}</strong><br><small>{{ a.full_name }} · {{ a.phone }}</small></a></td>
+                            <td>{{ a.region }}</td>
+                            <td>{{ a.business_type }}</td>
+                            <td><span class="hd-badge is-{{ a.status }}">{{ a.get_status_display }}</span></td>
+                            <td>{{ a.created_at|date:"d.m.Y H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="hd-empty">Henüz başvuru yok. Başvurular geldikçe burada görünecek.</p>
+            {% endif %}
+        </div>
+
+        <div class="hd-card">
+            <header class="hd-card-head">
+                <h2>Site sağlığı</h2>
+                <span class="hd-pill">{{ checks_done }}/{{ checks|length }}</span>
+            </header>
+            <span class="hd-track hd-track-lg"><span class="hd-track-fill is-approved" style="width: {{ checks_pct }}%"></span></span>
+            <ul class="hd-checks">
+                {% for c in checks %}
+                    <li class="{% if c.ok %}is-ok{% else %}is-todo{% endif %}">
+                        <a href="{{ c.url }}">
+                            <span class="material-symbols-outlined">{% if c.ok %}check_circle{% else %}radio_button_unchecked{% endif %}</span>
+                            {{ c.label }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if regions %}
+        <div class="hd-card">
+            <header class="hd-card-head"><h2>Bölgelere göre başvuru</h2></header>
+            <ul class="hd-status">
+                {% for r in regions %}
+                    <li><span class="hd-status-row">{{ r.region__name }}<strong>{{ r.n }}</strong></span></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

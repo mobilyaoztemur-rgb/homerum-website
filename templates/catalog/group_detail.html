@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static site_tags %}
+{% block title %}{{ group.seo_title|default:group.name }} | {{ site.site_name }}{% endblock %}
+{% block description %}{{ group.meta_description|default:group.short_description|default:site.default_meta_description }}{% endblock %}
+{% block og_title %}{{ group.seo_title|default:group.name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'vendor/glightbox/glightbox.min.css' %}">{% endblock %}
+{% block content %}
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="page-hero-text">
+        <nav class="crumbs" aria-label="Konum"><a href="{% url 'catalog:groups' %}">{{ page.menu_label|default:"Ürünler" }}</a>{% icon "chevron-right" %}<span aria-current="page">{{ group.name }}</span></nav>
+        <h1 class="page-title">{{ group.name }}</h1>
+        {% if group.description %}<p class="lead">{{ group.description }}</p>{% elif group.short_description %}<p class="lead">{{ group.short_description }}</p>{% endif %}
+      </div>
+      <div class="homi-spot homi-spot-sm">
+        <p class="bubble">{{ group.homi_bubble|default:"Beğendiğin ürüne dokun, fiyatı WhatsApp'tan soralım!" }}</p>
+        <img class="homi" src="{% homi_src 'oturan' %}" alt="" width="220" height="205">
+      </div>
+    </div>
+  </section>
+  <section class="section section-flush-top">
+    <div class="container">
+      {% if products %}
+        <p class="result-count">{{ products|length }} ürün</p>
+        <div class="product-grid">
+          {% for product in products %}{% include "partials/product_card.html" %}{% endfor %}
+        </div>
+      {% else %}
+        <div class="card empty-card">
+          <h2>Bu grubun ürünleri hazırlanıyor</h2>
+          <p>Ürün listesini WhatsApp'tan hemen isteyebilirsiniz.</p>
+          {% if site.whatsapp %}<a class="btn btn-ink" href="{% whatsapp site.whatsapp 'Merhaba, '|add:group.name|add:' ürün listesini alabilir miyim?' %}" target="_blank" rel="noopener">{% icon "whatsapp" %}Ürün listesini iste</a>{% endif %}
+        </div>
+      {% endif %}
+      {% if other_groups %}
+        <h2 class="subhead">Diğer ürün grupları</h2>
+        <ul class="chip-list">
+          {% for g in other_groups %}<li><a class="chip" href="{{ g.get_absolute_url }}">{% icon g.icon %}{{ g.name }}</a></li>{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'vendor/glightbox/glightbox.min.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,10 @@
+{% if stats %}
+<section class="section section-tight bg-{{ section.background }}">
+  <div class="container">
+    {% if section.title %}<h2 class="section-title section-title-sm">{{ section.title }}</h2>{% endif %}
+    <dl class="stats">
+      {% for s in stats %}<div class="stat"><dt>{{ s.label }}</dt><dd>{{ s.value }}<span>{{ s.suffix }}</span></dd></div>{% endfor %}
+    </dl>
+  </div>
+</section>
+{% endif %}

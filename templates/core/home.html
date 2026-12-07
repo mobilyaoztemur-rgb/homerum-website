@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ site.site_name }} | {{ site.slogan }}{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'vendor/swiper/swiper-bundle.min.css' %}">{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+  {% for section in sections %}
+    {% with "partials/home/"|add:section.key|add:".html" as tpl %}{% include tpl %}{% endwith %}
+  {% endfor %}
+{% endblock %}
+{% block extra_js %}<script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}" defer></script>{% endblock %}
