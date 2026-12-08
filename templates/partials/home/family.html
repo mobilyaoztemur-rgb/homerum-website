@@ -10,14 +10,14 @@
     <div class="swiper family-swiper" data-family-swiper>
       <div class="swiper-wrapper">
         {% for ch in family %}
-          <article class="swiper-slide card family-card" style="--char: {{ ch.color }}">
+          <div class="swiper-slide card family-card" style="--char: {{ ch.color }}">
             <div class="family-media">
               <img src="{% if ch.image %}{{ ch.image.url }}{% else %}{% homi_src 'oturan' %}{% endif %}" alt="{{ ch.name }}" loading="lazy" width="180" height="170">
             </div>
             <h3 class="family-name">{{ ch.name }}</h3>
             {% if ch.role %}<p class="family-role">{{ ch.role }}</p>{% endif %}
             {% if ch.stars_needed %}<p class="family-stars">{% icon "star" %}{{ ch.stars_needed }} yıldız</p>{% endif %}
-          </article>
+          </div>
         {% endfor %}
       </div>
       <div class="swiper-controls">
@@ -26,7 +26,12 @@
         <button class="swiper-btn" type="button" data-family-next aria-label="Sonraki karakter">{% icon "chevron-right" %}</button>
       </div>
     </div>
-    {% if section.button_text %}<p class="section-more"><a class="btn btn-outline" href="{{ section.button_url|default:'/hakkinda/#homi' }}">{{ section.button_text }}</a></p>{% endif %}
+    {% if section.button_text or site.stars_enabled %}
+    <p class="section-more btn-row">
+      {% if site.stars_enabled %}<a class="btn btn-orange" href="{% url 'rewards:index' %}">{% icon "star" %}Yıldız Programı</a>{% endif %}
+      {% if section.button_text %}<a class="btn btn-outline" href="{{ section.button_url|default:'/hakkinda/#homi' }}">{{ section.button_text }}</a>{% endif %}
+    </p>
+    {% endif %}
   </div>
 </section>
 {% endif %}

@@ -16,6 +16,7 @@ urlpatterns = [
     path("urunler/", include("catalog.urls")),
     path("kadromuz/", include("team.urls")),
     path("bayimiz-olun/", include("dealers.urls")),
+    path("yildizlar/", include("rewards.urls")),
     path("", include("core.urls")),
 ]
 

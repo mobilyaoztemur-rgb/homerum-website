@@ -41,7 +41,7 @@ admin.site.index_title = "Gösterge Paneli"
 
 def thumb(image, size=44, rounded="10px"):
     if not image:
-        return mark_safe('<span style="opacity:.4">—</span>')
+        return mark_safe('<span style="opacity:.4">—</span>')  # nosec B308 - sabit metin
     return format_html(
         '<img src="{}" style="width:{}px;height:{}px;object-fit:cover;border-radius:{};border:1px solid #e6dfd1;background:#fff">',
         image.url,
@@ -104,6 +104,14 @@ class SiteSettingsAdmin(ModelAdmin):
             {
                 "classes": ["tab"],
                 "fields": ("default_meta_description", "og_image", "ga_measurement_id", "google_site_verification", "head_extra"),
+            },
+        ),
+        (
+            "Yıldız Programı",
+            {
+                "classes": ["tab"],
+                "description": "Hediyeler Homi Ailesi'nden seçilir: bir karaktere “Gereken yıldız” girildiğinde hediye olarak listelenir.",
+                "fields": ("stars_enabled", "stars_rule"),
             },
         ),
         ("Çerezler", {"classes": ["tab"], "fields": ("cookie_banner_enabled", "cookie_banner_text")}),
@@ -214,7 +222,7 @@ class HomiCharacterAdmin(ModelAdmin):
     list_editable = ["is_active"]
     ordering_field = "order"
     hide_ordering_field = True
-    fields = ("name", "role", "description", "image", "color", "stars_needed", "is_active")
+    fields = ("name", "role", "description", "image", "color", ("stars_needed", "gift_description"), "is_active")
     formfield_overrides = {}
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):

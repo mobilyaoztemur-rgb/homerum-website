@@ -63,7 +63,7 @@ class SiteSettings(OptimizedImagesMixin, SingletonModel):
     site_name = models.CharField("Site adı", max_length=80, default="Homerum")
     slogan = models.CharField("Slogan", max_length=120, default="Eviniz için her şey Homi'de!")
     logo = models.ImageField("Logo", upload_to="site/", blank=True, help_text="Boş bırakılırsa varsayılan logo kullanılır.")
-    logo_footer = models.ImageField("Alt bilgi logosu (koyu zemin)", upload_to="site/", blank=True)
+    logo_footer = models.ImageField("Alt bilgi logosu (koyu zemin)", upload_to="site/", blank=True, help_text="Şeffaf zeminli, açık renkli logo. Boş bırakılırsa krem renkli varsayılan logo kullanılır.")
     favicon = models.ImageField("Sekme ikonu (favicon)", upload_to="site/", blank=True, help_text="Kare PNG, en az 64×64.")
 
     # Renkler
@@ -118,6 +118,17 @@ class SiteSettings(OptimizedImagesMixin, SingletonModel):
         default="Kişisel verilerimin başvurumun değerlendirilmesi için işlenmesini kabul ediyorum.",
     )
 
+    # Yıldız programı (kupon sistemi)
+    stars_enabled = models.BooleanField(
+        "Yıldız programı açık", default=True, help_text="Kapalıyken /yildizlar/ sayfası ve bağlantıları gizlenir."
+    )
+    stars_rule = models.CharField(
+        "Yıldız kazanma kuralı",
+        max_length=200,
+        default="[Her … TL'lik alışverişinize 1 yıldız]",
+        help_text="Sayfada “Nasıl yıldız kazanırım?” adımında gösterilir.",
+    )
+
     # SEO ve ölçüm
     default_meta_description = models.CharField(
         "Varsayılan açıklama (SEO)",
@@ -165,6 +176,7 @@ class Page(OptimizedImagesMixin, models.Model):
         ("team", "Kadromuz"),
         ("contact", "İletişim"),
         ("dealer", "Bayimiz Olun"),
+        ("stars", "Yıldız Programı"),
         ("kvkk", "KVKK Aydınlatma Metni"),
         ("cookies", "Çerez Politikası"),
     ]
@@ -175,6 +187,7 @@ class Page(OptimizedImagesMixin, models.Model):
         "team": "team:list",
         "contact": "core:contact",
         "dealer": "dealers:apply",
+        "stars": "rewards:index",
         "kvkk": "core:kvkk",
         "cookies": "core:cookies",
     }
@@ -298,7 +311,10 @@ class HomiCharacter(OptimizedImagesMixin, models.Model):
     description = models.TextField("Hikâyesi", blank=True)
     image = models.ImageField("Görsel", upload_to="homi-ailesi/", blank=True)
     color = models.CharField("Kart rengi", max_length=7, default="#C9450F", validators=[hex_color])
-    stars_needed = models.PositiveIntegerField("Gereken yıldız", null=True, blank=True, help_text="Kupon sistemi için (isteğe bağlı).")
+    stars_needed = models.PositiveIntegerField(
+        "Gereken yıldız", null=True, blank=True, help_text="Doluysa bu karakter Yıldız Programı'nda hediye olarak listelenir."
+    )
+    gift_description = models.CharField("Hediye", max_length=160, blank=True, help_text="Ör. Mis peluş oyuncak + 1 oda kokusu")
     is_active = models.BooleanField("Yayında", default=True)
     order = models.PositiveIntegerField("Sıra", default=0, db_index=True)
 

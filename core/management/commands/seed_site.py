@@ -37,6 +37,11 @@ COOKIE_TEXT = """
 <p>Sayfanın en altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz.</p>
 """
 
+STARS_TERMS = """
+<ul><li>[Yıldız kazanma kuralı: hangi alışverişe kaç yıldız verileceği]</li><li>[Kupon kodlarının nereye basılacağı: fatura, koli, irsaliye]</li><li>[Kodların ve yıldızların geçerlilik süresi]</li><li>Hediye talebi ekibimiz tarafından onaylanınca yıldızlar karttan düşülür; teslimat için sizi ararız.</li><li>Homerum programın koşullarını değiştirme hakkını saklı tutar.</li></ul>
+<p><em>Bu metin taslaktır; kurallar netleşince panelden güncelleyin.</em></p>
+"""
+
 ABOUT_BODY = """
 <p>Homerum, Kuzey Kıbrıs'ta marketlere, züccaciyelere, hırdavatçılara ve büfelere ev gereçleri tedarik eden bir toptancıdır.</p>
 <p>Ortam kokularından mutfak gereçlerine, banyo aksesuarlarından çakmaklara kadar evin ihtiyacı olan ürünleri tek noktadan, toptan fiyatla sunuyoruz.</p>
@@ -106,14 +111,26 @@ class Command(BaseCommand):
                 "seo_title": "Bayimiz Olun",
                 "meta_description": "Homerum bayilik başvuru formu: market, züccaciye, hırdavat ve büfeler için toptan ev gereçleri.",
             }),
-            ("kvkk", "KVKK Aydınlatma Metni", 6, {
+            ("stars", "Yıldız Programı", 6, {
+                "hero_kicker": "Yıldızları topla, hediyeni al",
+                "hero_title": "Homi Yıldız Programı",
+                "hero_text": "Faturanızdaki kupon kodunu girin, yıldız toplayın, Homi Ailesi'nden hediyenizi seçin.",
+                "homi_pose": "oturan",
+                "homi_bubble": "Kodunu gir, yıldızını kap!",
+                "show_in_menu": False,
+                "show_in_footer": True,
+                "body": STARS_TERMS,
+                "seo_title": "Yıldız Programı",
+                "meta_description": "Homerum Yıldız Programı: kupon kodlarınızı girin, yıldız toplayın, Homi Ailesi hediyelerinden birini seçin.",
+            }),
+            ("kvkk", "KVKK Aydınlatma Metni", 7, {
                 "hero_title": "Kişisel verilerin korunması",
                 "homi_pose": "none",
                 "show_in_menu": False,
                 "body": KVKK_TEXT,
                 "seo_title": "KVKK Aydınlatma Metni",
             }),
-            ("cookies", "Çerez Politikası", 7, {
+            ("cookies", "Çerez Politikası", 8, {
                 "hero_title": "Çerez politikası",
                 "homi_pose": "none",
                 "show_in_menu": False,
@@ -196,6 +213,11 @@ class Command(BaseCommand):
         ]
         for i, (name, role, color) in enumerate(family):
             add(HomiCharacter, {"name": name}, {"role": role, "color": color, "order": i})
+        # Yıldız programı için örnek hediye eşikleri (yalnızca boş olanlara)
+        for i, ch in enumerate(HomiCharacter.objects.filter(stars_needed__isnull=True).order_by("order")):
+            ch.stars_needed = 5 + 5 * ch.order
+            ch.gift_description = ch.gift_description or f"[{ch.name} hediyesi: peluş, figür ya da ürün paketi]"
+            ch.save(update_fields=["stars_needed", "gift_description"])
 
         groups = [
             ("Ortam Kokuları", "ortam-kokulari", "sparkle", "orange", "", "Bambu çubuklu kokular, kağıt kokular, oda spreyleri", [

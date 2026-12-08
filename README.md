@@ -7,7 +7,7 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
 ## Neler var?
 
 **Ziyaretçi sitesi**
-- Sayfalar: Anasayfa, Ürünler (gruplar ve ürünler), Hakkında, Kadromuz, İletişim, Bayimiz Olun, KVKK ve Çerez Politikası.
+- Sayfalar: Anasayfa, Ürünler (gruplar ve ürünler), Hakkında, Kadromuz, İletişim, Bayimiz Olun, Yıldız Programı, KVKK ve Çerez Politikası.
 - Her sayfanın başında konuşma balonuyla Homi.
 - Ürünlerde fiyat yok; **Fiyat Sor** butonu WhatsApp'ı ürün adı ve koduyla açar.
 - İletişim bilgilerinin hepsi tek dokunuşla çalışır: arama, WhatsApp, Instagram, e-posta, harita ve **Yol tarifi al**.
@@ -15,6 +15,8 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
 - Önce telefona göre tasarlandı.
 - Sayfa geçişleri View Transitions ile yapılır; JavaScript gerekmez.
 - Ürün fotoğrafları GLightbox ile büyütülür; Homi Ailesi Swiper ile kaydırılır.
+- **Yıldız Programı** (`/yildizlar/`): müşteri faturadaki kupon kodunu telefon numarasıyla girer, yıldız toplar, Homi Ailesi'nden hediye ister.
+- Yazı tipleri kendi sunucumuzda; ziyaretçi IP'si Google'a gönderilmez.
 - KVKK uyumlu çerez onayı: Google Analytics yalnızca onaydan sonra yüklenir.
 - SEO: her sayfaya başlık ve açıklama, `sitemap.xml`, `robots.txt` ve LocalBusiness yapısal verisi.
 
@@ -35,6 +37,11 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
   - Bölgeye göre temsilciye otomatik atama
   - Tek tıkla arama veya WhatsApp
   - Excel (CSV) dışa aktarma
+- **Yıldız Programı:**
+  - Kupon seti: istenen sayıda benzersiz kod üretilir, Excel (CSV) olarak indirilip faturaya veya koliye basılır
+  - Yıldız kartları: bakiye, hareket geçmişi, elle yıldız ekleme veya düşme
+  - Hediye talepleri: onaylanınca yıldızlar karttan düşülür; yeni talepler menüde sayıyla görünür
+  - Program Genel Site Ayarları › Yıldız Programı'ndan kapatılabilir; hediyeler Homi Ailesi'ndeki "Gereken yıldız" alanından gelir
 - **Görseller:** Yüklenen görseller otomatik küçültülüp WebP'ye çevrilir. Eski dosyalar silinir (django-cleanup).
 
 ## Yerelde çalıştırma (Windows)
@@ -119,7 +126,7 @@ Güvenlik taramaları:
 ```bash
 pip install -r requirements-dev.txt
 pip-audit                                                   # bağımlılık açıkları
-bandit -r core catalog team dealers homerum -x "*/migrations/*"   # kod taraması
+bandit -r core catalog team dealers rewards homerum -x "*/migrations/*"   # kod taraması
 ```
 
 ## Geliştirme araçları (Claude Code)
@@ -151,6 +158,8 @@ core/       site ayarları, sayfalar, anasayfa bölümleri, gösterge paneli
 catalog/    ürün grupları, ürünler, kampanyalar
 team/       kadro
 dealers/    bayi formu, başvurular, bölgeler, Turnstile
+rewards/    yıldız programı: kupon kodları, yıldız kartları, hediye talepleri
+docs/       EKSIKLER.md: yayından önce tamamlanacaklar
 templates/  sayfa şablonları
 static/     CSS, JS, görseller, vendor/ (GLightbox, Swiper, cookieconsent, Lucide)
 deploy/     sunucu kurulum dosyaları

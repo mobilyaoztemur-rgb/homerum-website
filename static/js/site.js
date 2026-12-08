@@ -32,12 +32,20 @@
     // Homi Ailesi kaydırıcısı (Swiper)
     var el = document.querySelector("[data-family-swiper]");
     if (el && window.Swiper) {
+      var swiperCss = document.querySelector("[data-swiper-css]");
+      if (swiperCss) swiperCss.media = "all";
       new window.Swiper(el, {
         slidesPerView: 1.35,
         spaceBetween: 16,
         speed: reduceMotion ? 0 : 450,
         grabCursor: true,
-        a11y: { prevSlideMessage: "Önceki karakter", nextSlideMessage: "Sonraki karakter" },
+        a11y: {
+          prevSlideMessage: "Önceki karakter",
+          nextSlideMessage: "Sonraki karakter",
+          paginationBulletMessage: "{{index}}. karaktere git",
+          slideLabelMessage: "{{index}} / {{slidesLength}}",
+          slideRole: "group"
+        },
         keyboard: { enabled: true, onlyInViewport: true },
         navigation: { prevEl: "[data-family-prev]", nextEl: "[data-family-next]" },
         pagination: { el: el.querySelector(".swiper-pagination"), clickable: true },

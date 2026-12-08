@@ -21,6 +21,11 @@ def is_enabled():
     return bool(settings.TURNSTILE_SITE_KEY and settings.TURNSTILE_SECRET_KEY)
 
 
+def site_key():
+    """Şablona verilecek anahtar; kapalıysa boş."""
+    return settings.TURNSTILE_SITE_KEY if is_enabled() else ""
+
+
 def verify(token, remote_ip=None):
     """Turnstile jetonunu Cloudflare'e doğrulatır. Kapalıysa her zaman True."""
     if not is_enabled():

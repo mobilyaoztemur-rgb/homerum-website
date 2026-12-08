@@ -2,6 +2,9 @@
 (function () {
   "use strict";
   if (!window.CookieConsent) return;
+  // Stil dosyası sayfanın açılışını bekletmesin diye "print" ile yüklenir; burada etkinleşir.
+  var ccCss = document.querySelector("[data-cc-css]");
+  if (ccCss) ccCss.media = "all";
   var cfg = JSON.parse(document.getElementById("cc-config").textContent);
   var text = JSON.parse(document.getElementById("cc-text").textContent);
 

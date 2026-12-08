@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load site_tags %}
+{% block content %}
+  {% include "partials/page_hero.html" %}
+  <section class="section section-flush-top" id="kartim">
+    <div class="container form-layout">
+      <div class="stars-main">
+        {% if messages %}
+          <div class="stars-messages" role="status">
+            {% for m in messages %}<p class="stars-msg stars-msg-{{ m.tags }}">{{ m }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        {% if card %}
+          <div class="card star-card">
+            <div class="star-card-head">
+              <p class="star-card-hello">Merhaba {{ card.first_name }}</p>
+              <form method="post" action="{% url 'rewards:forget' %}">{% csrf_token %}<button class="link-btn" type="submit">Bu kart benim değil</button></form>
+            </div>
+            <p class="star-balance"><span class="star-balance-num">{{ available }}</span> <span>kullanılabilir yıldız</span></p>
+            {% if reserved %}<p class="star-card-note">{{ reserved }} yıldız onay bekleyen hediye talebinize ayrıldı.</p>{% endif %}
+            <p class="star-card-note">Kart: {{ card.phone_display }}</p>
+          </div>
+        {% endif %}
+
+        <form class="card form-card" method="post" novalidate data-track-form="kupon_kodu">
+          {% csrf_token %}
+          <h2 class="section-title-sm">{% if card %}Yeni kupon kodu girin{% else %}Kupon kodunuzu girin{% endif %}</h2>
+          {% if form.non_field_errors %}<div class="form-alert" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+          <div class="hp-field" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Web sitesi</label>{{ form.website }}</div>
+
+          {% if card %}
+            {{ form.full_name }}{{ form.phone }}{{ form.kvkk_consent }}
+            {% with field=form.code %}{% include "dealers/_field.html" with wide=True %}{% endwith %}
+          {% else %}
+            <div class="form-grid">
+              {% with field=form.code %}{% include "dealers/_field.html" with wide=True %}{% endwith %}
+              {% with field=form.full_name %}{% include "dealers/_field.html" %}{% endwith %}
+              {% with field=form.phone %}{% include "dealers/_field.html" %}{% endwith %}
+            </div>
+            <p class="muted">Daha önce kod girdiyseniz aynı telefon numarasını yazın; yıldızlarınız aynı kartta toplanır.</p>
+            <div class="field consent{% if form.kvkk_consent.errors %} has-error{% endif %}">
+              <label class="check">{{ form.kvkk_consent }}<span>{{ form.kvkk_consent.label }} <a href="{% url 'core:kvkk' %}" target="_blank">Aydınlatma metnini okuyun</a></span></label>
+              {% for e in form.kvkk_consent.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+            </div>
+          {% endif %}
+
+          {% if turnstile_site_key %}<div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-language="tr" data-theme="light"></div>{% endif %}
+          <button class="btn btn-orange btn-lg btn-block" type="submit">{% icon "star" %}Yıldızımı ekle</button>
+        </form>
+      </div>
+
+      <aside class="form-aside">
+        <div class="card aside-card">
+          <h2>Nasıl çalışır?</h2>
+          <ol class="steps">
+            <li>{{ site.stars_rule }}</li>
+            <li>Faturanızdaki ya da kolinizdeki kupon kodunu buraya girin.</li>
+            <li>Yeterli yıldız toplayınca Homi Ailesi'nden hediyenizi seçin.</li>
+            <li>Ekibimiz talebinizi onaylar ve teslimat için sizi arar.</li>
+          </ol>
+        </div>
+        {% if card and history %}
+        <div class="card aside-card">
+          <h2>Son hareketler</h2>
+          <ul class="star-history">
+            {% for t in history %}
+              <li><span>{{ t.created_at|date:"j M" }} · {{ t.get_kind_display }}</span><strong class="{% if t.amount < 0 %}is-minus{% endif %}">{% if t.amount > 0 %}+{% endif %}{{ t.amount }} ★</strong></li>
+            {% endfor %}
+          </ul>
+          {% if requests %}
+            <h3 class="star-sub">Hediye talepleriniz</h3>
+            <ul class="star-history">
+              {% for r in requests %}<li><span>{{ r.character.name }}</span><strong>{{ r.get_status_display }}</strong></li>{% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+
+  {% if gifts %}
+  <section class="section bg-white" id="hediyeler">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-title">Hediyeler</h2>
+        <p class="section-sub">Her Homi Ailesi karakteri bir hediye. Yıldızınız yettiğinde talebinizi gönderin.</p>
+      </header>
+      <ul class="family-grid gift-grid">
+        {% for g in gifts %}
+          <li class="card family-card gift-card" style="--char: {{ g.color }}">
+            <div class="family-media">
+              <img src="{% if g.image %}{{ g.image.url }}{% else %}{% homi_src 'oturan' %}{% endif %}" alt="" loading="lazy" width="180" height="170">
+            </div>
+            <h3 class="family-name">{{ g.name }}</h3>
+            {% if g.gift_description %}<p class="family-role">{{ g.gift_description }}</p>{% endif %}
+            <p class="family-stars">{% icon "star" %}{{ g.stars_needed }} yıldız</p>
+            {% if card %}
+              {% if available >= g.stars_needed %}
+                <form method="post" action="{% url 'rewards:gift' g.pk %}">{% csrf_token %}<button class="btn btn-ink" type="submit">{% icon "gift" %}Bu hediyeyi iste</button></form>
+              {% else %}
+                <progress class="gift-progress" max="{{ g.stars_needed }}" value="{{ available }}" aria-label="{{ g.name }} için ilerleme">{{ available }}/{{ g.stars_needed }}</progress>
+                <p class="muted">{{ available }} / {{ g.stars_needed }}</p>
+              {% endif %}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.body %}
+  <section class="section">
+    <div class="container prose-layout">
+      <h2 class="section-title-sm">Program koşulları</h2>
+      <div class="prose">{{ page.body|safe }}</div>
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}
+{% block extra_js %}{% if turnstile_site_key %}<script nonce="{{ csp_nonce }}" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}{% endblock %}

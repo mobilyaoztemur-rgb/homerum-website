@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "catalog",
     "team",
     "dealers",
+    "rewards",
     # Silinen/değişen görsellerin eski dosyalarını temizler (en sonda olmalı)
     "django_cleanup.apps.CleanupConfig",
 ]
@@ -232,9 +233,9 @@ if not DEBUG:
 SECURE_CSP = {
     "default-src": [CSP.SELF],
     "script-src": [CSP.SELF, CSP.NONCE, "https://www.googletagmanager.com", "https://challenges.cloudflare.com"],
-    "style-src": [CSP.SELF, CSP.NONCE, "https://fonts.googleapis.com"],
+    "style-src": [CSP.SELF, CSP.NONCE],
     "style-src-attr": [CSP.UNSAFE_INLINE],
-    "font-src": [CSP.SELF, "https://fonts.gstatic.com"],
+    "font-src": [CSP.SELF],
     "img-src": [CSP.SELF, "data:", "https://www.googletagmanager.com", "https://*.google-analytics.com", "https://*.googleapis.com", "https://*.gstatic.com"],
     "connect-src": [CSP.SELF, "https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com", "https://challenges.cloudflare.com"],
     "frame-src": ["https://maps.google.com", "https://www.google.com", "https://challenges.cloudflare.com"],
@@ -250,8 +251,8 @@ ADMIN_CSP = {
     "default-src": [CSP.SELF],
     # Unfold (Alpine.js) satır içi kod ve eval kullanır.
     "script-src": [CSP.SELF, CSP.UNSAFE_INLINE, CSP.UNSAFE_EVAL],
-    "style-src": [CSP.SELF, CSP.UNSAFE_INLINE, "https://fonts.googleapis.com"],
-    "font-src": [CSP.SELF, "data:", "https://fonts.gstatic.com"],
+    "style-src": [CSP.SELF, CSP.UNSAFE_INLINE],
+    "font-src": [CSP.SELF, "data:"],
     "img-src": [CSP.SELF, "data:", "blob:"],
     "connect-src": [CSP.SELF],
     "frame-ancestors": [CSP.SELF],
@@ -384,6 +385,21 @@ UNFOLD = {
                     },
                     {"title": "Bölgeler", "icon": "map", "link": reverse_lazy("admin:dealers_region_changelist")},
                     {"title": "İşletme Türleri", "icon": "store", "link": reverse_lazy("admin:dealers_businesstype_changelist")},
+                ],
+            },
+            {
+                "title": "Yıldız Programı",
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "Hediye Talepleri",
+                        "icon": "redeem",
+                        "link": reverse_lazy("admin:rewards_giftrequest_changelist"),
+                        "badge": "rewards.admin.new_gift_badge",
+                    },
+                    {"title": "Yıldız Kartları", "icon": "loyalty", "link": reverse_lazy("admin:rewards_starcard_changelist")},
+                    {"title": "Kupon Setleri", "icon": "confirmation_number", "link": reverse_lazy("admin:rewards_couponbatch_changelist")},
+                    {"title": "Kupon Kodları", "icon": "qr_code_2", "link": reverse_lazy("admin:rewards_coupon_changelist")},
                 ],
             },
             {

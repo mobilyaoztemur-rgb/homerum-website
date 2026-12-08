@@ -55,7 +55,7 @@ def apply(request):
     return render(
         request,
         "dealers/apply.html",
-        {"page": page, "form": form, "turnstile_site_key": settings.TURNSTILE_SITE_KEY if turnstile.is_enabled() else ""},
+        {"page": page, "form": form, "turnstile_site_key": turnstile.site_key()},
     )
 
 
