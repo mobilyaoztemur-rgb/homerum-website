@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {% load static site_tags %}
-{% block title %}{{ group.seo_title|default:group.name }} | {{ site.site_name }}{% endblock %}
-{% block description %}{{ group.meta_description|default:group.short_description|default:site.default_meta_description }}{% endblock %}
-{% block og_title %}{{ group.seo_title|default:group.name }}{% endblock %}
+{% block title %}{{ group.page_title }} | {{ site.site_name }}{% endblock %}
+{% block description %}{{ group.page_description }}{% endblock %}
+{% block og_title %}{{ group.page_title }}{% endblock %}
+{% block og_description %}{{ group.page_description }}{% endblock %}
+{% block og_image %}{% if group.image %}{{ request.scheme }}://{{ request.get_host }}{{ group.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'vendor/glightbox/glightbox.min.css' %}">{% endblock %}
 {% block content %}
   <section class="page-hero">
@@ -21,7 +23,7 @@
   <section class="section section-flush-top">
     <div class="container">
       {% if products %}
-        <p class="result-count">{{ products|length }} ürün</p>
+        <h2 class="result-count">{{ products|length }} ürün</h2>
         <div class="product-grid">
           {% for product in products %}{% include "partials/product_card.html" %}{% endfor %}
         </div>

@@ -4,6 +4,7 @@ from django.db import models
 from django.urls import NoReverseMatch, reverse
 
 from .images import OptimizedImagesMixin
+from .legal_texts import DEALER_CONSENT
 
 ICON_CHOICES = [
     ("home", "Ev"),
@@ -116,7 +117,7 @@ class SiteSettings(OptimizedImagesMixin, SingletonModel):
     kvkk_consent_text = models.CharField(
         "Onay kutusu metni",
         max_length=255,
-        default="Kişisel verilerimin başvurumun değerlendirilmesi için işlenmesini kabul ediyorum.",
+        default=DEALER_CONSENT,
     )
 
     # 3B Homi (three.js / model-viewer)

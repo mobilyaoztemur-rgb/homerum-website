@@ -17,6 +17,11 @@ db.sqlite3-shm
 .env
 .env.*
 !.env.example
+# Anahtar dosyaları (SSH anahtarı, Google servis hesabı JSON'u vb.) asla depoya girmez
+/secrets/
+*.pem
+*.key
+id_ed25519*
 
 # Yedekler
 /backups/
@@ -32,3 +37,6 @@ Thumbs.db
 
 # graphify önbelleği
 graphify-out/cache/
+
+# Lighthouse CI raporları
+.lighthouseci/

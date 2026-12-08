@@ -8,15 +8,20 @@ Bu listenin canlı hâli panelde: **Yayına Hazırlık** (`/yonetim/core/launcht
 
 Hepsi panelden girilebilir.
 
-- [ ] Açık adres (`[Depo / mağaza adresi]`): Genel Site Ayarları › İletişim & Konum
-- [ ] Telefon, WhatsApp, e-posta, Instagram: şu an örnek değerler (`+90 533 000 00 00`, `info@homerum.com`, `@homerum`)
-- [ ] Harita koordinatları (enlem/boylam) ya da Google Haritalar bağlantısı
-- [ ] Çalışma saatleri (şu an tahmini)
+- [x] Açık adres (Gazimağusa, 08.12.2026)
+- [x] Telefon, WhatsApp, e-posta, Instagram: 0539 100 50 01, info@homicy.com, @homerumcy
+- [x] Harita: Google İşletme Profili "Homerum - Kıbrıs Kutusu" bağlantısı ve koordinatlar
+- [x] Çalışma saatleri: hafta içi 08:00–17:30, cumartesi 08:00–13:30
 - [ ] Hakkında › Rakamlarla Homerum (`[000]` gibi değerler; bölüm anasayfada kapalı)
 - [ ] Hakkında › Biz kimiz (`[Kuruluş yılı, merkez ve hizmet bölgesi…]`)
 - [ ] Kadromuz: 5 adet `[Ad Soyad]` kartı
 - [ ] Ürünler: 12 örnek ürün, fotoğrafsız
-- [ ] KVKK ve Çerez metinleri: örnek metin, hukukçu kontrolü gerekiyor
+- [x] KVKK Aydınlatma Metni ve Çerez Politikası, KKTC 89/2007 sayılı Yasa'ya göre yazıldı (6 KKTC şirketinin metni incelendi). Yayından önce hukukçuya okutulmalı ve şunlar netleşmeli:
+  - [ ] Şirketin resmî ticaret ünvanı (metinde marka adı "Homerum Wholesale Housewares" geçiyor)
+  - [ ] Yasa md. 8: Kişisel Verileri Koruma Kurulu'na bildirim/sicil kaydı gerekip gerekmediği
+  - [ ] Yasa md. 10: veri koruma sorumlusu olarak görevlendirilecek çalışan
+  - [ ] Yasa md. 11: yurt dışına aktarım için onay yeterli mi, Kurul'dan Transfer Ruhsatı gerekli mi (sunucu, Cloudflare, Google, Meta KKTC dışında)
+  - [ ] Google Analytics veri saklama süresi 14 ay olarak ayarlanmalı (metinde böyle yazıyor; GA4 varsayılanı 2 ay)
 - [ ] Yıldız Programı: kazanma kuralı (`[Her … TL'lik alışverişinize 1 yıldız]`), koşullar metni ve hediye açıklamaları taslak
 
 ## 2. Homerum'dan gelecek bilgi ve görseller
@@ -32,6 +37,13 @@ Hepsi panelden girilebilir.
 - [ ] Başvuru ve hediye talebi bildirimlerinin gideceği e-posta adresleri
 
 ## 3. Dış kurulumlar (hesaplar)
+
+**Barındırma durumu (08.12.2026, Güzel Hosting paneli incelendi):**
+- Alan adı **homicy.com** Güzel Hosting'de kayıtlı (bitiş 31.10.2027), DNS şu an Güzel'in ad sunucularında.
+- **Kurumsal Pro** e-posta paketi: 10 posta kutusu (info@homicy.com dahil). Cloudflare'e geçerken MX/SPF/DKIM kayıtları aynen taşınmalı.
+- **Limitsiz** paylaşımlı web hosting (gcPanel/cPanel, CloudLinux, 2 GB bellek, 10 eş zamanlı işlem). Sunucuda Python en fazla 3.11; site Django 6.1 ve Python 3.12+ istediği için **bu pakette olduğu gibi çalışmaz**. Karar bekliyor: VPS mi, siteyi paylaşımlı pakete uyarlamak mı?
+
+Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-ANAHTARLARI.md). Anahtarlar yazılınca kurulumu Claude yapar.
 
 - [ ] Alan adının alınması ve Cloudflare'e bağlanması
 - [ ] VPS kurulumu (`deploy/setup.sh` hazır)
@@ -53,6 +65,11 @@ Hepsi panelden girilebilir.
 - [x] **Entegrasyonlar** paneli: e-posta gönderen adı/adresi ve test e-postası; WhatsApp bildirimi; Instagram otomatik akışı; Google ve Cloudflare durum kartları
 - [x] **3B Homi**: Genel Site Ayarları › 3B Homi'den `.glb` model yüklenince anasayfada döner (three.js tabanlı model-viewer)
 - [x] Panel arayüzünün eksik Türkçe metinleri çevrildi (giriş ekranı, filtreler, arama)
+- [x] SEO denetimi ve düzeltmeler: anahtar kelimeli başlık/açıklamalar, canonical, paylaşım görseli, JSON-LD (işletme, site, gezinti yolu, ürün listesi), sitemap tarihleri, `llms.txt`
+- [x] Saklama sürelerini uygulayan aylık temizlik (`purge_personal_data`), 14 günlük log saklama, haritanın yalnızca tıklayınca yüklenmesi
+- [x] GitHub Actions ile kurulum ve yayın: "Sunucu kurulumu", "Cloudflare ayarları", "Yayına al"; anahtarlar GitHub Secrets'ta
+- [x] Otomatik testler (`python manage.py test`) ve GitHub CI: testler, güvenlik taraması, Lighthouse CI (erişilebilirlik ve SEO 100 şartı)
+- [ ] claude-seo (AgriciDaniel/claude-seo) eklentisi: Claude Code içinde `/plugin marketplace add AgriciDaniel/claude-seo` ve `/plugin install claude-seo@agricidaniel-claude-seo` ile kurulmalı (proje ayarına eklenmesi izin gerektirdi)
 
 ### Kararlar
 - Harita: yalnızca Google Haritalar (Apple Haritalar eklenmeyecek)

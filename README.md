@@ -18,6 +18,7 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
 - **Yıldız Programı** (`/yildizlar/`): müşteri faturadaki kupon kodunu telefon numarasıyla girer, yıldız toplar, Homi Ailesi'nden hediye ister.
 - Yazı tipleri kendi sunucumuzda; ziyaretçi IP'si Google'a gönderilmez.
 - KVKK uyumlu çerez onayı: Google Analytics yalnızca onaydan sonra yüklenir.
+- SEO: konum ve anahtar kelimeli başlıklar, sorgu parametresiz canonical, paylaşım görseli (`static/img/og-default.jpg`) ve Twitter kartı, JSON-LD (`WholesaleStore`, `WebSite`, `BreadcrumbList`, ürün gruplarında `ItemList`; `core/seo.py`), güncelleme tarihli `sitemap.xml`, yapay zekâ aramaları için `llms.txt`.
 - SEO: her sayfaya başlık ve açıklama, `sitemap.xml`, `robots.txt` ve LocalBusiness yapısal verisi.
 
 **Yönetim paneli (`/yonetim/`)**
@@ -70,21 +71,19 @@ New-NetFirewallRule -DisplayName "Homerum dev 8010 (yerel ag)" -Direction Inboun
 
 `seed_site` dokümandaki başlangıç içeriğini ekler. Var olan kayıtlara dokunmadığı için tekrar çalıştırmak güvenlidir.
 
-## Sunucuya kurulum (Ubuntu 24.04 VPS)
+## Sunucuya kurulum ve yayın (GitHub Actions)
 
-```bash
-sudo bash deploy/setup.sh https://github.com/<hesap>/homerum-website.git
-```
+Kurulum ve güncellemeler GitHub üzerinden yapılır; anahtarlar GitHub Secrets'ta durur.
+Adım adım: **[docs/API-ANAHTARLARI.md](docs/API-ANAHTARLARI.md)**.
 
-Betiğin yaptıkları:
-- Paketleri kurar, `homerum` kullanıcısını açar ve kodu `/srv/homerum/app` altına çeker.
-- Veritabanını ve yüklenen görselleri `/srv/homerum/data` altına koyar.
-- gunicorn'u systemd servisi olarak çalıştırır.
-- nginx'i ayarlar.
-- Cloudflare IP güncellemesini ve günlük yedeği cron'a ekler.
-- UFW güvenlik duvarını açar.
+| İş akışı | Görevi |
+|---|---|
+| **Sunucu kurulumu** (elle) | Boş Ubuntu 22.04/24.04 VPS'e paketler, Python 3.12+, nginx, gunicorn, yedek, UFW, yönetici hesabı |
+| **Cloudflare ayarları** (elle) | DNS (e-posta kayıtlarını koruyarak), Origin sertifikası, SSL "Full (strict)", Turnstile, Search Console TXT |
+| **Yayına al** (otomatik) | main'e push'ta CI geçince kodu kopyalar, yedek alır, veritabanını günceller, yeniden başlatır, sağlık kontrolü yapar |
 
-Sonraki güncellemeler için `sudo bash /srv/homerum/app/deploy/update.sh` çalıştırın. Bu betik önce yedek alır, sonra günceller.
+Sunucuda `.env`, `deploy/production.env` (git'te, gizli olmayan ayarlar) + `shared/server.env`
+(sunucuda üretilen gizli anahtarlar) + `shared/github.env` (GitHub Secrets) birleştirilerek üretilir.
 
 | Dosya | Görevi |
 |---|---|
@@ -92,6 +91,10 @@ Sonraki güncellemeler için `sudo bash /srv/homerum/app/deploy/update.sh` çal�
 | `deploy/nginx-homerum.conf` | nginx: HTTPS, statik dosyalar, yalnızca Cloudflare erişimi |
 | `deploy/cloudflare-ips.sh` | Cloudflare IP listesini günlük günceller (gerçek IP ve erişim izni) |
 | `deploy/backup.sh` | SQLite ve görsellerin günlük yedeği, 14 gün saklanır |
+| `deploy/setup.sh`, `deploy/update.sh` | Sunucuda ilk kurulum ve güncelleme (iş akışları çalıştırır) |
+| `deploy/render_env.sh`, `deploy/production.env` | Sunucudaki `.env`'yi üretir |
+| `deploy/cloudflare_setup.py` | Cloudflare API ile kurulum (sunucuda çalışır) |
+| `deploy/ci_*.sh` | İş akışlarının SSH, kopyalama ve secret aktarma adımları |
 
 ## Cloudflare ayarları
 
@@ -131,6 +134,7 @@ Güvenlik taramaları:
 pip install -r requirements-dev.txt
 pip-audit                                                   # bağımlılık açıkları
 bandit -r core catalog team dealers rewards homerum -x "*/migrations/*"   # kod taraması
+python manage.py test                                                    # uçtan uca testler (tests/)
 ```
 
 ## Geliştirme araçları (Claude Code)
@@ -163,7 +167,9 @@ catalog/    ürün grupları, ürünler, kampanyalar
 team/       kadro
 dealers/    bayi formu, başvurular, bölgeler, Turnstile
 rewards/    yıldız programı: kupon kodları, yıldız kartları, hediye talepleri
-docs/       EKSIKLER.md: yayından önce tamamlanacaklar
+tests/      uçtan uca testler (sayfalar, SEO, formlar, Yıldız Programı, panel, entegrasyonlar)
+.github/    CI: her push'ta testler, güvenlik taraması ve Lighthouse CI (lighthouserc.json)
+docs/       EKSIKLER.md: yayından önce tamamlanacaklar; API-ANAHTARLARI.md: dış servis anahtarları
 locale/     panel arayüzünün Türkçesi (değiştirince: python locale/build_mo.py)
 templates/  sayfa şablonları
 static/     CSS, JS, görseller, vendor/ (GLightbox, Swiper, cookieconsent, Lucide)

@@ -14,7 +14,12 @@
       </ul>
       <div class="map-block">
         <div class="card map-frame">
-          <iframe src="{{ site|map_embed_url }}" title="{{ site.site_name }} konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          {# Google çerezleri ziyaretçi istemeden yüklenmesin: harita dokununca açılır (Çerez Politikası) #}
+          <div class="map-consent" data-map-src="{{ site|map_embed_url }}" data-map-title="{{ site.site_name }} konumu">
+            <span class="map-consent-icon">{% icon "map-pin" %}</span>
+            <p>Harita Google Haritalar'dan yüklenir ve Google çerez kullanabilir.</p>
+            <button type="button" class="btn btn-ink" data-map-load>{% icon "map" %}Haritayı göster</button>
+          </div>
         </div>
         <a class="btn btn-orange btn-lg btn-block" href="{{ site|directions_url }}" target="_blank" rel="noopener" data-track="yol_tarifi">{% icon "navigation" %}Yol tarifi al</a>
       </div>

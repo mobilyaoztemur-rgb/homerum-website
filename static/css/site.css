@@ -177,7 +177,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: block; padding: .8rem .25rem; border-bottom: 1px solid var(--line);
   font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; text-decoration: none;
 }
-.site-nav a[aria-current="page"] { color: var(--orange); }
+.site-nav a[aria-current="page"] { color: var(--orange-ink); }
 .nav-cta { justify-self: start; }
 
 @media (min-width: 64rem) {
@@ -289,7 +289,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .crumbs { display: flex; align-items: center; gap: .35rem; margin-bottom: .9rem; font-weight: 700; color: var(--ink-soft); }
 .crumbs .icon { width: 1em; height: 1em; }
-.crumbs a { color: var(--orange); }
+.crumbs a { color: var(--orange-ink); }
 
 /* ---------- Kartlar ---------- */
 .card { background: var(--paper); border: var(--border); border-radius: var(--radius); box-shadow: var(--lift); }
@@ -336,7 +336,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* Ürün kartı */
-.result-count { font-weight: 700; color: var(--ink-soft); margin-bottom: 1rem; }
+.result-count { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--ink-soft); margin-bottom: 1rem; }
 .product-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
 .product-card { display: flex; flex-direction: column; overflow: hidden; }
 .product-media { position: relative; aspect-ratio: 1; background: var(--cream); border-bottom: var(--border); }
@@ -350,7 +350,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .product-placeholder .icon { width: 72px; height: 72px; stroke-width: 1.3; }
 .product-body { display: flex; flex-direction: column; gap: .35rem; flex: 1; padding: 1rem 1rem 1.1rem; }
 .product-name { font-size: 1.2rem; }
-.product-code { font-size: .85rem; font-weight: 700; color: var(--orange); }
+.product-code { font-size: .85rem; font-weight: 700; color: var(--orange-ink); }
 .product-desc { color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
 .product-body > .btn { margin-top: auto; }
 .product-body > :nth-last-child(2) { margin-bottom: .75rem; }
@@ -465,7 +465,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .prose > * + * { margin-top: 1rem; }
 .prose h2, .prose h3 { margin-top: 2rem; font-size: var(--fs-lg); }
 .prose ul, .prose ol { padding-left: 1.25rem; }
-.prose a { color: var(--orange); font-weight: 700; }
+.prose a { color: var(--orange-ink); font-weight: 700; }
+.prose table { display: block; overflow-x: auto; width: 100%; margin: 1rem 0 1.5rem; border-collapse: collapse; font-size: .95rem; }
+.prose th, .prose td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { font-weight: 800; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.prose td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .875rem; white-space: nowrap; }
 .value-grid { list-style: none; display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: 2rem; }
 .value-card { padding: 1.5rem; display: grid; gap: .6rem; align-content: start; }
 .value-card h3 { font-size: 1.3rem; margin-top: .4rem; }
@@ -482,7 +486,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .team-initials { font-family: var(--font-display); font-size: 4rem; font-weight: 800; color: color-mix(in srgb, var(--ink) 62%, var(--cream)); }
 .team-body { padding: 1.1rem 1.1rem 1.25rem; display: grid; gap: .2rem; }
 .team-name { font-size: 1.3rem; }
-.team-title { font-weight: 700; color: var(--orange); }
+.team-title { font-weight: 700; color: var(--orange-ink); }
 .team-region { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink-soft); font-size: .95rem; }
 .team-region .icon { width: 1em; height: 1em; }
 .team-actions { display: flex; gap: .6rem; margin-top: .9rem; }
@@ -511,12 +515,15 @@ a.contact-item:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 v
 .contact-item > span:last-child { display: grid; gap: .05rem; min-width: 0; }
 .contact-label { font-size: .875rem; font-weight: 700; color: var(--ink-soft); }
 .contact-item strong { font-size: 1.1rem; overflow-wrap: anywhere; }
-.contact-hint { font-size: .875rem; color: var(--orange); font-weight: 700; }
+.contact-hint { font-size: .875rem; color: var(--orange-ink); font-weight: 700; }
 .hours-line { font-size: 1rem !important; }
 .map-block { display: grid; gap: 1rem; }
 @media (min-width: 64rem) { .map-block { position: sticky; top: 6.5rem; } }
 .map-frame { overflow: hidden; aspect-ratio: 4 / 3; }
 .map-frame iframe { width: 100%; height: 100%; border: 0; }
+.map-consent { height: 100%; display: grid; place-content: center; justify-items: center; gap: .75rem; padding: 1.5rem; text-align: center; background: var(--cream-deep); }
+.map-consent p { max-width: 22rem; color: var(--ink-soft); font-size: .95rem; }
+.map-consent-icon .icon { width: 40px; height: 40px; color: var(--orange); }
 
 /* ---------- Bayi formu ---------- */
 .form-layout { display: grid; gap: 2rem; }
@@ -526,7 +533,7 @@ a.contact-item:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 v
 @media (min-width: 40rem) { .form-grid { grid-template-columns: 1fr 1fr; } .field-wide { grid-column: 1 / -1; } }
 .field { display: grid; gap: .4rem; }
 .field label, .field legend { font-weight: 700; }
-.req { color: var(--orange); }
+.req { color: var(--orange-ink); }
 .optional { font-weight: 500; color: var(--ink-soft); font-size: .9rem; }
 .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
   width: 100%; min-height: 52px; padding: .75rem .95rem;

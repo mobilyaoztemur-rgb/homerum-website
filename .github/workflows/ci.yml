@@ -1,0 +1,73 @@
+# Her push ve pull request'te: Django kontrolleri, testler, güvenlik taraması
+# ve Lighthouse CI (erişilebilirlik, SEO, iyi uygulamalar, performans).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.13"
+  DJANGO_SECRET_KEY: ci-only-not-secret-0123456789abcdefghijklmnopqrstuvwxyz
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Django kontrolleri
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          DJANGO_DEBUG=false python manage.py check --deploy --fail-level WARNING
+      - name: Testler
+        run: python manage.py test
+      - name: Güvenlik taraması
+        run: |
+          bandit -q -r core catalog team dealers rewards homerum -x "*/migrations/*"
+          pip-audit -r requirements.txt
+
+  lighthouse:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_DEBUG: "false"
+      DJANGO_SSL_REDIRECT: "false"
+      DJANGO_HSTS_SECONDS: "0"
+      DJANGO_SERVE_MEDIA: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r requirements.txt
+      - name: Örnek içerikle siteyi başlat
+        run: |
+          python manage.py migrate --noinput
+          python manage.py seed_site
+          python manage.py collectstatic --noinput
+          python manage.py runserver 127.0.0.1:8000 --nostatic --noreload &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.1 autorun
+      - name: Raporlar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-raporlari
+          path: .lighthouseci
+          retention-days: 14

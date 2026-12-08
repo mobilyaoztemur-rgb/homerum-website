@@ -6,6 +6,7 @@ Gizli ve ortama göre değişen değerler `.env` dosyasından okunur
 """
 
 import os
+import sys
 from pathlib import Path
 
 from django.templatetags.static import static
@@ -169,6 +170,17 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", BASE_DIR / "media"))
+
+SERVE_MEDIA = env_bool("DJANGO_SERVE_MEDIA", False)
+
+# Testler gerçek yüklemelere ve önbelleğe dokunmasın
+TESTING = len(sys.argv) > 1 and sys.argv[1] == "test"
+if TESTING:
+    import tempfile
+
+    MEDIA_ROOT = Path(tempfile.mkdtemp(prefix="homerum-test-media-"))
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {

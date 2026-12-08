@@ -28,8 +28,11 @@ class ProductGroup(OptimizedImagesMixin, models.Model):
     is_active = models.BooleanField("Yayında", default=True)
     show_on_home = models.BooleanField("Anasayfada göster", default=True)
     order = models.PositiveIntegerField("Sıra", default=0, db_index=True)
-    seo_title = models.CharField("SEO başlığı", max_length=70, blank=True)
-    meta_description = models.CharField("SEO açıklaması", max_length=170, blank=True)
+    seo_title = models.CharField("SEO başlığı", max_length=70, blank=True, help_text="Boşsa “Toptan {grup adı} – KKTC” kullanılır.")
+    meta_description = models.CharField(
+        "SEO açıklaması", max_length=170, blank=True, help_text="Boşsa kısa açıklamadan otomatik üretilir."
+    )
+    updated_at = models.DateTimeField("Güncellendi", auto_now=True)
 
     class Meta:
         verbose_name = "Ürün grubu"
@@ -47,6 +50,18 @@ class ProductGroup(OptimizedImagesMixin, models.Model):
                 slug, i = f"{base}-{i}", i + 1
             self.slug = slug
         super().save(*args, **kwargs)
+
+    @property
+    def page_title(self):
+        return self.seo_title or f"Toptan {self.name} – KKTC"
+
+    @property
+    def page_description(self):
+        if self.meta_description:
+            return self.meta_description
+        lead = (self.short_description or self.name).rstrip(".")
+        text = f"{lead}. Homerum'dan toptan fiyatla; KKTC genelinde market, züccaciye ve bayilere. Fiyat için WhatsApp'tan yazın."
+        return text if len(text) <= 160 else text[:157].rsplit(" ", 1)[0] + "…"
 
     def get_absolute_url(self):
         return reverse("catalog:group", args=[self.slug])

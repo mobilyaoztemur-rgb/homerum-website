@@ -2,23 +2,43 @@ from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
 from catalog.models import ProductGroup
-from core.models import SiteSettings
+from core.models import Page, SiteSettings
+
+# Sitemap adı -> Page anahtarı (son güncelleme tarihi için)
+STATIC_PAGES = {
+    "core:home": "home",
+    "catalog:groups": "products",
+    "core:about": "about",
+    "team:list": "team",
+    "core:contact": "contact",
+    "dealers:apply": "dealer",
+    "rewards:index": "stars",
+    "core:kvkk": "kvkk",
+    "core:cookies": "cookies",
+}
 
 
 class StaticSitemap(Sitemap):
     changefreq = "weekly"
 
     def items(self):
-        items = ["core:home", "catalog:groups", "core:about", "team:list", "core:contact", "dealers:apply", "core:kvkk", "core:cookies"]
-        if SiteSettings.load().stars_enabled:
-            items.append("rewards:index")
+        items = list(STATIC_PAGES)
+        if not SiteSettings.load().stars_enabled:
+            items.remove("rewards:index")
         return items
 
     def location(self, item):
         return reverse(item)
 
+    def lastmod(self, item):
+        if not hasattr(self, "_updated"):
+            self._updated = dict(Page.objects.values_list("key", "updated_at"))
+        return self._updated.get(STATIC_PAGES[item])
+
     def priority(self, item):
-        return 1.0 if item == "core:home" else 0.7
+        if item == "core:home":
+            return 1.0
+        return 0.3 if item in ("core:kvkk", "core:cookies") else 0.7
 
 
 class ProductGroupSitemap(Sitemap):
@@ -27,3 +47,7 @@ class ProductGroupSitemap(Sitemap):
 
     def items(self):
         return ProductGroup.objects.filter(is_active=True)
+
+    def lastmod(self, obj):
+        latest = obj.products.filter(is_active=True).order_by("-updated_at").values_list("updated_at", flat=True).first()
+        return max(filter(None, [obj.updated_at, latest]), default=None)

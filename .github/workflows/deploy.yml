@@ -1,0 +1,69 @@
+# Yayına al: main'e her push'ta testler (CI) geçerse siteyi sunucuya gönderir.
+# Elle de çalıştırılabilir: Actions › "Yayına al" › Run workflow.
+# Gerekli GitHub Secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY (ayrıntı: docs/API-ANAHTARLARI.md)
+name: Yayına al
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER || 'root' }}
+      VPS_PORT: ${{ secrets.VPS_SSH_PORT || '22' }}
+    steps:
+      - name: Sunucu bilgisi var mı?
+        id: gate
+        run: |
+          if [ -z "$VPS_HOST" ]; then
+            echo "::notice::VPS_HOST secret'ı henüz girilmemiş; yayına alma atlandı."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: SSH hazırlığı
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
+        run: bash deploy/ci_ssh_setup.sh
+
+      - name: Kodu sunucuya kopyala
+        if: steps.gate.outputs.ready == 'true'
+        run: bash deploy/ci_sync.sh
+
+      - name: GitHub Secrets'ı sunucuya yaz
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
+          EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
+          EMAIL_HOST_USER: ${{ secrets.EMAIL_HOST_USER }}
+          EMAIL_HOST_PASSWORD: ${{ secrets.EMAIL_HOST_PASSWORD }}
+          DEFAULT_FROM_EMAIL: ${{ secrets.DEFAULT_FROM_EMAIL }}
+          DJANGO_ADMIN_URL: ${{ secrets.DJANGO_ADMIN_URL }}
+        run: bash deploy/ci_push_secrets.sh
+
+      - name: Güncelle ve yeniden başlat
+        if: steps.gate.outputs.ready == 'true'
+        run: ssh homerum-vps "$SUDO bash /srv/homerum/app/deploy/update.sh"

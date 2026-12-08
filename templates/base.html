@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% with seo_title=page.seo_title|default:page.hero_title %}
+  {% firstof page.seo_title page.hero_title "" as seo_title %}
   <title>{% block title %}{% if seo_title %}{{ seo_title }} | {% endif %}{{ site.site_name }}{% endblock %}</title>
-  {% endwith %}
   <meta name="description" content="{% block description %}{{ page.meta_description|default:site.default_meta_description }}{% endblock %}">
-  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  {% canonical_url as canonical %}
+  <link rel="canonical" href="{{ canonical }}">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="{{ site.site_name }}">
   <meta property="og:title" content="{% block og_title %}{{ page.seo_title|default:site.site_name }}{% endblock %}">
-  <meta property="og:description" content="{{ page.meta_description|default:site.default_meta_description }}">
-  <meta property="og:url" content="{{ request.build_absolute_uri }}">
-  {% if page.og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ page.og_image.url }}">{% elif site.og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site.og_image.url }}">{% endif %}
+  <meta property="og:description" content="{% block og_description %}{{ page.meta_description|default:site.default_meta_description }}{% endblock %}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{% block og_image %}{% og_image_url %}{% endblock %}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="{{ site.color_black }}">
   {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
   <link rel="icon" type="image/png" href="{% if site.favicon %}{{ site.favicon.url }}{% else %}{% static 'img/favicon.png' %}{% endif %}">
@@ -23,9 +25,7 @@
   {% block extra_css %}{% endblock %}
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <style nonce="{{ csp_nonce }}">:root{--cream:{{ site.color_cream }};--ink:{{ site.color_black }};--orange:{{ site.color_orange }};--paper:{{ site.color_white }};--gold:{{ site.color_gold }}}</style>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Store","name":"{{ site.site_name|escapejs }}","slogan":"{{ site.slogan|escapejs }}","url":"{{ request.scheme }}://{{ request.get_host }}/","telephone":"{{ site.phone|escapejs }}","email":"{{ site.email|escapejs }}","address":{"@type":"PostalAddress","streetAddress":"{{ site.address|escapejs }}","addressCountry":"CY"}{% if site.latitude and site.longitude %},"geo":{"@type":"GeoCoordinates","latitude":{{ site.latitude }},"longitude":{{ site.longitude }}}{% endif %}{% if site.instagram %},"sameAs":["{{ site.instagram|instagram_url }}"]{% endif %}}
-  </script>
+  <script type="application/ld+json">{% seo_jsonld %}</script>
   {% if site.head_extra %}{{ site.head_extra|safe }}{% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}">

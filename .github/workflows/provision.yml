@@ -1,0 +1,70 @@
+# Sunucu kurulumu: boş bir Ubuntu VPS'i siteye hazırlar (bir kez çalıştırılır;
+# tekrar çalıştırmak zararsızdır). Actions › "Sunucu kurulumu" › Run workflow.
+name: Sunucu kurulumu
+
+on:
+  workflow_dispatch:
+    inputs:
+      onay:
+        description: "Sunucuya paket kurulacak, güvenlik duvarı açılacak. Onaylıyorsanız EVET yazın."
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  provision:
+    if: inputs.onay == 'EVET'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER || 'root' }}
+      VPS_PORT: ${{ secrets.VPS_SSH_PORT || '22' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SSH hazırlığı
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
+        run: bash deploy/ci_ssh_setup.sh
+
+      - name: Sunucu bilgisi
+        run: ssh homerum-vps 'cat /etc/os-release | head -3; nproc; free -h | head -2; df -h / | tail -1'
+
+      - name: Kodu sunucuya kopyala
+        run: bash deploy/ci_sync.sh
+
+      - name: GitHub Secrets'ı sunucuya yaz
+        env:
+          EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
+          EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
+          EMAIL_HOST_USER: ${{ secrets.EMAIL_HOST_USER }}
+          EMAIL_HOST_PASSWORD: ${{ secrets.EMAIL_HOST_PASSWORD }}
+          DEFAULT_FROM_EMAIL: ${{ secrets.DEFAULT_FROM_EMAIL }}
+          DJANGO_ADMIN_URL: ${{ secrets.DJANGO_ADMIN_URL }}
+        run: bash deploy/ci_push_secrets.sh
+
+      - name: Kurulum
+        run: ssh homerum-vps "$SUDO env SSH_PORT=$VPS_PORT bash /srv/homerum/app/deploy/setup.sh"
+
+      - name: Yönetici hesabı (ADMIN_USERNAME / ADMIN_PASSWORD secret'ları varsa)
+        env:
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+        run: |
+          if [ -z "$ADMIN_USERNAME" ] || [ -z "$ADMIN_PASSWORD" ]; then
+            echo "::notice::ADMIN_USERNAME/ADMIN_PASSWORD yok; yönetici hesabı oluşturulmadı."
+            exit 0
+          fi
+          {
+            printf 'DJANGO_SUPERUSER_USERNAME=%q\n' "$ADMIN_USERNAME"
+            printf 'DJANGO_SUPERUSER_PASSWORD=%q\n' "$ADMIN_PASSWORD"
+            printf 'DJANGO_SUPERUSER_EMAIL=%q\n' "${ADMIN_EMAIL:-info@homicy.com}"
+          } | ssh homerum-vps "$SUDO bash -c 'set -a; . /dev/stdin; set +a; cd /srv/homerum/app && runuser -m -u homerum -- /srv/homerum/venv/bin/python manage.py createsuperuser --noinput 2>&1 | grep -v -i password || true'"

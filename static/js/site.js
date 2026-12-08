@@ -28,6 +28,20 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Harita: Google çerezleri ziyaretçi istemeden yüklenmesin
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-map-load]");
+    if (!btn) return;
+    var box = btn.closest("[data-map-src]");
+    var frame = document.createElement("iframe");
+    frame.src = box.getAttribute("data-map-src");
+    frame.title = box.getAttribute("data-map-title");
+    frame.referrerPolicy = "no-referrer-when-downgrade";
+    frame.allowFullscreen = true;
+    box.replaceWith(frame);
+    frame.focus();
+  });
+
   window.addEventListener("load", function () {
     // Homi Ailesi kaydırıcısı (Swiper)
     var el = document.querySelector("[data-family-swiper]");

@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "catalog/models.py": {
-    "mtime": 1796651511.0,
-    "seen": 1796652762.2646904,
-    "ast_hash": "e535b1757e0e1d3039d28fe125519ccd",
+    "mtime": 1796715733.206889,
+    "seen": 1796716537.0821092,
+    "ast_hash": "0557815a7ddfa17b5c7e429bdb5e3084",
     "semantic_hash": ""
   },
   "catalog/tests.py": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "core/management/commands/seed_site.py": {
-    "mtime": 1796711375.577447,
-    "seen": 1796712059.7213206,
-    "ast_hash": "9c42e36e0eb8701ce51ecc9297fd3e7d",
+    "mtime": 1796717649.6015663,
+    "seen": 1796717722.2339916,
+    "ast_hash": "65ef33f0e76147e0c6aba03467e26d4a",
     "semantic_hash": ""
   },
   "core/middleware.py": {
@@ -420,15 +420,15 @@
     "semantic_hash": ""
   },
   "core/models.py": {
-    "mtime": 1796711774.734404,
-    "seen": 1796712059.7213302,
-    "ast_hash": "8611605e5f4a0a04d3d77bc6c29c8337",
+    "mtime": 1796717596.7406998,
+    "seen": 1796717722.2340024,
+    "ast_hash": "8b06222878a47aa88c17cbb56a2ed585",
     "semantic_hash": ""
   },
   "core/sitemaps.py": {
-    "mtime": 1796710052.2046797,
-    "seen": 1796710659.34175,
-    "ast_hash": "b0b39e606eb5e682bbd4f4ad8904a480",
+    "mtime": 1796715783.0165133,
+    "seen": 1796716537.0821378,
+    "ast_hash": "a7b581473d57b8650ee6d818f720a76c",
     "semantic_hash": ""
   },
   "core/templatetags/__init__.py": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "core/templatetags/site_tags.py": {
-    "mtime": 1796711364.673501,
-    "seen": 1796712059.7213335,
-    "ast_hash": "962d1eeef2434aaee62d6f31826e320f",
+    "mtime": 1796716749.3256676,
+    "seen": 1796717722.2340066,
+    "ast_hash": "1fedc9990d253f54f077d1ca51d46e61",
     "semantic_hash": ""
   },
   "core/tests.py": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "core/views.py": {
-    "mtime": 1796711730.5741696,
-    "seen": 1796712059.7213364,
-    "ast_hash": "417c4f33c7cfcca68b0bed05d29770c2",
+    "mtime": 1796715822.1107082,
+    "seen": 1796716537.082142,
+    "ast_hash": "bd7921bae9387b68d5e4b1ef5bb648e3",
     "semantic_hash": ""
   },
   "dealers/__init__.py": {
@@ -546,15 +546,15 @@
     "semantic_hash": ""
   },
   "deploy/setup.sh": {
-    "mtime": 1796711610.3600647,
-    "seen": 1796712059.721349,
-    "ast_hash": "b48230641851b0524127cb8b5ec7c53a",
+    "mtime": 1796717626.0155356,
+    "seen": 1796717722.2340262,
+    "ast_hash": "8e992453b24cd617cbe21fc4f6deec68",
     "semantic_hash": ""
   },
   "deploy/update.sh": {
-    "mtime": 1796652485.0,
-    "seen": 1796652762.2647216,
-    "ast_hash": "1b4013be42af474e61051290cc58aaf0",
+    "mtime": 1796717336.8853064,
+    "seen": 1796717722.2340271,
+    "ast_hash": "24dda31d29ed3a553fa169434990a5b7",
     "semantic_hash": ""
   },
   "homerum/__init__.py": {
@@ -570,15 +570,15 @@
     "semantic_hash": ""
   },
   "homerum/settings.py": {
-    "mtime": 1796711994.0476048,
-    "seen": 1796712059.7213528,
-    "ast_hash": "2c7b9dce089d02bfb0ad7c97f009850e",
+    "mtime": 1796715909.8749547,
+    "seen": 1796716537.0821588,
+    "ast_hash": "1ebf3b8b785fbe85fc9f13e19dbd6fab",
     "semantic_hash": ""
   },
   "homerum/urls.py": {
-    "mtime": 1796710052.2046797,
-    "seen": 1796710659.341772,
-    "ast_hash": "3ae9219b9df230bc41621dfb301f4753",
+    "mtime": 1796715909.8749547,
+    "seen": 1796716537.0821595,
+    "ast_hash": "14bd78d4d20fe2f828434929bd18e840",
     "semantic_hash": ""
   },
   "homerum/wsgi.py": {
@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "static/css/site.css": {
-    "mtime": 1796711677.9189427,
-    "seen": 1796712059.7213666,
-    "ast_hash": "3ad271360ff71a2b8f4e2feb2115de06",
+    "mtime": 1796717687.482007,
+    "seen": 1796717722.2340448,
+    "ast_hash": "d52c83a37fa31066a131200f652d5dba",
     "semantic_hash": ""
   },
   "static/js/consent.js": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "static/js/site.js": {
-    "mtime": 1796710421.50402,
-    "seen": 1796710659.3417845,
-    "ast_hash": "e8a415fc0e716c6fccfd99a70bbb6fca",
+    "mtime": 1796717611.7274785,
+    "seen": 1796717722.2340465,
+    "ast_hash": "515815a36edeea8739d2e686ec817b72",
     "semantic_hash": ""
   },
   "static/vendor/cookieconsent/cookieconsent.css": {
@@ -750,9 +750,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796712048.3341484,
-    "seen": 1796712059.7213948,
-    "ast_hash": "d348ea01d0adfed3e49d08f497192eb4",
+    "mtime": 1796717453.71844,
+    "seen": 1796717722.2340746,
+    "ast_hash": "24e222379cd63a29e55e1c4de64b5214",
     "semantic_hash": ""
   },
   "requirements-dev.txt": {
@@ -798,15 +798,15 @@
     "semantic_hash": ""
   },
   "templates/base.html": {
-    "mtime": 1796710428.978323,
-    "seen": 1796710659.3418198,
-    "ast_hash": "53518ad3c4a476d413a39fbbec986388",
+    "mtime": 1796715975.0833037,
+    "seen": 1796716537.082213,
+    "ast_hash": "1fdbc18601a93fb630f4288c39f71698",
     "semantic_hash": ""
   },
   "templates/catalog/group_detail.html": {
-    "mtime": 1796711364.673501,
-    "seen": 1796712059.7214057,
-    "ast_hash": "9aa127f8e5e245ff3db51e814effb0db",
+    "mtime": 1796715783.0165133,
+    "seen": 1796716537.0822136,
+    "ast_hash": "fd0c0d91ffc3d10a295b8feb6695f9fa",
     "semantic_hash": ""
   },
   "templates/catalog/group_list.html": {
@@ -822,9 +822,9 @@
     "semantic_hash": ""
   },
   "templates/core/contact.html": {
-    "mtime": 1796651845.0,
-    "seen": 1796652762.2647643,
-    "ast_hash": "63ea1c8987b72d32fd01c110e864865a",
+    "mtime": 1796717611.7274785,
+    "seen": 1796717722.234089,
+    "ast_hash": "9cf817e5ec52d5d82e756e941eda6c73",
     "semantic_hash": ""
   },
   "templates/core/home.html": {
@@ -1056,9 +1056,9 @@
     "semantic_hash": ""
   },
   "rewards/forms.py": {
-    "mtime": 1796710026.16346,
-    "seen": 1796710659.3417768,
-    "ast_hash": "2cc893024e9b8cfe27e2a9fc25957cc9",
+    "mtime": 1796717596.7406998,
+    "seen": 1796717722.234038,
+    "ast_hash": "d7fae708eab5bc5e3a2d6ed6c1b9bcf8",
     "semantic_hash": ""
   },
   "rewards/migrations/0001_initial.py": {
@@ -1098,9 +1098,9 @@
     "semantic_hash": ""
   },
   "docs/EKSIKLER.md": {
-    "mtime": 1796712048.3341484,
-    "seen": 1796712059.7213957,
-    "ast_hash": "f75000bde6755e779e78201fff436c59",
+    "mtime": 1796717715.6780238,
+    "seen": 1796717722.2340763,
+    "ast_hash": "c7ccd7ceb13f3805442d0544f2c1fe91",
     "semantic_hash": ""
   },
   "static/fonts/OFL-bricolage-grotesque.txt": {
@@ -1227,6 +1227,120 @@
     "mtime": 1796711835.2187145,
     "seen": 1796712059.7214031,
     "ast_hash": "61189765fd6bac2da53ce5ef6132ba44",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1796716022.524355,
+    "seen": 1796716537.0821013,
+    "ast_hash": "6e4d6ec8ae6cf9b961dd1536f3b63dda",
+    "semantic_hash": ""
+  },
+  "catalog/migrations/0002_group_updated_at.py": {
+    "mtime": 1796715738.4377706,
+    "seen": 1796716537.0821073,
+    "ast_hash": "36852260e50824bbcaa34e80f0d64611",
+    "semantic_hash": ""
+  },
+  "core/seo.py": {
+    "mtime": 1796715764.0646698,
+    "seen": 1796716537.0821369,
+    "ast_hash": "d4bb6e0e6c0aaa7e9c6bc35c3d8d63fb",
+    "semantic_hash": ""
+  },
+  "lighthouserc.json": {
+    "mtime": 1796716022.512637,
+    "seen": 1796716537.0821612,
+    "ast_hash": "50b99a0605373c84b509bbcd105a85b9",
+    "semantic_hash": ""
+  },
+  "tests/__init__.py": {
+    "mtime": 1796715939.9889636,
+    "seen": 1796716537.0821893,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "tests/test_site.py": {
+    "mtime": 1796717638.322032,
+    "seen": 1796717722.2340622,
+    "ast_hash": "943a1d9d287e7dc946d18864b859cd25",
+    "semantic_hash": ""
+  },
+  "static/img/og-default.jpg": {
+    "mtime": 1796715718.868311,
+    "seen": 1796716537.082243,
+    "ast_hash": "bf31970f3bf057296aedc3a1a77e69b5",
+    "semantic_hash": ""
+  },
+  "docs/API-ANAHTARLARI.md": {
+    "mtime": 1796717439.2435887,
+    "seen": 1796717722.2340753,
+    "ast_hash": "0ae2b07a7b77296e41b3a821f031d81d",
+    "semantic_hash": ""
+  },
+  ".github/workflows/cloudflare.yml": {
+    "mtime": 1796717305.697826,
+    "seen": 1796717722.2339647,
+    "ast_hash": "bd20828b47e0bc97140cad934d513770",
+    "semantic_hash": ""
+  },
+  ".github/workflows/deploy.yml": {
+    "mtime": 1796717305.5795176,
+    "seen": 1796717722.233966,
+    "ast_hash": "0f3bab5f388b45485152d2022c607f30",
+    "semantic_hash": ""
+  },
+  ".github/workflows/provision.yml": {
+    "mtime": 1796717402.5884957,
+    "seen": 1796717722.233967,
+    "ast_hash": "8163db4db02bf427dfced1a92cc11736",
+    "semantic_hash": ""
+  },
+  "core/legal_texts.py": {
+    "mtime": 1796717557.8960984,
+    "seen": 1796717722.2339878,
+    "ast_hash": "c95bf93a0e887dd80ce07d4788dcfb08",
+    "semantic_hash": ""
+  },
+  "core/management/commands/purge_personal_data.py": {
+    "mtime": 1796717667.4880059,
+    "seen": 1796717722.2339907,
+    "ast_hash": "92f472e67d815355e4b41c49bcc35c55",
+    "semantic_hash": ""
+  },
+  "core/migrations/0008_consent_text.py": {
+    "mtime": 1796717597.0617108,
+    "seen": 1796717722.2340007,
+    "ast_hash": "2611d79e6279162638811eec27e2eafd",
+    "semantic_hash": ""
+  },
+  "deploy/ci_push_secrets.sh": {
+    "mtime": 1796717351.9502466,
+    "seen": 1796717722.2340214,
+    "ast_hash": "c93499148f5d71ddf1c67a6814fc8709",
+    "semantic_hash": ""
+  },
+  "deploy/ci_ssh_setup.sh": {
+    "mtime": 1796717351.8639772,
+    "seen": 1796717722.2340221,
+    "ast_hash": "d1c195f33e8158e42f2780cc11f7a3b9",
+    "semantic_hash": ""
+  },
+  "deploy/ci_sync.sh": {
+    "mtime": 1796717351.9035199,
+    "seen": 1796717722.2340229,
+    "ast_hash": "f654fd9966d5f527fc50632d85436fe4",
+    "semantic_hash": ""
+  },
+  "deploy/cloudflare_setup.py": {
+    "mtime": 1796717262.9593327,
+    "seen": 1796717722.2340248,
+    "ast_hash": "c54904b786614ad834dc6e7c9acec02f",
+    "semantic_hash": ""
+  },
+  "deploy/render_env.sh": {
+    "mtime": 1796717188.7201571,
+    "seen": 1796717722.2340255,
+    "ast_hash": "095ce01903823dce20b2072f1f4f9c64",
     "semantic_hash": ""
   }
 }

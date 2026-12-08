@@ -2,6 +2,8 @@ from django import forms
 
 from dealers.forms import PHONE_RE
 
+from core.legal_texts import STARS_CONSENT
+
 from .models import normalize_code
 
 
@@ -22,7 +24,7 @@ class CouponForm(forms.Form):
             attrs={"autocomplete": "off", "autocapitalize": "characters", "spellcheck": "false", "placeholder": "ABCD-2345"}
         ),
     )
-    kvkk_consent = forms.BooleanField(label="Kişisel verilerimin yıldız programı için işlenmesini kabul ediyorum.")
+    kvkk_consent = forms.BooleanField(label=STARS_CONSENT)
     # Spam tuzağı
     website = forms.CharField(required=False, widget=forms.TextInput(attrs={"tabindex": "-1", "autocomplete": "off"}))
 

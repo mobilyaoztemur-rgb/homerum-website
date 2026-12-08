@@ -6,36 +6,69 @@ yayındaki sitede tekrar çalıştırmak güvenlidir.
     python manage.py seed_site
 """
 
+from decimal import Decimal
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from catalog.models import Campaign, Product, ProductGroup
+from core.legal_texts import COOKIE_TEXT, DEALER_CONSENT, KVKK_TEXT
 from core.models import HomeSection, HomiCharacter, HomiPose, InfoCard, Page, SiteSettings, Stat
 from dealers.models import BusinessType, Region
 from team.models import TeamMember
 
-KVKK_TEXT = """
-<p>Homerum Wholesale Housewares olarak kişisel verilerinizin güvenliğine önem veriyoruz. Bu metin, “Bayimiz Olun” formu aracılığıyla paylaştığınız bilgilerin nasıl işlendiğini açıklar.</p>
-<h2>Hangi verileri topluyoruz?</h2>
-<ul><li>Ad soyad, firma adı, telefon ve (isteğe bağlı) e-posta</li><li>Bölge, işletme türü ve ilgilendiğiniz ürün grupları</li><li>Form üzerinden ilettiğiniz mesaj</li></ul>
-<h2>Neden işliyoruz?</h2>
-<p>Bayilik başvurunuzu değerlendirmek ve sizinle iletişime geçmek için.</p>
-<h2>Kimlerle paylaşıyoruz?</h2>
-<p>Verileriniz yalnızca Homerum satış ekibiyle paylaşılır; üçüncü kişilere satılmaz.</p>
-<h2>Haklarınız</h2>
-<p>Verilerinize erişme, düzeltilmesini veya silinmesini isteme hakkınız vardır. Talepleriniz için iletişim sayfasındaki e-posta adresine yazabilirsiniz.</p>
-<p><em>Bu metin örnektir; yayından önce hukuk danışmanınızla gözden geçirin.</em></p>
-"""
+COMPANY = {
+    "phone": "0539 100 50 01",
+    "whatsapp": "905391005001",
+    "email": "info@homicy.com",
+    "instagram": "homerumcy",
+    "address": "DAÜ Kampüs İçi, Sakarya Mahallesi, Sedir Sokak, Sallakoğlu Residance, Gazimağusa 9945",
+    "maps_url": "https://share.google/kJMGG7LWgL4aRBajB",
+    "kvkk_consent_text": DEALER_CONSENT,
+    "latitude": Decimal("35.140987"),
+    "longitude": Decimal("33.908626"),
+    "working_hours": "Pazartesi – Cuma 08:00 – 17:30\nCumartesi 08:00 – 13:30\nPazar kapalı",
+}
 
-COOKIE_TEXT = """
-<p>Sitemiz, düzgün çalışması için zorunlu çerezler ve izninizle ölçüm çerezleri kullanır.</p>
-<h2>Zorunlu çerezler</h2>
-<p>Form güvenliği (CSRF) ve çerez tercihinizin hatırlanması için kullanılır. Kapatılamaz.</p>
-<h2>Ölçüm çerezleri</h2>
-<p>Google Analytics ile hangi sayfaların ilgi gördüğünü anonim olarak ölçeriz. Yalnızca onay verirseniz çalışır.</p>
-<h2>Tercihinizi değiştirme</h2>
-<p>Sayfanın en altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz.</p>
-"""
+PAGE_SEO = {
+    "home": (
+        "Homerum: Toptan Ev Gereçleri ve Züccaciye – KKTC",
+        "KKTC'de toptan ev gereçleri: ortam kokuları, mutfak, banyo, dekorasyon, küllük ve çakmak. Marketler ve züccaciyeler için toptan fiyat, hızlı teslimat.",
+    ),
+    "products": (
+        "Toptan Ev Gereçleri: Tüm Ürün Grupları",
+        "Ortam kokuları, mutfak ve su, banyo ve temizlik, ev dekorasyonu, küllük ve çakmak: Homerum'un toptan ürün grupları. Fiyatı WhatsApp'tan sorun.",
+    ),
+    "about": (
+        "Hakkımızda: KKTC'nin Ev Gereçleri Toptancısı",
+        "Homerum Wholesale Housewares, Kuzey Kıbrıs'ta marketlere, züccaciyelere ve bayilere toptan ev gereçleri sağlar. Hikâyemizi ve maskotumuz Homi'yi tanıyın.",
+    ),
+    "team": (
+        "Satış Ekibimiz ve Bölge Temsilcileri",
+        "Homerum satış ekibi: KKTC'deki bölge temsilcilerimize telefon, WhatsApp ve e-postayla doğrudan ulaşın, toptan sipariş ve fiyat bilgisi alın.",
+    ),
+    "contact": (
+        "İletişim, Adres ve Yol Tarifi",
+        "Homerum'a tek dokunuşla ulaşın: telefon, WhatsApp, Instagram ve e-posta. Depomuzun adresi, çalışma saatleri ve Google Haritalar yol tarifi.",
+    ),
+    "dealer": (
+        "Bayimiz Olun: Toptan Ev Gereçleri Bayiliği",
+        "Homerum bayisi olun: market, züccaciye, hırdavat ve büfeler için toptan ev gereçleri. Formu doldurun, bölgenizin temsilcisi sizi arasın.",
+    ),
+    "stars": (
+        "Yıldız Programı: Kupon Kodu Gir, Hediye Kazan",
+        "Homerum Yıldız Programı: faturanızdaki kupon kodunu girin, yıldız toplayın ve Homi Ailesi hediyelerinden birini seçin. Kart bakiyenizi anında görün.",
+    ),
+    "kvkk": (
+        "KVKK Aydınlatma Metni",
+        "Homerum'un kişisel verileri nasıl işlediği: bayi başvurusu ve Yıldız Programı formlarında toplanan bilgiler, kullanım amaçları ve haklarınız.",
+    ),
+    "cookies": (
+        "Çerez Politikası",
+        "Homerum sitesinde kullanılan zorunlu ve ölçüm çerezleri, ne işe yaradıkları ve çerez tercihlerinizi nasıl değiştirebileceğiniz.",
+    ),
+}
+
 
 STARS_TERMS = """
 <ul><li>[Yıldız kazanma kuralı: hangi alışverişe kaç yıldız verileceği]</li><li>[Kupon kodlarının nereye basılacağı: fatura, koli, irsaliye]</li><li>[Kodların ve yıldızların geçerlilik süresi]</li><li>Hediye talebi ekibimiz tarafından onaylanınca yıldızlar karttan düşülür; teslimat için sizi ararız.</li><li>Homerum programın koşullarını değiştirme hakkını saklı tutar.</li></ul>
@@ -67,7 +100,17 @@ class Command(BaseCommand):
             created += int(was_created)
             return obj
 
-        SiteSettings.load()
+        # Homerum'un iletişim bilgileri (08.12.2026'da firmadan alındı).
+        # Yalnızca hâlâ örnek değer duran alanlar doldurulur; panelde değiştirilenler korunur.
+        site = SiteSettings.load()
+        defaults = {f.name: f.default for f in SiteSettings._meta.fields}
+        changed = False
+        for field, value in COMPANY.items():
+            if getattr(site, field) in (defaults.get(field), ""):
+                setattr(site, field, value)
+                changed = True
+        if changed:
+            site.save()
         # Yerleşik pozlar (ayakta/oturan) core.0004 göçüyle kütüphaneye eklenir.
         poses = {p.name.lower(): p for p in HomiPose.objects.all()}
 
@@ -78,8 +121,6 @@ class Command(BaseCommand):
                 "hero_text": "Önce grubu seçin, sonra o gruptaki ürünleri görün. Fiyat için ürün kartındaki “Fiyat Sor” butonuna dokunun.",
                 "homi": "oturan",
                 "homi_bubble": "Hangi gruba bakmak istersin?",
-                "seo_title": "Ürünler",
-                "meta_description": "Ortam kokuları, mutfak, banyo, dekorasyon, küllük ve çakmak gruplarında toptan ev gereçleri.",
             }),
             ("about", "Hakkında", 2, {
                 "hero_title": "Evin her parçası burada",
@@ -88,30 +129,22 @@ class Command(BaseCommand):
                 "body": ABOUT_BODY,
                 "extra_title": "Homi'nin hikâyesi",
                 "extra_body": HOMI_STORY,
-                "seo_title": "Hakkımızda",
-                "meta_description": "Homerum Wholesale Housewares: Kuzey Kıbrıs'ta ev gereçleri toptancısı.",
             }),
             ("team", "Kadromuz", 3, {
                 "hero_title": "Satış ve pazarlama ekibimiz",
                 "hero_text": "Bölgenizdeki satış temsilcisine doğrudan ulaşın.",
                 "homi_bubble": "Ekibimizle tanış!",
-                "seo_title": "Kadromuz",
-                "meta_description": "Homerum satış ve pazarlama ekibi: bölge temsilcilerine telefon, WhatsApp ve e-postayla ulaşın.",
             }),
             ("contact", "İletişim", 4, {
                 "hero_title": "Bize ulaşın",
                 "hero_text": "Tek dokunuşla arayın, WhatsApp'tan yazın ya da yol tarifi alın.",
                 "homi_bubble": "Kapımız her zaman açık!",
-                "seo_title": "İletişim",
-                "meta_description": "Homerum telefon, WhatsApp, Instagram, e-posta, adres ve yol tarifi.",
             }),
             ("dealer", "Bayimiz Olun", 5, {
                 "hero_title": "Homerum bayisi olun",
                 "hero_text": "Formu doldurun, bölgenizin satış temsilcisi sizi arasın. Ayrıntıları telefonda konuşuruz.",
                 "homi_bubble": "Formu doldur, seni hemen arayalım!",
                 "show_in_footer": True,
-                "seo_title": "Bayimiz Olun",
-                "meta_description": "Homerum bayilik başvuru formu: market, züccaciye, hırdavat ve büfeler için toptan ev gereçleri.",
             }),
             ("stars", "Yıldız Programı", 6, {
                 "hero_kicker": "Yıldızları topla, hediyeni al",
@@ -122,25 +155,24 @@ class Command(BaseCommand):
                 "show_in_menu": False,
                 "show_in_footer": True,
                 "body": STARS_TERMS,
-                "seo_title": "Yıldız Programı",
-                "meta_description": "Homerum Yıldız Programı: kupon kodlarınızı girin, yıldız toplayın, Homi Ailesi hediyelerinden birini seçin.",
             }),
             ("kvkk", "KVKK Aydınlatma Metni", 7, {
                 "hero_title": "Kişisel verilerin korunması",
+                "hero_text": "Kişisel verilerinizi KKTC 89/2007 sayılı Yasa'ya uygun olarak nasıl işlediğimizi ve haklarınızı açıklıyoruz.",
                 "homi": None,
                 "show_in_menu": False,
                 "body": KVKK_TEXT,
-                "seo_title": "KVKK Aydınlatma Metni",
             }),
             ("cookies", "Çerez Politikası", 8, {
                 "hero_title": "Çerez politikası",
+                "hero_text": "Sitemizde hangi çerezleri neden kullandığımızı ve tercihlerinizi nasıl değiştirebileceğinizi açıklıyoruz.",
                 "homi": None,
                 "show_in_menu": False,
                 "body": COOKIE_TEXT,
-                "seo_title": "Çerez Politikası",
             }),
         ]
         for key, label, order, extra in pages:
+            extra["seo_title"], extra["meta_description"] = PAGE_SEO[key]
             extra["homi"] = poses.get(extra.get("homi", "ayakta")) if extra.get("homi", "ayakta") else None
             add(Page, {"key": key}, {"menu_label": label, "menu_order": order, **extra})
 

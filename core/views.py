@@ -81,3 +81,31 @@ def server_error(request):
     from django.template.loader import get_template
 
     return HttpResponseServerError(get_template("500.html").render({"csp_nonce": get_nonce(request) or ""}))
+
+
+@require_GET
+def llms_txt(request):
+    """Yapay zekâ arama araçları için sitenin kısa özeti (llmstxt.org biçimi)."""
+    from catalog.models import ProductGroup as Group
+    from core.seo import _real, origin
+
+    site = SiteSettings.load()
+    base = origin(request)
+    lines = [f"# {site.site_name}", "", f"> {site.default_meta_description}", ""]
+    if site.slogan:
+        lines += [f"Slogan: {site.slogan}", ""]
+    lines += ["## Sayfalar", ""]
+    for page in Page.objects.exclude(key__in=["kvkk", "cookies"]).order_by("menu_order"):
+        if page.key == "stars" and not site.stars_enabled:
+            continue
+        desc = f": {page.meta_description}" if page.meta_description else ""
+        lines.append(f"- [{page.menu_label}]({base}{page.get_absolute_url()}){desc}")
+    lines += ["", "## Ürün grupları", ""]
+    for group in Group.objects.filter(is_active=True):
+        lines.append(f"- [{group.name}]({base}{group.get_absolute_url()}): {group.page_description}")
+    contact = [f"Telefon: {site.phone}" if _real(site.phone) else "", f"E-posta: {site.email}" if site.email else "", f"Adres: {site.address}" if _real(site.address) else ""]
+    contact = [c for c in contact if c]
+    if contact:
+        lines += ["", "## İletişim", ""] + [f"- {c}" for c in contact]
+    lines += ["", "## İsteğe bağlı", "", f"- [KVKK Aydınlatma Metni]({base}{reverse('core:kvkk')})", f"- [Site haritası]({base}{reverse('sitemap')})"]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")

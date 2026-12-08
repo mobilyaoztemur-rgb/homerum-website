@@ -13,8 +13,11 @@ HOMI_STATIC = {
 
 
 def tel_href(phone):
-    cleaned = "".join(c for c in str(phone or "") if c.isdigit() or c == "+")
-    return f"tel:{cleaned}"
+    """0539 100 50 01 → tel:+905391005001 (yurt dışından da aranabilsin)."""
+    from core.phones import normalize_phone
+
+    digits = normalize_phone(phone)
+    return f"tel:+{digits}" if digits else "tel:"
 
 
 def wa_url(number, text=""):
@@ -110,3 +113,26 @@ def split_words(value):
 @register.filter
 def field(form, name):
     return form[name]
+
+
+@register.simple_tag(takes_context=True)
+def seo_jsonld(context):
+    from django.utils.safestring import mark_safe
+
+    from core.seo import jsonld
+
+    return mark_safe(jsonld(context))  # nosec B308 B703 - json.dumps çıktısı, "<" kaçışlı
+
+
+@register.simple_tag(takes_context=True)
+def canonical_url(context):
+    from core.seo import canonical_url as build
+
+    return build(context["request"])
+
+
+@register.simple_tag(takes_context=True)
+def og_image_url(context):
+    from core.seo import og_image_url as build
+
+    return build(context["request"], context["site"], context.get("page"))
