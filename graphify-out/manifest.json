@@ -1098,9 +1098,9 @@
     "semantic_hash": ""
   },
   "docs/EKSIKLER.md": {
-    "mtime": 1796717715.6780238,
-    "seen": 1796717722.2340763,
-    "ast_hash": "c7ccd7ceb13f3805442d0544f2c1fe91",
+    "mtime": 1796718611.326673,
+    "seen": 1796718654.791594,
+    "ast_hash": "04761f34a516d2809e4f1bdf58cbf58a",
     "semantic_hash": ""
   },
   "static/fonts/OFL-bricolage-grotesque.txt": {
@@ -1272,27 +1272,27 @@
     "semantic_hash": ""
   },
   "docs/API-ANAHTARLARI.md": {
-    "mtime": 1796717439.2435887,
-    "seen": 1796717722.2340753,
-    "ast_hash": "0ae2b07a7b77296e41b3a821f031d81d",
+    "mtime": 1796718334.8807037,
+    "seen": 1796718654.7915933,
+    "ast_hash": "89b550be05085d93cc5572d1514af123",
     "semantic_hash": ""
   },
   ".github/workflows/cloudflare.yml": {
-    "mtime": 1796717305.697826,
-    "seen": 1796717722.2339647,
-    "ast_hash": "bd20828b47e0bc97140cad934d513770",
+    "mtime": 1796718334.8807037,
+    "seen": 1796718654.7914782,
+    "ast_hash": "0a59d60f9764675a886b134e84e29f86",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
-    "mtime": 1796717305.5795176,
-    "seen": 1796717722.233966,
-    "ast_hash": "0f3bab5f388b45485152d2022c607f30",
+    "mtime": 1796718334.8807037,
+    "seen": 1796718654.7914796,
+    "ast_hash": "8c8063f261a036090082787da7b7b656",
     "semantic_hash": ""
   },
   ".github/workflows/provision.yml": {
-    "mtime": 1796717402.5884957,
-    "seen": 1796717722.233967,
-    "ast_hash": "8163db4db02bf427dfced1a92cc11736",
+    "mtime": 1796718334.8807037,
+    "seen": 1796718654.7914808,
+    "ast_hash": "e3224828b9e449f9e33ab26b6d095dbe",
     "semantic_hash": ""
   },
   "core/legal_texts.py": {
@@ -1314,9 +1314,9 @@
     "semantic_hash": ""
   },
   "deploy/ci_push_secrets.sh": {
-    "mtime": 1796717351.9502466,
-    "seen": 1796717722.2340214,
-    "ast_hash": "c93499148f5d71ddf1c67a6814fc8709",
+    "mtime": 1796718334.8807037,
+    "seen": 1796718654.7915368,
+    "ast_hash": "1eb84b027bba0440c8a11af58ec8ed57",
     "semantic_hash": ""
   },
   "deploy/ci_ssh_setup.sh": {
@@ -1332,9 +1332,9 @@
     "semantic_hash": ""
   },
   "deploy/cloudflare_setup.py": {
-    "mtime": 1796717262.9593327,
-    "seen": 1796717722.2340248,
-    "ast_hash": "c54904b786614ad834dc6e7c9acec02f",
+    "mtime": 1796718334.8807037,
+    "seen": 1796718654.7915404,
+    "ast_hash": "11edf3366cf4de68573ad22eaf785546",
     "semantic_hash": ""
   },
   "deploy/render_env.sh": {

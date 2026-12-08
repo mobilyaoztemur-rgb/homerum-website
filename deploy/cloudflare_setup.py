@@ -29,12 +29,15 @@ ZONE = os.environ["CF_ZONE_ID"]
 ACCOUNT = os.environ.get("CF_ACCOUNT_ID", "")
 DOMAIN = os.environ["SITE_DOMAIN"].strip().lower()
 SERVER_IP = os.environ.get("SERVER_IP", "").strip()
-STEPS = [s.strip() for s in os.environ.get("STEPS", "dns,cert,settings,turnstile,gsc").split(",") if s.strip()]
+STEPS = [s.strip() for s in os.environ.get("STEPS", "dns,cert,settings,gsc").split(",") if s.strip()]
 
 BASE = Path("/srv/homerum")
 SERVER_ENV = BASE / "shared" / "server.env"
 CERT_DIR = Path("/etc/ssl/cloudflare")
-MAIL_HOSTS = ("mail", "webmail", "smtp", "imap", "pop", "pop3", "autodiscover", "autoconfig", "cpanel", "webdisk", "ftp")
+MAIL_HOSTS = (
+    "mail", "webmail", "smtp", "imap", "pop", "pop3", "autodiscover", "autoconfig",
+    "cpanel", "whm", "webdisk", "cpcalendars", "cpcontacts", "ftp",
+)
 problems = []
 
 
@@ -63,10 +66,12 @@ def step(name):
 
 
 def env_get(key):
-    if SERVER_ENV.exists():
-        for line in SERVER_ENV.read_text().splitlines():
-            if line.startswith(key + "="):
-                return line.split("=", 1)[1]
+    # Sunucuda üretilenler (server.env) ya da GitHub Secrets'tan gelenler (github.env)
+    for path in (SERVER_ENV, SERVER_ENV.with_name("github.env")):
+        if path.exists():
+            for line in path.read_text().splitlines():
+                if line.startswith(key + "="):
+                    return line.split("=", 1)[1].strip('"')
     return ""
 
 
@@ -92,12 +97,32 @@ def do_dns():
             "(MX, SPF, DKIM) eklenmeli, yoksa @homicy.com adreslerine posta gelmez."
         )
 
-    # E-posta ile ilgili adlar Cloudflare proxy'sinden geçemez.
+    # Eski barındırmanın (e-posta/panel sunucusu) IPv4'ü: alan adı sunucuya taşınmadan önceki A kaydı
+    old_ip = next((r["content"] for r in records if r["name"] == DOMAIN and r["type"] == "A" and r["content"] != SERVER_IP), "")
+
+    # E-posta ve panel adları Cloudflare proxy'sinden geçemez; alan adının kendisine (CNAME) bağlıysa
+    # site taşınınca onlar da taşınırdı, bu yüzden eski sunucunun IP'sine sabitlenir.
     for r in records:
         sub = r["name"][: -len(DOMAIN)].rstrip(".") if r["name"].endswith(DOMAIN) else r["name"]
-        if r.get("proxied") and sub.split(".")[0] in MAIL_HOSTS:
+        if sub.split(".")[0] not in MAIL_HOSTS:
+            continue
+        if r["type"] == "CNAME" and r["content"].rstrip(".") == DOMAIN:
+            if not old_ip:
+                problems.append(f"{r['name']} alan adına bağlı ama eski sunucu IP'si bulunamadı; elle kontrol edin.")
+                continue
+            cf("DELETE", f"/zones/{ZONE}/dns_records/{r['id']}")
+            cf("POST", f"/zones/{ZONE}/dns_records", {"type": "A", "name": r["name"], "content": old_ip, "proxied": False, "ttl": 1})
+            print(f"  {r['name']}: eski sunucuya ({old_ip}) sabitlendi, proxy kapalı")
+        elif r.get("proxied"):
             cf("PATCH", f"/zones/{ZONE}/dns_records/{r['id']}", {"proxied": False})
             print(f"  {r['name']}: proxy kapatıldı (e-posta/panel adresi)")
+
+    # SPF'teki "a" artık yeni sunucuyu gösterir; eski sunucudan giden postalar reddedilmesin.
+    for r in records:
+        if r["type"] == "TXT" and r["name"] == DOMAIN and "v=spf1" in r["content"] and old_ip and f"ip4:{old_ip}" not in r["content"]:
+            content = r["content"].replace("v=spf1", f"v=spf1 ip4:{old_ip}", 1)
+            cf("PATCH", f"/zones/{ZONE}/dns_records/{r['id']}", {"content": content})
+            print(f"  SPF: eski sunucu ({old_ip}) eklendi")
 
     for name in (DOMAIN, f"www.{DOMAIN}"):
         existing = [r for r in records if r["name"] == name and r["type"] in ("A", "AAAA", "CNAME")]

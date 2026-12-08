@@ -38,6 +38,8 @@ Hepsi panelden girilebilir.
 
 ## 3. Dış kurulumlar (hesaplar)
 
+**Cloudflare (08.12.2026):** homicy.com Cloudflare'e eklendi (ücretsiz plan); e-posta kayıtları (MX, SPF, DKIM, DMARC) içeri aktarıldı. Ad sunucuları henüz Güzel'de: VPS kurulup "Cloudflare ayarları" iş akışı çalışınca Güzel panelinden **ruth.ns.cloudflare.com** ve **steven.ns.cloudflare.com** yapılacak. Search Console doğrulama TXT kaydı Cloudflare'de hazır (ad sunucuları geçince doğrulanır). homicy.com başka bir Google hesabında zaten doğrulanmış.
+
 **Barındırma durumu (08.12.2026, Güzel Hosting paneli incelendi):**
 - Alan adı **homicy.com** Güzel Hosting'de kayıtlı (bitiş 31.10.2027), DNS şu an Güzel'in ad sunucularında.
 - **Kurumsal Pro** e-posta paketi: 10 posta kutusu (info@homicy.com dahil). Cloudflare'e geçerken MX/SPF/DKIM kayıtları aynen taşınmalı.

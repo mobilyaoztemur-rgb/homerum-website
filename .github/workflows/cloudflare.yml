@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       adimlar:
-        description: "Adımlar (virgülle): dns, cert, settings, turnstile, gsc"
-        default: "dns,cert,settings,turnstile,gsc"
+        description: "Adımlar (virgülle): dns, cert, settings, gsc (turnstile: anahtarda Turnstile izni varsa)"
+        default: "dns,cert,settings,gsc"
         required: true
       gsc_dogrulama:
         description: "İsteğe bağlı: Search Console'un verdiği google-site-verification=... değeri"

@@ -30,6 +30,8 @@ yazılacağını gösterir, sonra iş akışlarını çalıştırıp sonucu kont
 | `EMAIL_HOST_USER` | Gönderen hesap, ör. `info@homicy.com` | | Evet |
 | `EMAIL_HOST_PASSWORD` | O hesabın şifresi | | Evet |
 | `DEFAULT_FROM_EMAIL` | ör. `Homerum <info@homicy.com>` | | Hayır |
+| `TURNSTILE_SITE_KEY` | Turnstile site anahtarı (gizli değil) | Cloudflare › Turnstile › homicy.com | Evet |
+| `TURNSTILE_SECRET_KEY` | Turnstile gizli anahtarı | Aynı yer | Evet |
 | `DJANGO_ADMIN_URL` | Panel adresi, ör. `homerum-yonetim/` (tahmin edilmesi zor olsun) | Siz seçin | Hayır (`yonetim/`) |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` | Sunucudaki ilk yönetici hesabı (şifre en az 12 karakter) | Siz belirleyin | İlk kurulumda |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Servis hesabı JSON dosyasının **içeriği** | Aşağıda "Google" | Sonra |
@@ -38,7 +40,7 @@ yazılacağını gösterir, sonra iş akışlarını çalıştırıp sonucu kont
 **Variables** sekmesinde (gizli olmayan): `SITE_DOMAIN` = `homicy.com`.
 
 Sunucuya özel iki gizli değer hiç GitHub'a girmez, sunucuda üretilir ve orada kalır:
-`DJANGO_SECRET_KEY` (ilk kurulumda) ve Turnstile anahtarları (Cloudflare iş akışı üretir).
+`DJANGO_SECRET_KEY` (ilk kurulumda üretilir).
 
 ## İş akışları (GitHub › Actions)
 
@@ -46,7 +48,7 @@ Sunucuya özel iki gizli değer hiç GitHub'a girmez, sunucuda üretilir ve orad
 |---|---|---|
 | **CI** | Her push | Testler, güvenlik taraması, Lighthouse |
 | **Sunucu kurulumu** | Bir kez, elle (`EVET` yazarak) | Paketler, Python, nginx, gunicorn, yedek, güvenlik duvarı, yönetici hesabı |
-| **Cloudflare ayarları** | Bir kez, elle | DNS, Origin sertifikası, SSL/HTTPS, Turnstile, Search Console TXT |
+| **Cloudflare ayarları** | Bir kez, elle | DNS (e-posta kayıtlarını koruyarak), Origin sertifikası, SSL/HTTPS, Search Console TXT |
 | **Yayına al** | main'e her push'ta CI geçince, otomatik | Kodu kopyalar, yedek alır, veritabanını günceller, yeniden başlatır |
 
 ## Sıra
@@ -90,8 +92,6 @@ ssh-keyscan <SUNUCU-IP>
      - Zone › **DNS** › Edit
      - Zone › **Zone Settings** › Edit
      - Zone › **SSL and Certificates** › Edit
-     - Zone › **Cache Settings** › Edit (Crawler Hints için)
-     - Account › **Turnstile** › Edit
    - Zone Resources: **Include › Specific zone › homicy.com**
    - Account Resources: yalnızca kendi hesabınız
 3. **Create Token** › görünen anahtarı `CLOUDFLARE_API_TOKEN` secret'ına yapıştırın.
