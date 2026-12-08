@@ -7,8 +7,18 @@ set -euo pipefail
 
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
-printf '%s\n' "$SSH_KEY" > ~/.ssh/homerum_vps
-chmod 600 ~/.ssh/homerum_vps
+# Yapıştırırken bozulan biçimi düzelt: Windows satır sonları (\r), satır başı/sonu boşlukları,
+# satır sonları kaybolmuş tek satırlık anahtar.
+key=$(printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | sed '/^$/d')
+if [ "$(printf '%s\n' "$key" | wc -l)" -le 1 ]; then
+    body=$(printf '%s' "$key" | sed -E 's/-----(BEGIN|END) OPENSSH PRIVATE KEY-----//g' | tr -d '[:space:]')
+    key=$(printf -- '-----BEGIN OPENSSH PRIVATE KEY-----\n%s\n-----END OPENSSH PRIVATE KEY-----' "$(printf '%s' "$body" | fold -w 70)")
+fi
+( umask 077; printf '%s\n' "$key" > ~/.ssh/homerum_vps )
+if ! ssh-keygen -y -P "" -f ~/.ssh/homerum_vps >/dev/null 2>&1 </dev/null; then
+    echo "::error::VPS_SSH_KEY okunamadı. Secret'a özel anahtarın tamamı (-----BEGIN ile -----END satırları dahil) parolasız olarak girilmeli; açık anahtar (ssh-ed25519 …) değil."
+    exit 1
+fi
 
 if [ -n "${HOST_KEY:-}" ]; then
     # Sabitlenmiş sunucu anahtarı (en güvenlisi)
