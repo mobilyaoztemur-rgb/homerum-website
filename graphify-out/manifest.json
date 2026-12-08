@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "core/management/commands/seed_site.py": {
-    "mtime": 1796717649.6015663,
-    "seen": 1796717722.2339916,
-    "ast_hash": "65ef33f0e76147e0c6aba03467e26d4a",
+    "mtime": 1796719113.3925657,
+    "seen": 1796719274.4397573,
+    "ast_hash": "0d9eefa050dcf1e643eb1075c7cbe1d4",
     "semantic_hash": ""
   },
   "core/middleware.py": {
@@ -1098,9 +1098,9 @@
     "semantic_hash": ""
   },
   "docs/EKSIKLER.md": {
-    "mtime": 1796718611.326673,
-    "seen": 1796718654.791594,
-    "ast_hash": "04761f34a516d2809e4f1bdf58cbf58a",
+    "mtime": 1796719206.309899,
+    "seen": 1796719274.4398456,
+    "ast_hash": "d97f675f64a8108f608e70a0e370e8c9",
     "semantic_hash": ""
   },
   "static/fonts/OFL-bricolage-grotesque.txt": {

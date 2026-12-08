@@ -25,6 +25,7 @@ COMPANY = {
     "address": "DAÜ Kampüs İçi, Sakarya Mahallesi, Sedir Sokak, Sallakoğlu Residance, Gazimağusa 9945",
     "maps_url": "https://share.google/kJMGG7LWgL4aRBajB",
     "kvkk_consent_text": DEALER_CONSENT,
+    "ga_measurement_id": "G-R41W5ZEF2P",
     "latitude": Decimal("35.140987"),
     "longitude": Decimal("33.908626"),
     "working_hours": "Pazartesi – Cuma 08:00 – 17:30\nCumartesi 08:00 – 13:30\nPazar kapalı",

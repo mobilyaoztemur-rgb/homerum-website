@@ -21,7 +21,7 @@ Hepsi panelden girilebilir.
   - [ ] Yasa md. 8: Kişisel Verileri Koruma Kurulu'na bildirim/sicil kaydı gerekip gerekmediği
   - [ ] Yasa md. 10: veri koruma sorumlusu olarak görevlendirilecek çalışan
   - [ ] Yasa md. 11: yurt dışına aktarım için onay yeterli mi, Kurul'dan Transfer Ruhsatı gerekli mi (sunucu, Cloudflare, Google, Meta KKTC dışında)
-  - [ ] Google Analytics veri saklama süresi 14 ay olarak ayarlanmalı (metinde böyle yazıyor; GA4 varsayılanı 2 ay)
+  - [x] Google Analytics veri saklama süresi 14 ay (08.12.2026)
 - [ ] Yıldız Programı: kazanma kuralı (`[Her … TL'lik alışverişinize 1 yıldız]`), koşullar metni ve hediye açıklamaları taslak
 
 ## 2. Homerum'dan gelecek bilgi ve görseller
@@ -52,7 +52,8 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - [ ] SMTP e-posta hesabı
 - [ ] Cloudflare Turnstile anahtarları (`.env`)
 - [ ] Google İşletme Profili (haritada "Homerum" olarak görünmek için)
-- [ ] Google Analytics ve Search Console
+- [x] Google Analytics: "Homerum" hesabı, homicy.com mülkü, ölçüm kimliği G-R41W5ZEF2P (yalnızca çerez onayıyla çalışır; Google ile ek veri paylaşımı kapalı)
+- [ ] Search Console: doğrulama kaydı Cloudflare'de hazır, ad sunucuları geçince doğrulanacak
 - [ ] Sunucuda güçlü bir yönetici şifresi (en az 12 karakter)
 
 ## 4. Geliştirme

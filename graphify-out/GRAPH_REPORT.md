@@ -1,18 +1,18 @@
 # Graph Report - homerum--website  (2026-12-08)
 
 ## Corpus Check
-- 177 files · ~250,304 words
+- 177 files · ~250,323 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 57 file(s) not represented in the graph (top: .csv 38, (none) 9, .woff2 4)
 - WARNING: 57 of 281 files seen (20%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 4620 nodes · 8249 edges · 255 communities (117 shown, 138 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 398 edges (avg confidence: 0.87)
+- 4620 nodes · 8242 edges · 244 communities (114 shown, 130 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 391 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `434e14a7`
+- Built from commit: `d221bffe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,7 +24,7 @@
 - validate_data.py
 - site_tags.py
 - generate_design_system
-- .updateWorldMatrix
+- dealers/forms.py
 - with
 - glightbox.min.js
 - core/models.py
@@ -37,12 +37,12 @@
 - vn
 - UI/UX Pro Max - Design Intelligence
 - rewards/views.py
-- format_ascii_box
+- design_system.py
 - DesignSystemGenerator
 - format_preview_html
 - core.py
 - E_
-- test_site.py
+- rewards/models.py
 - .constructor
 - BM25
 - search
@@ -58,21 +58,21 @@
 - detect_domain
 - _m
 - TestDomainDetection
-- RtlFilterTest
+- cloudflare_setup.py
 - fn
 - PublicPagesTests
 - Es
-- _select_palette_for_mode
+- _TagCollector
 - ag
-- core/views.py
+- rewards/admin.py
 - t
 - _stack_row_filter
 - On
 - bn
 - Tv
 - Gr
-- gc
-- os
+- .parse
+- yu
 - Frontend Design
 - ponytail-audit/SKILL.md
 - TestThresholdGate
@@ -102,7 +102,6 @@
 - update.sh
 - Zb
 - lc
-- hh
 - TestTokenizer
 - mr
 - wc
@@ -154,10 +153,10 @@
 - el
 - Pg
 - ox
-- ap
+- wr
 - .add
 - Xa
-- ap
+- zf
 - Rh
 - CatalogSummaryLineEndingsTest
 - _o
@@ -183,7 +182,7 @@
 - ny
 - An
 - en
-- md
+- seo.py
 - env
 - steps
 - yo
@@ -198,14 +197,12 @@
 - CouponBatchAdmin
 - env
 - IntegrationsForm
-- .setAttribute
-- Fp
-- a
+- qy
+- SingletonModel
 - TestFixtureValidation
 - Hm
 - middleware.py
-- Ln
-- TestChineseTypographySelection
+- test_chinese_script_locale.py
 - build_mo.py
 - TestStyleTaxonomy
 - TestMapGuidance
@@ -217,42 +214,24 @@
 - $i
 - Ja
 - jv
-- $a
+- eg
 - .setHSL
-- rA
-- Ki
+- vo
+- _flatten_tokens
 - .[Qy]
 - il
-- TestFormErrorHandling
-- TestAmbientMotionPresets
-- Ha
 - extendMaterialParams
 - la
 - .setStyle
 - workflow_run
-- _$AK
 - onay
-- getTangent
-- mh
 - lo
 - Np
-- TestTextLayoutDataContracts
 - Sl
-- Zp
 - Tl
-- getUpdateComplete
 - Lc
-- Qu
-- TestImeGuidance
-- Su
-- TestTraditionalChineseAliases
-- TestDiagnosticsContracts
-- TestTextLayoutRetrieval
 - render_env.sh
 - Fg
-- yy
-- nd
-- Xc
 
 ## God Nodes (most connected - your core abstractions)
 1. `$` - 837 edges
@@ -267,21 +246,21 @@
 10. `Hn` - 54 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AdminTests` --uses--> `LaunchTask`  [INFERRED]
-  tests/test_site.py → core/models.py
-- `RewardsTests` --uses--> `HomiCharacter`  [INFERRED]
-  tests/test_site.py → core/models.py
 - `apply()` --uses--> `SiteSettings`  [INFERRED]
   dealers/views.py → core/models.py
 - `request_gift()` --uses--> `SiteSettings`  [INFERRED]
   rewards/views.py → core/models.py
 - `_require_enabled()` --uses--> `SiteSettings`  [INFERRED]
   rewards/views.py → core/models.py
+- `AdminTests` --uses--> `LaunchTask`  [INFERRED]
+  tests/test_site.py → core/models.py
+- `RewardsTests` --uses--> `HomiCharacter`  [INFERRED]
+  tests/test_site.py → core/models.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (255 total, 138 thin omitted)
+## Communities (244 total, 130 thin omitted)
 
 ### Community 0 - "swiper-bundle.min.js"
 Cohesion: 0.08
@@ -289,11 +268,11 @@ Nodes (42): m, Me(), a(), b(), c(), D(), O(), Ce() (+34 more)
 
 ### Community 2 - "core/admin.py"
 Cohesion: 0.06
-Nodes (13): GroupAdmin, HomeSectionAdmin, HomiCharacterAdmin, HomiPoseAdmin, InfoCardAdmin, InstagramPostAdmin, IntegrationsAdmin, PageAdmin (+5 more)
+Nodes (12): GroupAdmin, HomeSectionAdmin, HomiCharacterAdmin, HomiPoseAdmin, InfoCardAdmin, InstagramPostAdmin, IntegrationsAdmin, PageAdmin (+4 more)
 
 ### Community 3 - "pathlib"
-Cohesion: 0.08
-Nodes (12): read_rows(), read_rows(), cf(), do_cert(), do_dns(), do_gsc(), do_settings(), do_turnstile() (+4 more)
+Cohesion: 0.06
+Nodes (10): read_ambient_rows(), TestAmbientMotionPresets, TestFormErrorHandling, ux_rows(), TestImeGuidance, read_rows(), read_rows(), TestTextLayoutDataContracts (+2 more)
 
 ### Community 4 - "validate_data.py"
 Cohesion: 0.05
@@ -304,8 +283,12 @@ Cohesion: 0.15
 Nodes (18): canonical_url(), campaign_whatsapp(), canonical_url(), directions_url(), field(), homi_src(), icon(), instagram_url() (+10 more)
 
 ### Community 6 - "generate_design_system"
-Cohesion: 0.09
-Nodes (12): build_design_tokens(), format_tokens_css(), format_tokens_dtcg(), generate_design_system(), persist_design_system(), TestPersistence, DarkModeTokenTest, GenerateTokensRoundTripTest (+4 more)
+Cohesion: 0.06
+Nodes (16): build_design_tokens(), _css_font_family(), format_tokens_css(), generate_design_system(), _root_block(), _token_color_entries(), TestPersistence, _run_search() (+8 more)
+
+### Community 7 - "dealers/forms.py"
+Cohesion: 0.11
+Nodes (10): DealerApplicationForm, Meta, BusinessType, Meta, DealerApplication, Meta, Region, Meta (+2 more)
 
 ### Community 8 - "with"
 Cohesion: 0.06
@@ -316,12 +299,12 @@ Cohesion: 0.22
 Nodes (23): a(), b(), c(), d(), e(), f(), g(), h() (+15 more)
 
 ### Community 10 - "core/models.py"
-Cohesion: 0.05
-Nodes (23): Product, Meta, site(), optimize_image_field(), OptimizedImagesMixin, Meta, Command, HomeSection (+15 more)
+Cohesion: 0.04
+Nodes (34): Campaign, Meta, CampaignQuerySet, Product, Meta, ProductGroup, Meta, ProductImage (+26 more)
 
 ### Community 11 - "format_ascii_box"
-Cohesion: 0.12
-Nodes (10): ansi_ljust(), display_width(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), _mode_support_labels(), section_header() (+2 more)
+Cohesion: 0.10
+Nodes (12): ansi_ljust(), _char_display_width(), display_width(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), _mode_support_labels() (+4 more)
 
 ### Community 12 - "provision.yml"
 Cohesion: 0.12
@@ -333,39 +316,39 @@ Nodes (13): VPS_HOST, VPS_PORT, VPS_USER, jobs, provision, env, environment, if 
 
 ### Community 14 - "$"
 Cohesion: 0.01
-Nodes (328): $, __, _a, a_, Aa, Ac, Ad, aE (+320 more)
+Nodes (338): $, __, _a, a_, Aa, Ac, Ad, aE (+330 more)
 
 ### Community 16 - "constructor"
 Cohesion: 0.07
-Nodes (23): _$AE(), C(), connectedCallback(), constructor(), createRenderRoot(), _$E_(), _$EM(), enableUpdating() (+15 more)
+Nodes (21): _$AE(), C(), connectedCallback(), constructor(), createRenderRoot(), _$E_(), _$EM(), enableUpdating() (+13 more)
 
 ### Community 18 - "UI/UX Pro Max - Design Intelligence"
 Cohesion: 0.11
 Nodes (18): Before Delivering App UI, Example Workflow, If a search returns 0 results, Output Formats, Query Contract, Rule Categories by Priority, Running the search tool, Step 1: Analyze User Requirements (+10 more)
 
 ### Community 19 - "rewards/views.py"
-Cohesion: 0.08
-Nodes (17): HomiCharacter, Meta, is_enabled(), site_key(), verify(), apply(), client_ip(), thanks() (+9 more)
+Cohesion: 0.09
+Nodes (16): HomiCharacter, Meta, is_enabled(), site_key(), verify(), apply(), client_ip(), thanks() (+8 more)
 
-### Community 20 - "format_ascii_box"
+### Community 20 - "design_system.py"
 Cohesion: 0.04
-Nodes (27): _char_display_width(), _chinese_script(), _collect_dial_conflicts(), _css_font_family(), _detect_page_type(), _flatten_tokens(), format_page_override_md(), _generate_intelligent_overrides() (+19 more)
+Nodes (26): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), format_master_md(), format_page_override_md(), format_tokens_dtcg(), _generate_intelligent_overrides() (+18 more)
 
 ### Community 21 - "DesignSystemGenerator"
-Cohesion: 0.06
-Nodes (8): DesignSystemGenerator, _palette_is_dark(), _relative_luminance(), TestReasoningMatch, TestDensityAndAppShellCoherence, TestEndToEndCoherence, TestLuminance, TestMapProductTypes
+Cohesion: 0.05
+Nodes (13): _collect_dial_conflicts(), DesignSystemGenerator, _light_mode_search_query(), _palette_is_dark(), _pattern_is_landing(), _relative_luminance(), _resolve_dial(), _style_is_blur_heavy() (+5 more)
 
 ### Community 22 - "format_preview_html"
-Cohesion: 0.04
-Nodes (27): _button_outline_text_color(), _contrast_ratio(), format_master_md(), safe_slug(), _write_persisted_file(), _attr(), _css_color(), _css_font() (+19 more)
+Cohesion: 0.06
+Nodes (15): _attr(), _css_color(), _css_font(), format_preview_html(), _format_ratio(), _google_fonts_href(), _is_dark(), _text() (+7 more)
 
 ### Community 23 - "core.py"
 Cohesion: 0.13
 Nodes (7): _passes_threshold(), _query_coverage(), _rtl_row_filter(), _search_csv(), _style_search_destination(), _suggest_terms(), _synonym_rule()
 
-### Community 25 - "test_site.py"
-Cohesion: 0.04
-Nodes (28): ProductImageInline, ProductInline, ProductImage, Meta, dashboard_callback(), Command, normalize_phone(), DealerApplicationForm (+20 more)
+### Community 25 - "rewards/models.py"
+Cohesion: 0.10
+Nodes (7): Command, normalize_phone(), Coupon, Meta, CouponBatch, Meta, new_code()
 
 ### Community 26 - ".constructor"
 Cohesion: 0.04
@@ -380,7 +363,7 @@ Cohesion: 0.22
 Nodes (8): _contains_phrase(), detect_domain(), _exact_match_diagnostic(), _normalize(), _normalize_rtl_level(), _rewrite_query_for_domain(), search(), _search_csv_detailed()
 
 ### Community 29 - "test_data_contracts.py"
-Cohesion: 0.10
+Cohesion: 0.13
 Nodes (9): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), read_rows(), split_values(), style_identities(), TestReasoningContract (+1 more)
 
 ### Community 31 - "Ponytail Help"
@@ -392,8 +375,8 @@ Cohesion: 0.07
 Nodes (27): API anahtarları ve yayın: GitHub Secrets ile, Cloudflare, E-posta (SMTP), Google (Analytics ve Search Console), İş akışları (GitHub › Actions), Kurulum bitince, Meta: WhatsApp ve Instagram, Secret listesi (+19 more)
 
 ### Community 33 - "test_design_system_mode.py"
-Cohesion: 0.11
-Nodes (9): _filter_anti_patterns_for_mode(), hex_to_ansi(), _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), _style_suits_light_mode(), TestAntiPatternGating, TestHexToAnsi (+1 more)
+Cohesion: 0.08
+Nodes (12): _derive_light_palette(), _filter_anti_patterns_for_mode(), hex_to_ansi(), _query_wants_dark(), _resolve_color_mode(), _select_palette_for_mode(), _style_is_dark_primary(), _style_suits_light_mode() (+4 more)
 
 ### Community 35 - "django_apps"
 Cohesion: 0.12
@@ -415,33 +398,37 @@ Nodes (6): _domain_keywords(), _file_signature(), _load_csv(), _load_csv_snapsho
 Cohesion: 0.09
 Nodes (7): bm(), dl, g_(), _m, vm(), xm(), ym()
 
-### Community 41 - "RtlFilterTest"
-Cohesion: 0.17
-Nodes (3): read_rows(), RtlDataContractTest, RtlFilterTest
+### Community 41 - "cloudflare_setup.py"
+Cohesion: 0.41
+Nodes (10): cf(), do_cert(), do_dns(), do_gsc(), do_settings(), do_turnstile(), env_get(), env_set() (+2 more)
 
 ### Community 43 - "PublicPagesTests"
-Cohesion: 0.08
-Nodes (6): AdminTests, DealerFormTests, PrivacyTests, PublicPagesTests, RewardsTests, SeededTestCase
+Cohesion: 0.07
+Nodes (7): server_error(), AdminTests, DealerFormTests, PrivacyTests, PublicPagesTests, RewardsTests, SeededTestCase
 
-### Community 45 - "_select_palette_for_mode"
-Cohesion: 0.23
-Nodes (4): _derive_dark_palette(), _derive_light_palette(), _select_palette_for_mode(), TestPaletteSelection
+### Community 44 - "Es"
+Cohesion: 0.08
+Nodes (3): Es, m(), p()
+
+### Community 45 - "_TagCollector"
+Cohesion: 0.17
+Nodes (3): _parse(), _TagCollector, TestPreviewStructure
 
 ### Community 46 - "ag"
-Cohesion: 0.21
-Nodes (3): ag, hg(), JA()
+Cohesion: 0.15
+Nodes (4): $a, ag, hg(), JA()
 
-### Community 47 - "core/views.py"
-Cohesion: 0.06
-Nodes (23): Campaign, Meta, CampaignQuerySet, ProductGroup, Meta, tr_slugify(), group_detail(), group_list() (+15 more)
+### Community 47 - "rewards/admin.py"
+Cohesion: 0.07
+Nodes (10): ProductGroupSitemap, StaticSitemap, GiftRequestInline, new_gift_badge(), StarTransactionInline, GiftRequest, Meta, StarTransaction (+2 more)
 
 ### Community 48 - "t"
-Cohesion: 0.06
-Nodes (22): al(), dc, Dp, t(), i(), ld(), Lp, n (+14 more)
+Cohesion: 0.08
+Nodes (20): al(), cd(), c(), dc, t(), hd(), i(), ld() (+12 more)
 
-### Community 55 - "os"
-Cohesion: 0.12
-Nodes (3): env_bool(), env_list(), main()
+### Community 54 - ".parse"
+Cohesion: 0.18
+Nodes (4): Dp, Lp, Pp, Rp
 
 ### Community 56 - "Frontend Design"
 Cohesion: 0.29
@@ -460,7 +447,7 @@ Cohesion: 0.40
 Nodes (4): Boundaries, Honesty boundary, Ponytail Gain, Scoreboard
 
 ### Community 65 - "django_db"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (14): Migration, Migration, Migration, Migration, Migration, Migration, move_poses_to_library(), Migration (+6 more)
 
 ### Community 66 - "ponytail-review/SKILL.md"
@@ -472,8 +459,8 @@ Cohesion: 0.14
 Nodes (3): r(), oa, ua
 
 ### Community 70 - "thumb"
-Cohesion: 0.13
-Nodes (5): CampaignAdmin, ProductAdmin, ProductGroupAdmin, thumb(), TeamMemberAdmin
+Cohesion: 0.14
+Nodes (6): CampaignAdmin, ProductAdmin, ProductGroupAdmin, ProductImageInline, ProductInline, thumb()
 
 ### Community 72 - "Ponytail"
 Cohesion: 0.40
@@ -495,41 +482,33 @@ Nodes (14): ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_USERNAME, DEFAULT_FROM_EMAIL, DJA
 Cohesion: 0.06
 Nodes (19): ApiError, _check_https(), download(), request_json(), refresh_token(), sync(), from_address(), send_site_mail() (+11 more)
 
-### Community 95 - "lc"
-Cohesion: 0.12
-Nodes (9): cl, createThumbnail(), Ks, lc, Qn, sh(), vh(), wr (+1 more)
-
-### Community 96 - "hh"
-Cohesion: 0.20
-Nodes (3): hh, uh(), Vm
-
 ### Community 98 - "mr"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (5): fg, ks, mr, na, xa
 
 ### Community 99 - "wc"
-Cohesion: 0.07
-Nodes (3): bind(), getValue(), wc
+Cohesion: 0.06
+Nodes (4): bind(), getValue(), Su, wc
 
 ### Community 101 - "Yx"
 Cohesion: 0.08
 Nodes (3): Bx, Jx, Yx
 
 ### Community 103 - "s"
-Cohesion: 0.09
-Nodes (20): clone(), DS, FS(), GS(), HS(), ip(), IS(), Js() (+12 more)
+Cohesion: 0.08
+Nodes (21): clone(), DS, FS(), GS(), HS(), ip(), IS(), Js() (+13 more)
 
 ### Community 104 - "sn"
 Cohesion: 0.20
 Nodes (6): disconnectedCallback(), pg, sn, tc, xd, zb
 
 ### Community 105 - "zf"
-Cohesion: 0.07
-Nodes (15): af, cb(), ct(), db(), Gc, hb, ht(), lb() (+7 more)
+Cohesion: 0.10
+Nodes (14): af, cb(), ct(), db(), Gc, hb, ht(), lb() (+6 more)
 
 ### Community 106 - "Y"
-Cohesion: 0.11
-Nodes (6): et, it, j(), K(), R(), Y
+Cohesion: 0.09
+Nodes (7): et, it, j(), J, K(), R(), Y
 
 ### Community 107 - "ny"
 Cohesion: 0.16
@@ -540,8 +519,8 @@ Cohesion: 0.08
 Nodes (23): addInitializer(), Bh(), bu, createProperty(), _$Ei(), _$Eu(), finalize(), finalizeStyles() (+15 more)
 
 ### Community 110 - "Ct"
-Cohesion: 0.11
-Nodes (12): cd(), c(), dh(), hd(), Ct(), jc(), Nc(), nn() (+4 more)
+Cohesion: 0.06
+Nodes (24): a(), d(), fh(), Gn, Ct(), jc(), md(), b() (+16 more)
 
 ### Community 111 - "ls"
 Cohesion: 0.10
@@ -551,49 +530,41 @@ Nodes (3): cs, hs, ls
 Cohesion: 0.10
 Nodes (3): Ga, Ka(), us
 
-### Community 117 - "uc"
-Cohesion: 0.09
-Nodes (3): $u, uc, yu
-
 ### Community 118 - "rh"
 Cohesion: 0.17
 Nodes (5): ah(), ch(), lh(), oh(), rh
 
 ### Community 119 - ".constructor"
-Cohesion: 0.10
-Nodes (9): b(), bc, io, no, ro, B(), D(), R() (+1 more)
+Cohesion: 0.15
+Nodes (6): bc, ro, B(), D(), R(), yd
 
 ### Community 120 - "tn"
 Cohesion: 0.21
 Nodes (23): bd(), A(), b(), D(), f(), g(), H(), L() (+15 more)
 
 ### Community 121 - "Io"
-Cohesion: 0.13
-Nodes (20): Bo(), Co(), Do(), Fo(), Ho(), Io(), jo(), ko() (+12 more)
+Cohesion: 0.12
+Nodes (22): Bo(), Co(), Do(), Fo(), getPoint(), go(), Ho(), Io() (+14 more)
 
 ### Community 125 - "ay"
 Cohesion: 0.14
 Nodes (4): ay, hy, oy, zd()
 
 ### Community 127 - "launch.py"
-Cohesion: 0.15
-Nodes (10): LaunchTaskAdmin, _admin(), build_sections(), page_url(), _field_default(), is_placeholder(), launch_badge(), summary() (+2 more)
+Cohesion: 0.10
+Nodes (15): LaunchTaskAdmin, dashboard_callback(), _admin(), build_sections(), page_url(), _field_default(), is_placeholder(), launch_badge() (+7 more)
 
 ### Community 131 - "mf"
 Cohesion: 0.10
 Nodes (6): If, mf, sf, Sf, vf, xf
 
 ### Community 132 - "Na"
-Cohesion: 0.10
-Nodes (7): ga, Jp(), Na, Oa(), $p(), Yp(), za
+Cohesion: 0.08
+Nodes (10): eA(), ga, Jp(), Na, r(), Oa(), $p(), rA() (+2 more)
 
 ### Community 134 - "un"
 Cohesion: 0.12
 Nodes (3): pc, rs, un()
-
-### Community 136 - "Gy"
-Cohesion: 0.08
-Nodes (3): Gy, qy, SE()
 
 ### Community 137 - "d_"
 Cohesion: 0.15
@@ -608,7 +579,7 @@ Cohesion: 0.16
 Nodes (3): createNodeMesh(), da, ya
 
 ### Community 142 - ".dispatchEvent"
-Cohesion: 0.16
+Cohesion: 0.14
 Nodes (4): dispose(), dt, fr, vr
 
 ### Community 143 - "i"
@@ -616,36 +587,48 @@ Cohesion: 0.11
 Nodes (14): ey(), Fv(), i, Jf(), rp(), sp(), ty(), Uc() (+6 more)
 
 ### Community 146 - "el"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (4): el, _l, xl, yl
 
-### Community 149 - "ap"
-Cohesion: 0.17
-Nodes (3): ap, vg(), yg
+### Community 147 - "Pg"
+Cohesion: 0.05
+Nodes (8): ap, Cp, Ep, Pg, Sp, vg(), wp, yg
 
-### Community 152 - "ap"
-Cohesion: 0.14
-Nodes (4): Cp, Ep, Sp, wp
+### Community 148 - "ox"
+Cohesion: 0.12
+Nodes (4): gy, ox, Qy, yy
+
+### Community 150 - ".add"
+Cohesion: 0.19
+Nodes (3): fc, qm, Vm
 
 ### Community 153 - "Rh"
-Cohesion: 0.13
-Nodes (14): au(), fh(), fu(), gu(), Hh(), jh(), kh(), mu() (+6 more)
+Cohesion: 0.06
+Nodes (22): au(), b(), cl, fu(), gu(), hh, Hh(), io (+14 more)
 
 ### Community 157 - "ll"
-Cohesion: 0.13
-Nodes (6): fc, ll, rl(), sl(), so, Vc()
+Cohesion: 0.12
+Nodes (6): Ks, ll, rl(), sl(), so, Vc()
 
 ### Community 159 - "DealerApplicationAdmin"
 Cohesion: 0.21
 Nodes (3): BusinessTypeAdmin, DealerApplicationAdmin, RegionAdmin
 
 ### Community 162 - ".constructor"
-Cohesion: 0.16
-Nodes (10): Id, Bt(), Gt(), Ht(), kt(), Nt(), Ot(), Qt() (+2 more)
+Cohesion: 0.08
+Nodes (20): dh(), Id, Bt(), Gt(), Ht(), kt(), Nt(), Ot() (+12 more)
+
+### Community 164 - "bl"
+Cohesion: 0.13
+Nodes (4): bl, Fp, np(), vl
+
+### Community 165 - "Ql"
+Cohesion: 0.12
+Nodes (3): gc, op(), Ql
 
 ### Community 167 - "setValues"
-Cohesion: 0.15
-Nodes (4): hl, Kp(), setValues(), ul
+Cohesion: 0.11
+Nodes (6): Ha, hl, Kp(), setValues(), Ta, ul
 
 ### Community 169 - "qc"
 Cohesion: 0.24
@@ -667,9 +650,9 @@ Nodes (10): default, description, required, description, required, adimlar, gsc_
 Cohesion: 0.31
 Nodes (10): en(), fd(), G(), j(), Q(), V(), W(), gh() (+2 more)
 
-### Community 179 - "md"
-Cohesion: 0.38
-Nodes (5): md(), v(), x(), y(), pl
+### Community 179 - "seo.py"
+Cohesion: 0.57
+Nodes (5): _business(), jsonld(), og_image_url(), origin(), _real()
 
 ### Community 180 - "env"
 Cohesion: 0.22
@@ -679,6 +662,14 @@ Nodes (9): CF_ACCOUNT_ID, CF_API_TOKEN, CF_ZONE_ID, GSC_VERIFICATION, HOST_KEY, 
 Cohesion: 0.12
 Nodes (16): env, environment, if, runs-on, steps, VPS_HOST, VPS_PORT, VPS_USER (+8 more)
 
+### Community 182 - "yo"
+Cohesion: 0.20
+Nodes (3): Ao(), tl(), yo
+
+### Community 184 - "._loadLight"
+Cohesion: 0.09
+Nodes (5): cc, hc, hp, rc, sc
+
 ### Community 190 - "search_stack"
 Cohesion: 0.25
 Nodes (5): _exact_stack_identifier(), _legacy_successor_guidance(), _project_row(), search_stack(), _valid_max_results()
@@ -687,21 +678,17 @@ Nodes (5): _exact_stack_identifier(), _legacy_successor_guidance(), _project_row
 Cohesion: 0.18
 Nodes (11): DEFAULT_FROM_EMAIL, DJANGO_ADMIN_URL, EMAIL_HOST, EMAIL_HOST_PASSWORD, EMAIL_HOST_USER, EMAIL_PORT, HOST_KEY, SSH_KEY (+3 more)
 
-### Community 196 - "a"
-Cohesion: 0.22
-Nodes (4): a(), d(), J, b()
-
 ### Community 198 - "Hm"
 Cohesion: 0.43
 Nodes (3): Gm(), Hm, zm()
 
+### Community 201 - "test_chinese_script_locale.py"
+Cohesion: 0.12
+Nodes (6): _chinese_script(), _infer_chinese_lang(), resolve_preview_locale(), TestChineseScriptInference, TestChineseTypographySelection, TestTraditionalChineseAliases
+
 ### Community 209 - "Zm"
 Cohesion: 0.40
 Nodes (5): ef, nf, rf(), tf, Zm
-
-### Community 211 - "fo"
-Cohesion: 0.13
-Nodes (5): fo, getPoint(), go(), mo(), vo
 
 ### Community 212 - "$i"
 Cohesion: 0.40
@@ -710,14 +697,6 @@ Nodes (3): $i(), It(), Mt()
 ### Community 217 - ".setHSL"
 Cohesion: 0.33
 Nodes (3): dn(), Er(), pn()
-
-### Community 218 - "rA"
-Cohesion: 0.29
-Nodes (3): eA(), r(), rA()
-
-### Community 219 - "Ki"
-Cohesion: 0.33
-Nodes (5): In(), Ji(), Ki(), Rn, wn()
 
 ### Community 220 - ".[Qy]"
 Cohesion: 0.50
@@ -735,41 +714,29 @@ Nodes (6): on, workflow_dispatch, workflow_run, branches, types, workflows
 Cohesion: 0.33
 Nodes (6): onay, on, workflow_dispatch, description, required, inputs
 
-### Community 233 - "mh"
-Cohesion: 0.33
-Nodes (3): Gn, mh(), S()
-
 ### Community 251 - "Fg"
 Cohesion: 0.50
 Nodes (3): copy(), _d, Fg
 
-### Community 252 - "yy"
-Cohesion: 0.50
-Nodes (3): gy, Qy, yy
-
-### Community 253 - "nd"
-Cohesion: 0.67
-Nodes (4): nd(), a(), s(), rd()
-
 ## Knowledge Gaps
 - **1 isolated node(s):** `DEBIAN_FRONTEND`
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2085 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **138 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **130 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `$` connect `$` to `.updateWorldMatrix`, `ix`, `constructor`, `vn`, `E_`, `.constructor`, `_m`, `fn`, `Es`, `ag`, `t`, `On`, `bn`, `Tv`, `Gr`, `gc`, `zn`, `oc`, `ua`, `Zb`, `lc`, `hh`, `mr`, `wc`, `Yx`, `Mc`, `s`, `sn`, `zf`, `Y`, `ny`, `Sr`, `Bh`, `Ct`, `ls`, `Ss`, `_n`, `Tc`, `Sa`, `us`, `uc`, `rh`, `.constructor`, `tn`, `Io`, `CE`, `jm`, `Hn`, `ay`, `ws`, `fy`, `gs`, `Kv`, `mf`, `Na`, `eo`, `un`, `nl`, `Gy`, `d_`, `Rl`, `.setupScene`, `ya`, `cv`, `.dispatchEvent`, `i`, `Qr`, `ao`, `el`, `Pg`, `ox`, `ap`, `.add`, `Xa`, `ap`, `Rh`, `_o`, `ll`, `vc`, `aa`, `.constructor`, `nc`, `bl`, `Ql`, `Ia`, `setValues`, `kn`, `qc`, `Pv`, `.constructor`, `kl`, `ny`, `An`, `en`, `md`, `yo`, `s_`, `._loadLight`, `tr`, `bg`, `bo`, `Vv`, `Fp`, `a`, `Hm`, `Ln`, `oo`, `jd`, `Zm`, `fo`, `$i`, `Ja`, `jv`, `$a`, `.setHSL`, `rA`, `Ki`, `.[Qy]`, `il`, `Ha`, `extendMaterialParams`, `la`, `_$AK`, `getTangent`, `mh`, `lo`, `Np`, `Sl`, `Zp`, `Tl`, `getUpdateComplete`, `Lc`, `Qu`, `Su`, `Fg`, `yy`, `nd`, `Xc`?**
-  _High betweenness centrality (0.426) - this node is a cross-community bridge._
+- **Why does `$` connect `$` to `ix`, `constructor`, `vn`, `E_`, `.constructor`, `_m`, `fn`, `Es`, `ag`, `t`, `On`, `bn`, `Tv`, `Gr`, `.parse`, `yu`, `zn`, `oc`, `ua`, `Zb`, `lc`, `mr`, `wc`, `Yx`, `Mc`, `s`, `sn`, `zf`, `Y`, `ny`, `Sr`, `Bh`, `Ct`, `ls`, `Ss`, `_n`, `Tc`, `Sa`, `us`, `uc`, `rh`, `.constructor`, `tn`, `Io`, `CE`, `jm`, `Hn`, `ay`, `ws`, `fy`, `gs`, `Kv`, `mf`, `Na`, `eo`, `un`, `nl`, `Gy`, `d_`, `Rl`, `.setupScene`, `ya`, `cv`, `.dispatchEvent`, `i`, `Qr`, `ao`, `el`, `Pg`, `ox`, `wr`, `.add`, `Xa`, `zf`, `Rh`, `_o`, `ll`, `vc`, `aa`, `.constructor`, `nc`, `bl`, `Ql`, `Ia`, `setValues`, `kn`, `qc`, `Pv`, `.constructor`, `kl`, `ny`, `An`, `en`, `yo`, `s_`, `._loadLight`, `tr`, `bg`, `bo`, `Vv`, `qy`, `Hm`, `oo`, `jd`, `Zm`, `fo`, `$i`, `Ja`, `jv`, `eg`, `.setHSL`, `vo`, `.[Qy]`, `il`, `extendMaterialParams`, `la`, `lo`, `Np`, `Sl`, `Tl`, `Lc`, `Fg`?**
+  _High betweenness centrality (0.345) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `$` (e.g. with `An()` and `b()`) actually correct?**
   _`$` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `DEBIAN_FRONTEND` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `swiper-bundle.min.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07685185185185185 - nodes in this community are weakly interconnected._
-- **Why does `ix` connect `ix` to `s`, `Gy`, `fn`, `$`, `ox`, `.colorFromRgb`, `yy`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+- **Why does `E_` connect `E_` to `d_`, `fn`, `.setupScene`, `.constructor`, `$`, `constructor`, `.present`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `core/admin.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05706214689265537 - nodes in this community are weakly interconnected._
-- **Why does `On` connect `On` to `aa`, `.constructor`, `un`, `kn`, `mh`, `Ln`, `kl`, `$`, `.clampLength`, `Qr`, `en`, `md`, `.constructor`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _Cohesion score 0.06196078431372549 - nodes in this community are weakly interconnected._
+- **Why does `fn` connect `fn` to `fy`, `Na`, `eo`, `un`, `Gy`, `cv`, `$`, `constructor`, `ao`, `Ia`, `setValues`, `Es`, `kl`, `t`, `yo`, `qy`, `extendMaterialParams`, `s`, `Ct`, `.applyMatrix3`, `.constructor`, `tn`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
