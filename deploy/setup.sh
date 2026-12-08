@@ -15,7 +15,7 @@ SSH_PORT=${SSH_PORT:-22}
 echo "==> Paketler"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y python3 python3-venv python3-dev nginx sqlite3 rsync curl ufw openssl \
+apt-get install -y python3 python3-venv python3-dev nginx sqlite3 rsync curl ufw openssl certbot \
     build-essential libjpeg-dev zlib1g-dev libwebp-dev software-properties-common
 
 # Django 6 için Python 3.12+ gerekir (Ubuntu 24.04'te hazır; 22.04'te deadsnakes'ten kurulur)
@@ -63,24 +63,15 @@ cp deploy/homerum.service /etc/systemd/system/homerum.service
 systemctl daemon-reload
 systemctl enable --now homerum
 
-echo "==> nginx + Cloudflare"
-install -m 755 deploy/cloudflare-ips.sh /usr/local/bin/homerum-cloudflare-ips
-/usr/local/bin/homerum-cloudflare-ips || true
-cp deploy/nginx-homerum.conf /etc/nginx/sites-available/homerum
-mkdir -p /etc/ssl/cloudflare
-if [ -f /etc/ssl/cloudflare/homerum.pem ]; then
-    ln -sf /etc/nginx/sites-available/homerum /etc/nginx/sites-enabled/homerum
-    rm -f /etc/nginx/sites-enabled/default
-    nginx -t && systemctl reload nginx
-else
-    echo "!! Sertifika henüz yok: GitHub'da 'Cloudflare ayarları' iş akışını çalıştırın (sertifikayı kurar ve nginx'i açar)."
-fi
+echo "==> nginx + Let's Encrypt"
+install -m 755 deploy/tls.sh /usr/local/bin/homerum-tls
+/usr/local/bin/homerum-tls || echo "!! Sertifika adımı tamamlanamadı; cron 10 dakikada bir yeniden dener."
 
 echo "==> Zamanlanmış görevler"
 install -m 755 deploy/backup.sh /usr/local/bin/homerum-backup
 cat > /etc/cron.d/homerum <<CRON
-# Cloudflare IP listesi (her gün 04:10)
-10 4 * * * root /usr/local/bin/homerum-cloudflare-ips >/dev/null
+# Alan adı sunucuya yönlenince sertifikayı al (sertifika varsa hiçbir şey yapmaz)
+*/10 * * * * root /usr/local/bin/homerum-tls >/dev/null 2>&1
 # Yedek (her gün 03:30)
 30 3 * * * homerum /usr/local/bin/homerum-backup >/dev/null
 # Instagram gönderilerini çek (panelde açıksa; her gün 06:15)

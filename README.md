@@ -2,7 +2,7 @@
 
 “Eviniz için her şey Homi'de!”: Homerum Wholesale Housewares'in kurumsal sitesi.
 Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu VPS
-üzerinde, Cloudflare arkasında çalışacak şekilde hazırlanmıştır.
+üzerinde çalışır; GitHub'a her push'ta kendiliğinden güncellenir.
 
 ## Neler var?
 
@@ -48,7 +48,7 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
   - Program Genel Site Ayarları › Yıldız Programı'ndan kapatılabilir; hediyeler Homi Ailesi'ndeki "Gereken yıldız" alanından gelir
 - **Yayına Hazırlık:** Word dokümanındaki ve eksik listesindeki her madde; çoğu kendiliğinden kontrol edilir, kalanlar elle işaretlenir. Menüde kalan madde sayısı görünür.
 - **Homi Pozları:** poz kütüphanesi; her sayfa ve anasayfa bölümü kendi pozunu seçer.
-- **Entegrasyonlar:** e-posta gönderen adı ve test e-postası; WhatsApp bildirimi (Meta WhatsApp Cloud API); Instagram otomatik akışı (her gün `sync_instagram`); SMTP, Turnstile, Cloudflare ve Google durum kartları. Erişim anahtarları ekranda gösterilmez.
+- **Entegrasyonlar:** e-posta gönderen adı ve test e-postası; WhatsApp bildirimi (Meta WhatsApp Cloud API); Instagram otomatik akışı (her gün `sync_instagram`); SMTP, Turnstile ve Google durum kartları. Erişim anahtarları ekranda gösterilmez.
 - **3B Homi:** `.glb` model yüklenince anasayfada three.js tabanlı model-viewer ile döner; yalnızca o zaman yüklenir.
 - **Görseller:** Yüklenen görseller otomatik küçültülüp WebP'ye çevrilir. Eski dosyalar silinir (django-cleanup).
 
@@ -81,8 +81,7 @@ Adım adım: **[docs/API-ANAHTARLARI.md](docs/API-ANAHTARLARI.md)**.
 
 | İş akışı | Görevi |
 |---|---|
-| **Sunucu kurulumu** (elle) | Boş Ubuntu 22.04/24.04 VPS'e paketler, Python 3.12+, nginx, gunicorn, yedek, UFW, yönetici hesabı |
-| **Cloudflare ayarları** (elle) | DNS (e-posta kayıtlarını koruyarak), Origin sertifikası, SSL "Full (strict)", Turnstile, Search Console TXT |
+| **Sunucu kurulumu** (elle) | Boş Ubuntu 22.04/24.04 VPS'e paketler, Python 3.12+, nginx, gunicorn, Let's Encrypt, yedek, UFW, yönetici hesabı |
 | **Yayına al** (otomatik) | main'e push'ta CI geçince kodu kopyalar, yedek alır, veritabanını günceller, yeniden başlatır, sağlık kontrolü yapar |
 
 Sunucuda `.env`, `deploy/production.env` (git'te, gizli olmayan ayarlar) + `shared/server.env`
@@ -91,30 +90,21 @@ Sunucuda `.env`, `deploy/production.env` (git'te, gizli olmayan ayarlar) + `shar
 | Dosya | Görevi |
 |---|---|
 | `deploy/homerum.service` | gunicorn systemd servisi (sertleştirilmiş) |
-| `deploy/nginx-homerum.conf` | nginx: HTTPS, statik dosyalar, yalnızca Cloudflare erişimi |
-| `deploy/cloudflare-ips.sh` | Cloudflare IP listesini günlük günceller (gerçek IP ve erişim izni) |
+| `deploy/nginx-homerum.conf` | nginx: HTTPS, statik dosyalar, istek sınırı |
+| `deploy/nginx-bootstrap.conf`, `deploy/tls.sh` | Alan adı sunucuya yönlenince Let's Encrypt sertifikasını alır (10 dakikada bir dener) |
 | `deploy/backup.sh` | SQLite ve görsellerin günlük yedeği, 14 gün saklanır |
 | `deploy/setup.sh`, `deploy/update.sh` | Sunucuda ilk kurulum ve güncelleme (iş akışları çalıştırır) |
 | `deploy/render_env.sh`, `deploy/production.env` | Sunucudaki `.env`'yi üretir |
-| `deploy/cloudflare_setup.py` | Cloudflare API ile kurulum (sunucuda çalışır) |
 | `deploy/ci_*.sh` | İş akışlarının SSH, kopyalama ve secret aktarma adımları |
 
-## Cloudflare ayarları
+## Alan adı ve HTTPS
 
-1. Alan adının DNS kayıtları Cloudflare'de olsun ve **Proxied** (turuncu bulut) açık olsun.
-2. Sertifikayı hazırlayın:
-   - **SSL/TLS → Full (strict)** seçin.
-   - **SSL/TLS → Origin Server** bölümünden sertifika oluşturun.
-   - Sertifikayı sunucuda `/etc/ssl/cloudflare/homerum.pem` ve `.key` olarak kaydedin.
-3. **Always Use HTTPS** ve **Automatic HTTPS Rewrites** ayarlarını açın.
-4. Önbellek ve güvenlik kurallarını ekleyin:
-   - **Caching → Cache Rules:** `/yonetim/*` ve `/bayimiz-olun/*` için *Bypass cache*.
-   - **Security → WAF:** `/yonetim/*` için ülke kısıtı veya *Managed Challenge* kuralı (isteğe bağlı).
-5. **Turnstile:** Cloudflare panelinde site ekleyin. Anahtarları `.env` içine yazın:
-   - `TURNSTILE_SITE_KEY`
-   - `TURNSTILE_SECRET_KEY`
+DNS Güzel Hosting'de kalır: `homicy.com` ve `www` A kayıtları sunucunun IP'sine çevrilir, e-posta
+kayıtlarına dokunulmaz. Sertifikayı sunucu Let's Encrypt'ten kendisi alır ve yeniler.
+Ayrıntı: [docs/API-ANAHTARLARI.md](docs/API-ANAHTARLARI.md) › "Alan adı".
 
-   Anahtarlar girildiğinde bayi formu görünmez bot korumasıyla çalışır.
+Bayi formu ve Yıldız Programı için isteğe bağlı **Cloudflare Turnstile** robot koruması
+`TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` secret'larıyla açılır (DNS'ten bağımsızdır).
 
 ## Güvenlik
 
@@ -123,7 +113,8 @@ Sunucuda `.env`, `deploy/production.env` (git'te, gizli olmayan ayarlar) + `shar
   - Yönetim panelinin ayrı bir politikası var (`homerum/settings.py` → `SECURE_CSP`, `ADMIN_CSP`).
 - **Permissions-Policy:** Kamera, mikrofon, konum gibi tarayıcı özellikleri kapalı (django-permissions-policy).
 - **django-axes:** Panel girişinde 5 hatalı denemeden sonra o IP ve kullanıcı adı ikilisi 1 saat kilitlenir.
-- **Gerçek ziyaretçi IP'si:** nginx, Cloudflare IP'lerinden gelen `CF-Connecting-IP` başlığını doğrular. Django yalnızca nginx'in koyduğu `X-Real-IP` başlığına güvenir.
+- **Gerçek ziyaretçi IP'si:** Django yalnızca nginx'in her istekte yeniden yazdığı `X-Real-IP` başlığına güvenir.
+- **İstek sınırı:** nginx aynı IP'den saniyede 10 isteğin üstünü yavaşlatır (statik dosyalar hariç).
 - **Bayi formu korumaları:**
   - Gizli tuzak alan (honeypot)
   - Aynı IP'den saatte en fazla 5 başvuru

@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "core/admin.py": {
-    "mtime": 1796719955.9395275,
-    "seen": 1796720395.1263452,
-    "ast_hash": "18c03140bcb42530e5fa4790ba615f52",
+    "mtime": 1796732784.1651578,
+    "seen": 1796732855.1676586,
+    "ast_hash": "98b7524b8045029b9891c16a817f368e",
     "semantic_hash": ""
   },
   "core/apps.py": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "dealers/views.py": {
-    "mtime": 1796710038.7189271,
-    "seen": 1796710659.3417652,
-    "ast_hash": "b496b1af1156dc44f0b348a934f5bd42",
+    "mtime": 1796732784.1651578,
+    "seen": 1796732855.167702,
+    "ast_hash": "1fc298fab4f36b5cf8d206dc7fa9c8c6",
     "semantic_hash": ""
   },
   "deploy/backup.sh": {
@@ -539,22 +539,16 @@
     "ast_hash": "732ee61319c179f6cc8911f440b7ccea",
     "semantic_hash": ""
   },
-  "deploy/cloudflare-ips.sh": {
-    "mtime": 1796652469.0,
-    "seen": 1796652762.26472,
-    "ast_hash": "0eaa77b6e42ecdc7c580076a70a37828",
-    "semantic_hash": ""
-  },
   "deploy/setup.sh": {
-    "mtime": 1796717626.0155356,
-    "seen": 1796717722.2340262,
-    "ast_hash": "8e992453b24cd617cbe21fc4f6deec68",
+    "mtime": 1796732769.100773,
+    "seen": 1796732855.1677072,
+    "ast_hash": "ba1537579a2f0d4f3a3fa4515ae8af46",
     "semantic_hash": ""
   },
   "deploy/update.sh": {
-    "mtime": 1796717336.8853064,
-    "seen": 1796717722.2340271,
-    "ast_hash": "24dda31d29ed3a553fa169434990a5b7",
+    "mtime": 1796732769.100773,
+    "seen": 1796732855.16771,
+    "ast_hash": "340273fa1d8fd06dbb2d0b0c8943620c",
     "semantic_hash": ""
   },
   "homerum/__init__.py": {
@@ -570,9 +564,9 @@
     "semantic_hash": ""
   },
   "homerum/settings.py": {
-    "mtime": 1796722110.1046388,
-    "seen": 1796722369.070274,
-    "ast_hash": "6353313ebfeaf102f0da983194d1cb60",
+    "mtime": 1796732784.1651578,
+    "seen": 1796732855.1677127,
+    "ast_hash": "78bcda42b7965358c71f9a21c9b6ae16",
     "semantic_hash": ""
   },
   "homerum/urls.py": {
@@ -750,9 +744,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796722351.6360989,
-    "seen": 1796722369.0703306,
-    "ast_hash": "9b31ee65870b8304ffce89bea757e9f7",
+    "mtime": 1796732837.3836317,
+    "seen": 1796732855.1677587,
+    "ast_hash": "e419bb30368daab070660a2cc260281f",
     "semantic_hash": ""
   },
   "requirements-dev.txt": {
@@ -858,9 +852,9 @@
     "semantic_hash": ""
   },
   "templates/maintenance.html": {
-    "mtime": 1796719981.07634,
-    "seen": 1796720395.1264617,
-    "ast_hash": "73de6fdb45bc1962e3d10d61a2c7f9c0",
+    "mtime": 1796732784.1651578,
+    "seen": 1796732855.167781,
+    "ast_hash": "dcffc8a37a4dc835a7033a2dd731a659",
     "semantic_hash": ""
   },
   "templates/partials/group_card.html": {
@@ -1098,9 +1092,9 @@
     "semantic_hash": ""
   },
   "docs/EKSIKLER.md": {
-    "mtime": 1796722351.6360989,
-    "seen": 1796722369.070333,
-    "ast_hash": "56766145ac719685c2a4cce8153520e7",
+    "mtime": 1796732833.251048,
+    "seen": 1796732855.1677601,
+    "ast_hash": "988bb4016391c08dd3c7166190a3ac21",
     "semantic_hash": ""
   },
   "static/fonts/OFL-bricolage-grotesque.txt": {
@@ -1170,9 +1164,9 @@
     "semantic_hash": ""
   },
   "core/launch.py": {
-    "mtime": 1796719998.0078037,
-    "seen": 1796720395.1263537,
-    "ast_hash": "4d51d3d209a86487fa4c443b852c3e18",
+    "mtime": 1796732784.1651578,
+    "seen": 1796732855.1676674,
+    "ast_hash": "1b534e5a60313deeb351df590983d9db",
     "semantic_hash": ""
   },
   "core/management/commands/sync_instagram.py": {
@@ -1272,15 +1266,9 @@
     "semantic_hash": ""
   },
   "docs/API-ANAHTARLARI.md": {
-    "mtime": 1796720105.9094799,
-    "seen": 1796720395.126443,
-    "ast_hash": "f97fad7f98038870df73355b470fcfdb",
-    "semantic_hash": ""
-  },
-  ".github/workflows/cloudflare.yml": {
-    "mtime": 1796718334.8807037,
-    "seen": 1796718654.7914782,
-    "ast_hash": "0a59d60f9764675a886b134e84e29f86",
+    "mtime": 1796732833.251048,
+    "seen": 1796732855.1677594,
+    "ast_hash": "f313da29e4eb247c46579e9b682b5629",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
@@ -1290,15 +1278,15 @@
     "semantic_hash": ""
   },
   ".github/workflows/provision.yml": {
-    "mtime": 1796718334.8807037,
-    "seen": 1796718654.7914808,
-    "ast_hash": "e3224828b9e449f9e33ab26b6d095dbe",
+    "mtime": 1796732769.100773,
+    "seen": 1796732855.1676445,
+    "ast_hash": "ca246aed40b1b36c479ee951ddc43f44",
     "semantic_hash": ""
   },
   "core/legal_texts.py": {
-    "mtime": 1796722155.5646057,
-    "seen": 1796722369.0702198,
-    "ast_hash": "3e1055746242ed9b3424cf99c165bbab",
+    "mtime": 1796732784.1651578,
+    "seen": 1796732855.1676683,
+    "ast_hash": "de89fad9cfbfa45d85322fd210e3df0e",
     "semantic_hash": ""
   },
   "core/management/commands/purge_personal_data.py": {
@@ -1329,12 +1317,6 @@
     "mtime": 1796717351.9035199,
     "seen": 1796717722.2340229,
     "ast_hash": "f654fd9966d5f527fc50632d85436fe4",
-    "semantic_hash": ""
-  },
-  "deploy/cloudflare_setup.py": {
-    "mtime": 1796718334.8807037,
-    "seen": 1796718654.7915404,
-    "ast_hash": "11edf3366cf4de68573ad22eaf785546",
     "semantic_hash": ""
   },
   "deploy/render_env.sh": {
@@ -1389,6 +1371,12 @@
     "mtime": 1796722017.242637,
     "seen": 1796722369.07035,
     "ast_hash": "352882c61d93ad35ca196b43697d0c73",
+    "semantic_hash": ""
+  },
+  "deploy/tls.sh": {
+    "mtime": 1796732743.9794257,
+    "seen": 1796732855.1677086,
+    "ast_hash": "8d05574ddd132692c8e41e78b1deb61b",
     "semantic_hash": ""
   }
 }

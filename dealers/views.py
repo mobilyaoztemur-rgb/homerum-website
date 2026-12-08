@@ -14,7 +14,7 @@ RATE_WINDOW = 60 * 60
 
 
 def client_ip(request):
-    # X-Real-IP'yi yalnızca nginx (Cloudflare IP'lerini doğrulayarak) ayarladığında güven.
+    # X-Real-IP'ye yalnızca sunucuda (nginx her istekte yeniden yazarken) güven.
     if settings.TRUST_X_REAL_IP and request.META.get("HTTP_X_REAL_IP"):
         return request.META["HTTP_X_REAL_IP"]
     return request.META.get("REMOTE_ADDR")

@@ -15,10 +15,8 @@ sudo -u homerum bash -c "\
 cp deploy/homerum.service /etc/systemd/system/homerum.service
 systemctl daemon-reload
 systemctl restart homerum
-if [ -f /etc/ssl/cloudflare/homerum.pem ]; then
-    cp deploy/nginx-homerum.conf /etc/nginx/sites-available/homerum
-    nginx -t && systemctl reload nginx
-fi
+install -m 755 deploy/tls.sh /usr/local/bin/homerum-tls || echo "!! Sertifika adımı tamamlanamadı; cron 10 dakikada bir yeniden dener."
+/usr/local/bin/homerum-tls || echo "!! Sertifika adımı tamamlanamadı; cron 10 dakikada bir yeniden dener."
 
 # Site ayağa kalktı mı?
 sleep 2

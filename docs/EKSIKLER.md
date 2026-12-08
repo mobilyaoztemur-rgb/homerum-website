@@ -38,22 +38,22 @@ Hepsi panelden girilebilir.
 
 ## 3. Dış kurulumlar (hesaplar)
 
-**Cloudflare (08.12.2026):** homicy.com Cloudflare'e eklendi (ücretsiz plan); e-posta kayıtları (MX, SPF, DKIM, DMARC) içeri aktarıldı. Ad sunucuları henüz Güzel'de: VPS kurulup "Cloudflare ayarları" iş akışı çalışınca Güzel panelinden **ruth.ns.cloudflare.com** ve **steven.ns.cloudflare.com** yapılacak. Search Console doğrulama TXT kaydı Cloudflare'de hazır (ad sunucuları geçince doğrulanır). homicy.com başka bir Google hesabında zaten doğrulanmış.
+**Barındırma kararı (08.12.2026):** Site GitHub + VPS (OVH) üzerinden çalışır. DNS Güzel Hosting'de kalır; homicy.com ve www A kayıtları VPS'e çevrilir, e-posta kayıtlarına dokunulmaz. HTTPS sertifikası Let's Encrypt'ten, sunucuda kendiliğinden alınır. Cloudflare yalnızca form robot koruması (Turnstile) için kullanılır; Cloudflare'e eklenen homicy.com alanı etkisizdir. homicy.com başka bir Google hesabında zaten doğrulanmış.
 
 **Barındırma durumu (08.12.2026, Güzel Hosting paneli incelendi):**
 - Alan adı **homicy.com** Güzel Hosting'de kayıtlı (bitiş 31.10.2027), DNS şu an Güzel'in ad sunucularında.
-- **Kurumsal Pro** e-posta paketi: 10 posta kutusu (info@homicy.com dahil). Cloudflare'e geçerken MX/SPF/DKIM kayıtları aynen taşınmalı.
-- **Limitsiz** paylaşımlı web hosting (gcPanel/cPanel, CloudLinux, 2 GB bellek, 10 eş zamanlı işlem). Sunucuda Python en fazla 3.11; site Django 6.1 ve Python 3.12+ istediği için **bu pakette olduğu gibi çalışmaz**. Karar bekliyor: VPS mi, siteyi paylaşımlı pakete uyarlamak mı?
+- **Kurumsal Pro** e-posta paketi: 10 posta kutusu (info@homicy.com dahil). DNS Güzel'de kaldığı için e-posta kayıtlarına dokunulmaz.
+- **Limitsiz** paylaşımlı web hosting (gcPanel/cPanel, CloudLinux, 2 GB bellek, 10 eş zamanlı işlem). Sunucuda Python en fazla 3.11; site Django 6.1 ve Python 3.12+ istediği için **bu pakette olduğu gibi çalışmaz**. Karar: VPS (OVH).
 
 Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-ANAHTARLARI.md). Anahtarlar yazılınca kurulumu Claude yapar.
 
-- [ ] Alan adının alınması ve Cloudflare'e bağlanması
+- [ ] Alan adının VPS'e yönlendirilmesi (Güzel DNS: homicy.com ve www A kayıtları)
 - [ ] VPS kurulumu (`deploy/setup.sh` hazır)
 - [ ] SMTP e-posta hesabı
-- [ ] Cloudflare Turnstile anahtarları (`.env`)
+- [ ] Cloudflare Turnstile anahtarları (GitHub Secrets)
 - [ ] Google İşletme Profili (haritada "Homerum" olarak görünmek için)
 - [x] Google Analytics: "Homerum" hesabı, homicy.com mülkü, ölçüm kimliği G-R41W5ZEF2P (yalnızca çerez onayıyla çalışır; Google ile ek veri paylaşımı kapalı)
-- [ ] Search Console: doğrulama kaydı Cloudflare'de hazır, ad sunucuları geçince doğrulanacak
+- [ ] Search Console: URL ön eki mülkü, HTML etiketiyle doğrulanacak (kod panele girilir; bakım sayfasında da bulunur)
 - [ ] Sunucuda güçlü bir yönetici şifresi (en az 12 karakter)
 
 ## 4. Geliştirme
@@ -65,12 +65,12 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - [x] Lighthouse ölçümü ve düzeltmeler (mobil, 7 sayfa): erişilebilirlik, iyi uygulamalar ve SEO 100; performans 94–97
 - [x] Panelde **Yayına Hazırlık** sayfası (bu liste, canlı)
 - [x] **Homi Pozları** kütüphanesi: yeni poz yüklenir, her sayfa ve anasayfa bölümü kendi pozunu seçer
-- [x] **Entegrasyonlar** paneli: e-posta gönderen adı/adresi ve test e-postası; WhatsApp bildirimi; Instagram otomatik akışı; Google ve Cloudflare durum kartları
+- [x] **Entegrasyonlar** paneli: e-posta gönderen adı/adresi ve test e-postası; WhatsApp bildirimi; Instagram otomatik akışı; Google ve Turnstile durum kartları
 - [x] **3B Homi**: Genel Site Ayarları › 3B Homi'den `.glb` model yüklenince anasayfada döner (three.js tabanlı model-viewer)
 - [x] Panel arayüzünün eksik Türkçe metinleri çevrildi (giriş ekranı, filtreler, arama)
 - [x] SEO denetimi ve düzeltmeler: anahtar kelimeli başlık/açıklamalar, canonical, paylaşım görseli, JSON-LD (işletme, site, gezinti yolu, ürün listesi), sitemap tarihleri, `llms.txt`
 - [x] Saklama sürelerini uygulayan aylık temizlik (`purge_personal_data`), 14 günlük log saklama, haritanın yalnızca tıklayınca yüklenmesi
-- [x] GitHub Actions ile kurulum ve yayın: "Sunucu kurulumu", "Cloudflare ayarları", "Yayına al"; anahtarlar GitHub Secrets'ta
+- [x] GitHub Actions ile kurulum ve yayın: "Sunucu kurulumu" (Let's Encrypt dahil), "Yayına al"; anahtarlar GitHub Secrets'ta
 - [x] Ürün detay sayfaları, Türkçeye duyarlı ürün arama, teklif listesi (WhatsApp'tan tek mesaj), Excel ile toplu ürün yükleme
 - [x] Otomatik testler (`python manage.py test`) ve GitHub CI: testler, güvenlik taraması, Lighthouse CI (erişilebilirlik ve SEO 100 şartı)
 - [ ] claude-seo (AgriciDaniel/claude-seo) eklentisi: Claude Code içinde `/plugin marketplace add AgriciDaniel/claude-seo` ve `/plugin install claude-seo@agricidaniel-claude-seo` ile kurulmalı (proje ayarına eklenmesi izin gerektirdi)
@@ -85,6 +85,7 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - Harita: yalnızca Google Haritalar (Apple Haritalar eklenmeyecek)
 - Panel için iki adımlı doğrulama: şimdilik gerek yok
 - İngilizce: site bittiğinde topluca ele alınacak
+- Barındırma: GitHub + VPS, DNS Güzel Hosting'de; Cloudflare yalnızca Turnstile için
 
 ### Kodu hazır, bilgi/hesap bekleyenler
 - [ ] WhatsApp bildirimi: Meta WhatsApp Business hesabı, numara kimliği, kalıcı anahtar ve onaylı şablon girilince açılır (Entegrasyonlar › WhatsApp Bildirimi). Gerçek Meta hesabıyla henüz denenmedi.

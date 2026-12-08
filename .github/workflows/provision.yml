@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       onay:
-        description: "Sunucuya paket kurulacak, güvenlik duvarı açılacak. Onaylıyorsanız EVET yazın."
+        description: "Sunucuya paket kurulacak, güvenlik duvarı açılacak, alan adı sunucuyu gösterince Let's Encrypt sertifikası alınacak (abonelik sözleşmesi kabul edilir). Onaylıyorsanız EVET yazın."
         required: true
 
 permissions:

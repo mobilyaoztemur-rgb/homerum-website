@@ -1,8 +1,8 @@
 # API anahtarları ve yayın: GitHub Secrets ile
 
 Sitenin bütün gizli anahtarları **GitHub Secrets**'ta durur. Bilgisayarlarda, sohbette ya da
-depoda anahtar tutulmaz. GitHub iş akışları (Actions) bu anahtarları kullanarak sunucuyu kurar,
-Cloudflare'i ayarlar ve her güncellemede siteyi yayına alır. Secret'ların değerini GitHub dahil
+depoda anahtar tutulmaz. GitHub iş akışları (Actions) bu anahtarları kullanarak sunucuyu kurar
+ve her güncellemede siteyi yayına alır. Secret'ların değerini GitHub dahil
 kimse geri okuyamaz; Claude da yalnızca **adlarını** görür.
 
 **Secret'lar nereye girilir:**
@@ -22,9 +22,6 @@ yazılacağını gösterir, sonra iş akışlarını çalıştırıp sonucu kont
 | `VPS_SSH_KEY` | Yayın için SSH **özel** anahtarının tamamı | Aşağıda "SSH anahtarı" | Evet |
 | `VPS_SSH_PORT` | SSH portu (22 değilse) | VPS paneli | Hayır |
 | `VPS_HOST_KEY` | Sunucu parmak izi (`ssh-keyscan` çıktısı) | Aşağıda | Önerilir |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API anahtarı | Aşağıda "Cloudflare" | Evet |
-| `CLOUDFLARE_ZONE_ID` | Alan adının Zone ID'si | Cloudflare › homicy.com › Overview (sağ altta) | Evet |
-| `CLOUDFLARE_ACCOUNT_ID` | Hesap ID'si | Aynı yerde | Evet |
 | `EMAIL_HOST` | SMTP sunucusu | E-posta sağlayıcısı (Güzel Hosting) | Evet |
 | `EMAIL_PORT` | Genelde `587` | E-posta sağlayıcısı | Hayır (587) |
 | `EMAIL_HOST_USER` | Gönderen hesap, ör. `info@homicy.com` | | Evet |
@@ -48,18 +45,17 @@ Sunucuya özel iki gizli değer hiç GitHub'a girmez, sunucuda üretilir ve orad
 | İş akışı | Ne zaman | Ne yapar |
 |---|---|---|
 | **CI** | Her push | Testler, güvenlik taraması, Lighthouse |
-| **Sunucu kurulumu** | Bir kez, elle (`EVET` yazarak) | Paketler, Python, nginx, gunicorn, yedek, güvenlik duvarı, yönetici hesabı |
-| **Cloudflare ayarları** | Bir kez, elle | DNS (e-posta kayıtlarını koruyarak), Origin sertifikası, SSL/HTTPS, Search Console TXT |
+| **Sunucu kurulumu** | Bir kez, elle (`EVET` yazarak) | Paketler, Python, nginx, gunicorn, Let's Encrypt, yedek, güvenlik duvarı, yönetici hesabı |
 | **Yayına al** | main'e her push'ta CI geçince, otomatik | Kodu kopyalar, yedek alır, veritabanını günceller, yeniden başlatır |
 
 ## Sıra
 
 1. **SSH anahtarı** üretin, açık anahtarı sunucuya ekleyin, `VPS_*` secret'larını girin.
-2. **Sunucu kurulumu**'nu çalıştırın.
-3. **Cloudflare**'de alan adını ekleyin, API anahtarını oluşturun, `CLOUDFLARE_*` secret'larını girin.
-4. **Cloudflare ayarları**'nı çalıştırın. Çıktıda MX (e-posta) kayıtlarının listelendiğini kontrol edin.
-5. Güzel Hosting'de **homicy.com'un ad sunucularını** Cloudflare'in verdiği iki adresle değiştirin.
-6. E-posta (`EMAIL_*`) secret'larını girin; **Yayına al**'ı çalıştırın; panelden test e-postası gönderin.
+2. **Sunucu kurulumu**'nu çalıştırın. Site bakım modunda ve arama motorlarına kapalı kurulur.
+3. Güzel Hosting'de **homicy.com ve www'yi sunucunun IP'sine yönlendirin** (aşağıda "Alan adı").
+   Sunucu, alan adının kendisini gösterdiğini en geç 10 dakika içinde fark eder ve HTTPS
+   sertifikasını kendisi alır.
+4. E-posta (`EMAIL_*`) secret'larını girin; **Yayına al**'ı çalıştırın; panelden test e-postası gönderin.
 
 ---
 
@@ -82,28 +78,26 @@ ssh-keyscan <SUNUCU-IP>
 ```
 çıktısının tamamını secret olarak girin.
 
-## Cloudflare
+## Alan adı (Güzel Hosting DNS)
 
-1. <https://dash.cloudflare.com> › **Add a domain** › `homicy.com` › Free plan. Cloudflare mevcut
-   DNS kayıtlarını tarar; **MX kayıtlarının** (mt-spamexperts…, ni-spamexperts…, pmg…) listede
-   olduğunu kontrol edin, yoksa e-posta durur.
-2. Sağ üst profil › **My Profile › API Tokens › Create Token › Create Custom Token**:
-   - Ad: `homerum-github`
-   - İzinler (Permissions):
-     - Zone › **DNS** › Edit
-     - Zone › **Zone Settings** › Edit
-     - Zone › **SSL and Certificates** › Edit
-   - Zone Resources: **Include › Specific zone › homicy.com**
-   - Account Resources: yalnızca kendi hesabınız
-3. **Create Token** › görünen anahtarı `CLOUDFLARE_API_TOKEN` secret'ına yapıştırın.
-4. Overview sayfasının sağ altındaki **Zone ID** ve **Account ID** → ilgili secret'lar.
+DNS Güzel Hosting'de kalır; yalnızca sitenin iki kaydı sunucuya çevrilir.
+
+1. Güzel Hosting › homicy.com › **DNS yönetimi / Zone Editor**.
+2. `homicy.com` **A** kaydı → sunucunun IP'si. `www` **A** kaydı → aynı IP (ya da `homicy.com`'a CNAME).
+3. `homicy.com` ya da `www` için **AAAA** (IPv6) kaydı varsa silin; eski sunucuyu gösterirse
+   sertifika alınamaz.
+4. **Dokunulmayacaklar:** MX, SPF/DKIM/DMARC (TXT), `mail`, `webmail`, `cpanel` kayıtları. Bunlardan
+   biri `homicy.com`'a **CNAME** ise önce eski IP'yi gösteren bir **A** kaydına çevirin; yoksa e-posta
+   ve webmail de yeni sunucuya gider.
+
+Sertifika (Let's Encrypt) sunucuda `certbot` ile alınır ve kendiliğinden yenilenir. Sertifika
+alınana kadar sunucu yalnızca doğrulama dosyalarını sunar.
 
 ## E-posta (SMTP)
 
 Site bildirimleri mevcut Güzel Hosting e-posta paketiyle gönderilebilir (`info@homicy.com`).
 SMTP sunucu adını ve portunu e-posta paketinin "Web Admin"/ayarlar sayfası verir
-(genelde `mail.homicy.com`, port 587). Ad sunucuları Cloudflare'e geçerken e-posta kayıtları
-(MX, SPF, DKIM) Cloudflare'de aynen bulunmalı; iş akışı bunu kontrol eder.
+(genelde `mail.homicy.com`, port 587). DNS Güzel'de kaldığı için e-posta kayıtları değişmez.
 
 ## Google (Analytics ve Search Console)
 
@@ -115,9 +109,10 @@ SMTP sunucu adını ve portunu e-posta paketinin "Web Admin"/ayarlar sayfası ve
 5. Servis hesabının e-postasını Analytics'e (Yönetici › Hesap erişim yönetimi) **Düzenleyici**,
    Search Console'a (doğrulamadan sonra, Ayarlar › Kullanıcılar) **Sahip** olarak ekleyin.
 
-Search Console doğrulaması: Search Console › Mülk ekle › **Alan adı** › `homicy.com` › gösterilen
-`google-site-verification=…` değerini (gizli değildir) **Cloudflare ayarları** iş akışını çalıştırırken
-"gsc_dogrulama" kutusuna yazın; TXT kaydını iş akışı ekler.
+Search Console doğrulaması: Search Console › Mülk ekle › **URL ön eki** › `https://homicy.com/` ›
+**HTML etiketi** yöntemi. Etiketteki `content="…"` değerini (gizli değildir) Panel › Genel Site Ayarları ›
+SEO & Ölçüm › Google Search Console doğrulama kodu alanına yazın, sonra **Doğrula**'ya basın.
+Etiket bakım sayfasında da bulunur; site açılmadan doğrulanabilir.
 
 ## Meta: WhatsApp ve Instagram
 
@@ -126,7 +121,7 @@ Adımlar panelin WhatsApp Bildirimi ve Instagram Akışı sekmelerinde yazar.
 
 ## Kurulum bitince
 
-- Cloudflare API anahtarını silmeyin (yeniden çalıştırmalar için gerekir) ama yetkileri yukarıdakilerle
-  sınırlı kalsın.
+- `CLOUDFLARE_*` secret'ları artık kullanılmıyor, silinebilir. Cloudflare'de eklenen homicy.com alanı ad
+  sunucuları değişmediği için etkisizdir. Turnstile (form robot koruması) Cloudflare hesabından çalışmaya devam eder.
 - SSH anahtarı sızarsa: sunucudaki `authorized_keys`'ten açık anahtarı silin, yenisini üretin,
   `VPS_SSH_KEY`'i güncelleyin.

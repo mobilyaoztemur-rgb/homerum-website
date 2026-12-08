@@ -112,9 +112,9 @@ def build_sections():
             "title": "Hesaplar ve sunucu",
             "icon": "dns",
             "items": [
-                manual("domain", "Alan adı alındı ve Cloudflare'e bağlandı", "", None),
+                manual("domain", "Alan adı (homicy.com ve www) sunucuya yönlendirildi", "", None),
                 auto(not settings.DEBUG, "Site sunucuda yayında", "Şu an geliştirme modunda (yerel bilgisayar).", None, "DEBUG kapalı."),
-                auto(settings.TRUST_X_REAL_IP, "Cloudflare gerçek IP ayarı", "Sunucu kurulumunda açılır.", i_url),
+                auto(settings.TRUST_X_REAL_IP, "Gerçek ziyaretçi IP ayarı (nginx)", "Sunucu kurulumunda açılır.", i_url),
                 auto(smtp_configured(), "E-posta (SMTP) hesabı", "Sunucudaki .env dosyasına SMTP bilgileri girilmeli.", i_url),
                 auto(site.notify_email_list, "Bildirim e-postaları", "Başvuruların gideceği adresler girilmeli.", s_url),
                 auto(turnstile.is_enabled(), "Cloudflare Turnstile anahtarları", "Sunucudaki .env dosyasına girilmeli.", i_url),

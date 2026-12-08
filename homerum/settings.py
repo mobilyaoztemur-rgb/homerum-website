@@ -95,8 +95,8 @@ AXES_RESET_ON_SUCCESS = True
 AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
 AXES_LOCKOUT_TEMPLATE = "admin/lockout.html"
 
-# Gerçek ziyaretçi IP'si: Cloudflare -> nginx (real_ip modülü CF-Connecting-IP'yi
-# yalnızca Cloudflare IP'lerinden kabul eder) -> X-Real-IP başlığı -> Django.
+# Gerçek ziyaretçi IP'si: ziyaretçi doğrudan nginx'e bağlanır; nginx bağlantı adresini
+# X-Real-IP başlığına yazar (ziyaretçinin gönderdiği başlığın üzerine) -> Django.
 # Yerelde nginx olmadığı için REMOTE_ADDR kullanılır.
 TRUST_X_REAL_IP = env_bool("TRUST_X_REAL_IP", not DEBUG)
 AXES_IPWARE_META_PRECEDENCE_ORDER = ("HTTP_X_REAL_IP", "REMOTE_ADDR") if TRUST_X_REAL_IP else ("REMOTE_ADDR",)

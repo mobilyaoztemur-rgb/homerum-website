@@ -472,7 +472,7 @@ class IntegrationsAdmin(ModelAdmin):
             (obj.wa_ready, "WhatsApp bildirimi", obj.wa_last_status or ("Açık" if obj.wa_ready else "Kapalı ya da ayarları eksik (WhatsApp Bildirimi sekmesi).")),
             (obj.ig_ready and obj.ig_enabled, "Instagram akışı", obj.ig_last_status or ("Anahtar girildi" if obj.ig_ready else "Anahtar girilmedi; görseller elle eklenir.")),
             (turnstile.is_enabled(), "Cloudflare Turnstile (form robot koruması)", "Açık" if turnstile.is_enabled() else "Kapalı: sunucu .env dosyasına TURNSTILE_SITE_KEY ve TURNSTILE_SECRET_KEY girilmeli."),
-            (bool(settings.TRUST_X_REAL_IP), "Cloudflare gerçek ziyaretçi IP'si", "nginx ayarı etkin." if settings.TRUST_X_REAL_IP else "Sunucu kurulumunda etkinleşir (TRUST_X_REAL_IP)."),
+            (bool(settings.TRUST_X_REAL_IP), "Gerçek ziyaretçi IP'si (nginx)", "nginx ayarı etkin." if settings.TRUST_X_REAL_IP else "Sunucu kurulumunda etkinleşir (TRUST_X_REAL_IP)."),
             (bool(site.ga_measurement_id), "Google Analytics", site.ga_measurement_id or "Genel Site Ayarları › SEO & Ölçüm'den girilmeli."),
             (bool(site.google_site_verification), "Google Search Console", "Doğrulama kodu girildi." if site.google_site_verification else "Genel Site Ayarları › SEO & Ölçüm'den girilmeli."),
             (bool(site.maps_url), "Google İşletme Profili", site.maps_url or "Profil açılınca paylaşım bağlantısı Genel Site Ayarları › İletişim & Konum'a girilmeli."),

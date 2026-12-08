@@ -40,7 +40,7 @@ KVKK_TEXT = """
 <p>Verilerinizi satmayız. Yalnızca yukarıdaki amaçlar için gerekli olduğu kadarıyla şu kişi ve kuruluşlarla paylaşırız:</p>
 <ul>
 <li>Homerum satış ekibi ve bölgenizin satış temsilcisi,</li>
-<li>hizmet aldığımız işlemciler: sunucu (barındırma) firması, Cloudflare (güvenlik, hız ve robot koruması), e-posta hizmet sağlayıcımız, Google (onayınızla Analytics; iletişim sayfasında harita), ekibimize bildirim için kullandığımız Meta WhatsApp Business,</li>
+<li>hizmet aldığımız işlemciler: sunucu (barındırma) firması, Cloudflare (formlardaki robot koruması), e-posta hizmet sağlayıcımız, Google (onayınızla Analytics; iletişim sayfasında harita), ekibimize bildirim için kullandığımız Meta WhatsApp Business,</li>
 <li>yasal zorunluluk hâlinde yetkili kamu kurum ve kuruluşları.</li>
 </ul>
 <p>İşlemcilerimizle verilerinizi gizli ve güvende tutmalarını gerektiren sözleşmeler yaparız (Yasa md. 12).</p>
@@ -95,7 +95,6 @@ COOKIE_TEXT = """
 <tr><td>csrftoken</td><td>Homerum</td><td>Formların sahte isteklere karşı güvenli gönderilmesi</td><td>1 yıl</td></tr>
 <tr><td>sessionid</td><td>Homerum</td><td>Bayi formu sonrası teşekkür sayfası ve Yıldız Programı kartınızın açık kalması; yalnızca bu işlemleri yaptığınızda oluşur</td><td>2 hafta</td></tr>
 <tr><td>cc_cookie</td><td>Homerum</td><td>Çerez tercihinizin hatırlanması</td><td>6 ay</td></tr>
-<tr><td>__cf_bm</td><td>Cloudflare</td><td>Robot trafiğini ayırt ederek siteyi saldırılara karşı korumak</td><td>30 dakika</td></tr>
 </tbody>
 </table>
 <p>Formlardaki robot koruması (Cloudflare Turnstile) varsayılan olarak çerez bırakmaz; tek kullanımlık bir doğrulama kodu üretir.</p>
