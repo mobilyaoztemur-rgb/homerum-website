@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -5,7 +6,7 @@ from django.views.decorators.http import require_GET
 
 from catalog.models import Campaign, ProductGroup
 
-from .models import HomeSection, HomiCharacter, InfoCard, InstagramPost, Page, Stat
+from .models import HomeSection, HomiCharacter, InfoCard, InstagramPost, Page, SiteSettings, Stat
 
 
 def get_page(key):
@@ -28,7 +29,11 @@ def home(request):
         "stats": Stat.objects.filter(is_active=True),
         "instagram_posts": InstagramPost.objects.filter(is_active=True)[: limits.get("instagram", 6)],
     }
-    return render(request, "core/home.html", context)
+    response = render(request, "core/home.html", context)
+    site = SiteSettings.load()
+    if site.homi_3d_enabled and site.homi_3d_model:
+        response._csp_config = settings.HOMI_3D_CSP
+    return response
 
 
 def about(request):

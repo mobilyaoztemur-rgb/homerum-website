@@ -15,7 +15,14 @@
     </div>
     <div class="homi-spot homi-spot-lg">
       {% if section.homi_bubble %}<p class="bubble bubble-lg">{{ section.homi_bubble }}</p>{% endif %}
-      <img class="homi" src="{% if section.image %}{{ section.image.url }}{% else %}{% homi_src 'ayakta' %}{% endif %}" alt="Homerum maskotu Homi" width="420" height="460" fetchpriority="high">
+      {% if site.homi_3d_enabled and site.homi_3d_model %}
+        <model-viewer class="homi-3d" src="{{ site.homi_3d_model.url }}" alt="Homerum maskotu Homi, 3B" camera-controls disable-zoom disable-pan
+          touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.8" exposure="1.05" reveal="auto"{% if site.homi_3d_autorotate %} auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"{% endif %} data-homi-3d>
+          <img slot="poster" class="homi" src="{% if section.image %}{{ section.image.url }}{% else %}{% homi_src section.homi 'ayakta' %}{% endif %}" alt="" width="420" height="460" fetchpriority="high">
+        </model-viewer>
+      {% else %}
+      <img class="homi" src="{% if section.image %}{{ section.image.url }}{% else %}{% homi_src section.homi 'ayakta' %}{% endif %}" alt="Homerum maskotu Homi" width="420" height="460" fetchpriority="high">
+      {% endif %}
       <span class="homi-floor" aria-hidden="true"></span>
     </div>
   </div>

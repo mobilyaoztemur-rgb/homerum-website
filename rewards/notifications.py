@@ -1,15 +1,10 @@
-import logging
-
-from django.core.mail import send_mail
 from django.urls import reverse
 
-logger = logging.getLogger(__name__)
+from core.integrations import whatsapp
+from core.integrations.mail import send_site_mail
 
 
 def notify_gift_request(request, gift_request, site):
-    recipients = site.notify_email_list
-    if not recipients:
-        return
     card = gift_request.card
     url = request.build_absolute_uri(reverse("admin:rewards_giftrequest_change", args=[gift_request.pk]))
     body = "\n".join(
@@ -24,7 +19,8 @@ def notify_gift_request(request, gift_request, site):
             f"Panelde aç: {url}",
         ]
     )
-    try:
-        send_mail(f"Hediye talebi: {card.full_name} – {gift_request.character.name}", body, None, recipients)
-    except Exception:
-        logger.exception("Hediye talebi bildirimi gönderilemedi (id=%s)", gift_request.pk)
+    send_site_mail(f"Hediye talebi: {card.full_name} – {gift_request.character.name}", body, site.notify_email_list)
+    whatsapp.send_notification(
+        "Yeni hediye talebi",
+        f"{card.full_name} - {card.phone_display} - {gift_request.character.name} ({gift_request.stars} yıldız)",
+    )

@@ -5,6 +5,8 @@ from django.db import models, transaction
 from django.db.models import Sum
 from django.utils import timezone
 
+from core.phones import normalize_phone  # noqa: F401 (views da buradan alır)
+
 # Karışabilecek karakterler (0/O, 1/I/L) çıkarıldı; kodlar fatura/koli üstüne basılır.
 CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
@@ -19,16 +21,6 @@ def normalize_code(value):
     return f"{raw[:4]}-{raw[4:]}" if len(raw) == 8 else raw
 
 
-def normalize_phone(value):
-    """0533 123 45 67, +90 533..., 533... → 905331234567"""
-    d = "".join(c for c in (value or "") if c.isdigit())
-    if d.startswith("00"):
-        d = d[2:]
-    if len(d) == 11 and d.startswith("0"):
-        d = "90" + d[1:]
-    elif len(d) == 10:
-        d = "90" + d
-    return d
 
 
 class StarCard(models.Model):

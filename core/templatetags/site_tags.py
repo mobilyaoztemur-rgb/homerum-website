@@ -54,10 +54,15 @@ def campaign_whatsapp(site, campaign):
 
 
 @register.simple_tag
-def homi_src(pose="ayakta", custom=None):
-    if custom:
-        return custom.url
-    return static(HOMI_STATIC.get(pose, HOMI_STATIC["ayakta"]))
+def homi_src(pose=None, fallback="ayakta"):
+    """Poz kütüphanesindeki görsel; yoksa yerleşik ayakta/oturan Homi.
+
+    pose: HomiPose nesnesi ya da "ayakta"/"oturan" adı."""
+    image = getattr(pose, "image", None)
+    if image:
+        return image.url
+    name = pose if isinstance(pose, str) else fallback
+    return static(HOMI_STATIC.get(name, HOMI_STATIC["ayakta"]))
 
 
 @register.filter

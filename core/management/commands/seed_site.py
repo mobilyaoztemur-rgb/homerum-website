@@ -10,7 +10,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from catalog.models import Campaign, Product, ProductGroup
-from core.models import HomeSection, HomiCharacter, InfoCard, Page, SiteSettings, Stat
+from core.models import HomeSection, HomiCharacter, HomiPose, InfoCard, Page, SiteSettings, Stat
 from dealers.models import BusinessType, Region
 from team.models import TeamMember
 
@@ -68,13 +68,15 @@ class Command(BaseCommand):
             return obj
 
         SiteSettings.load()
+        # Yerleşik pozlar (ayakta/oturan) core.0004 göçüyle kütüphaneye eklenir.
+        poses = {p.name.lower(): p for p in HomiPose.objects.all()}
 
         pages = [
             ("home", "Anasayfa", 0, {}),
             ("products", "Ürünler", 1, {
                 "hero_title": "Ürün gruplarımız",
                 "hero_text": "Önce grubu seçin, sonra o gruptaki ürünleri görün. Fiyat için ürün kartındaki “Fiyat Sor” butonuna dokunun.",
-                "homi_pose": "oturan",
+                "homi": "oturan",
                 "homi_bubble": "Hangi gruba bakmak istersin?",
                 "seo_title": "Ürünler",
                 "meta_description": "Ortam kokuları, mutfak, banyo, dekorasyon, küllük ve çakmak gruplarında toptan ev gereçleri.",
@@ -115,7 +117,7 @@ class Command(BaseCommand):
                 "hero_kicker": "Yıldızları topla, hediyeni al",
                 "hero_title": "Homi Yıldız Programı",
                 "hero_text": "Faturanızdaki kupon kodunu girin, yıldız toplayın, Homi Ailesi'nden hediyenizi seçin.",
-                "homi_pose": "oturan",
+                "homi": "oturan",
                 "homi_bubble": "Kodunu gir, yıldızını kap!",
                 "show_in_menu": False,
                 "show_in_footer": True,
@@ -125,20 +127,21 @@ class Command(BaseCommand):
             }),
             ("kvkk", "KVKK Aydınlatma Metni", 7, {
                 "hero_title": "Kişisel verilerin korunması",
-                "homi_pose": "none",
+                "homi": None,
                 "show_in_menu": False,
                 "body": KVKK_TEXT,
                 "seo_title": "KVKK Aydınlatma Metni",
             }),
             ("cookies", "Çerez Politikası", 8, {
                 "hero_title": "Çerez politikası",
-                "homi_pose": "none",
+                "homi": None,
                 "show_in_menu": False,
                 "body": COOKIE_TEXT,
                 "seo_title": "Çerez Politikası",
             }),
         ]
         for key, label, order, extra in pages:
+            extra["homi"] = poses.get(extra.get("homi", "ayakta")) if extra.get("homi", "ayakta") else None
             add(Page, {"key": key}, {"menu_label": label, "menu_order": order, **extra})
 
         sections = [
@@ -177,7 +180,10 @@ class Command(BaseCommand):
                 "item_limit": 6,
             }),
         ]
+        section_homi = {"hero": "ayakta", "dealer_cta": "ayakta", "campaign": "oturan"}
         for order, (key, bg, extra) in enumerate(sections):
+            if key in section_homi:
+                extra["homi"] = poses.get(section_homi[key])
             add(HomeSection, {"key": key}, {"order": order, "background": bg, **extra})
 
         why = [

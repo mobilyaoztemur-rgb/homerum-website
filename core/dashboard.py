@@ -2,21 +2,17 @@
 
 from datetime import timedelta
 
-from django.db.models import Count, Q
+from django.db.models import Count
 from django.urls import reverse
 from django.utils import timezone
 
 from catalog.models import Campaign, Product, ProductGroup
 from dealers.models import DealerApplication
-from team.models import TeamMember
 
-from .models import HomiCharacter, Page, SiteSettings
+from rewards.models import Coupon, GiftRequest, StarCard
 
-PLACEHOLDER_MARKERS = ("[", "000 00 00", "0000000")
-
-
-def _is_placeholder(value):
-    return not value or any(m in str(value) for m in PLACEHOLDER_MARKERS)
+from . import launch
+from .models import SiteSettings
 
 
 def dashboard_callback(request, context):
@@ -90,42 +86,22 @@ def dashboard_callback(request, context):
         },
     ]
 
-    # Site sağlığı kontrol listesi
+    # Yayına hazırlık özeti (tam liste: Yayına Hazırlık sayfası)
     settings_url = reverse("admin:core_sitesettings_change", args=[site.pk])
-    no_image = products.filter(is_active=True, image="").count()
-    placeholder_team = TeamMember.objects.filter(Q(full_name__contains="[") | Q(photo="")).count()
-    pages_no_seo = Page.objects.filter(Q(seo_title="") | Q(meta_description="")).count()
-    homi_no_image = HomiCharacter.objects.filter(is_active=True, image="").count()
-    checks = [
-        {"ok": not _is_placeholder(site.phone), "label": "Telefon numarası girildi" if not _is_placeholder(site.phone) else "Telefon numarası girilmedi", "url": settings_url},
-        {"ok": not _is_placeholder(site.whatsapp), "label": "WhatsApp hattı girildi" if not _is_placeholder(site.whatsapp) else "WhatsApp hattı girilmedi", "url": settings_url},
-        {"ok": not _is_placeholder(site.address), "label": "Açık adres girildi" if not _is_placeholder(site.address) else "Açık adres girilmedi", "url": settings_url},
-        {"ok": bool(site.latitude and site.longitude), "label": "Harita konumu girildi" if site.latitude and site.longitude else "Harita konumu (enlem/boylam) girilmedi", "url": settings_url},
-        {"ok": bool(site.notify_email_list), "label": "Başvuru bildirim e-postası tanımlı" if site.notify_email_list else "Başvuru bildirim e-postası tanımlı değil", "url": settings_url},
-        {"ok": bool(site.ga_measurement_id), "label": "Google Analytics bağlı" if site.ga_measurement_id else "Google Analytics bağlı değil", "url": settings_url},
+    launch_summary = launch.summary()
+
+    # Yıldız programı
+    gifts_new = GiftRequest.objects.filter(status="new").count()
+    kpis.append(
         {
-            "ok": no_image == 0,
-            "label": "Tüm ürünlerin fotoğrafı var" if no_image == 0 else f"{no_image} ürünün fotoğrafı eksik",
-            "url": reverse("admin:catalog_product_changelist") + "?is_active__exact=1",
-        },
-        {
-            "ok": placeholder_team == 0,
-            "label": "Kadro bilgileri tamam" if placeholder_team == 0 else f"{placeholder_team} kadro kartı eksik (isim/fotoğraf)",
-            "url": reverse("admin:team_teammember_changelist"),
-        },
-        {
-            "ok": pages_no_seo == 0,
-            "label": "Tüm sayfaların SEO bilgisi var" if pages_no_seo == 0 else f"{pages_no_seo} sayfanın SEO bilgisi eksik",
-            "url": reverse("admin:core_page_changelist"),
-        },
-        {
-            "ok": homi_no_image == 0,
-            "label": "Homi Ailesi görselleri tamam" if homi_no_image == 0 else f"{homi_no_image} Homi karakterinin görseli eksik",
-            "url": reverse("admin:core_homicharacter_changelist"),
-        },
-        {"ok": not site.maintenance_mode, "label": "Site yayında (bakım modu kapalı)" if not site.maintenance_mode else "Bakım modu açık: ziyaretçiler siteyi göremiyor", "url": settings_url},
-    ]
-    done = sum(1 for c in checks if c["ok"])
+            "label": "Hediye talebi",
+            "value": gifts_new,
+            "icon": "redeem",
+            "hint": f"{StarCard.objects.count()} yıldız kartı · {Coupon.objects.filter(used_by__isnull=False).count()} kupon kullanıldı",
+            "url": reverse("admin:rewards_giftrequest_changelist") + "?status__exact=new",
+            "accent": True,
+        }
+    )
 
     hour = now.hour
     greeting = "Günaydın" if 5 <= hour < 12 else "İyi günler" if hour < 18 else "İyi akşamlar"
@@ -139,14 +115,14 @@ def dashboard_callback(request, context):
             "statuses": statuses,
             "regions": regions,
             "recent_apps": apps.select_related("region", "business_type")[:6],
-            "checks": checks,
-            "checks_done": done,
-            "checks_pct": round(done / len(checks) * 100),
+            "launch": launch_summary,
+            "launch_items": launch_summary["open_items"][:7],
             "quick_links": [
                 {"label": "Yeni ürün", "icon": "add_box", "url": reverse("admin:catalog_product_add")},
                 {"label": "Yeni kampanya", "icon": "campaign", "url": reverse("admin:catalog_campaign_add")},
                 {"label": "Anasayfa bölümleri", "icon": "view_agenda", "url": reverse("admin:core_homesection_changelist")},
                 {"label": "Site ayarları", "icon": "tune", "url": settings_url},
+                {"label": "Entegrasyonlar", "icon": "hub", "url": reverse("admin:core_integrations_changelist")},
                 {"label": "Siteyi görüntüle", "icon": "open_in_new", "url": "/", "external": True},
             ],
         }

@@ -42,6 +42,10 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
   - Yıldız kartları: bakiye, hareket geçmişi, elle yıldız ekleme veya düşme
   - Hediye talepleri: onaylanınca yıldızlar karttan düşülür; yeni talepler menüde sayıyla görünür
   - Program Genel Site Ayarları › Yıldız Programı'ndan kapatılabilir; hediyeler Homi Ailesi'ndeki "Gereken yıldız" alanından gelir
+- **Yayına Hazırlık:** Word dokümanındaki ve eksik listesindeki her madde; çoğu kendiliğinden kontrol edilir, kalanlar elle işaretlenir. Menüde kalan madde sayısı görünür.
+- **Homi Pozları:** poz kütüphanesi; her sayfa ve anasayfa bölümü kendi pozunu seçer.
+- **Entegrasyonlar:** e-posta gönderen adı ve test e-postası; WhatsApp bildirimi (Meta WhatsApp Cloud API); Instagram otomatik akışı (her gün `sync_instagram`); SMTP, Turnstile, Cloudflare ve Google durum kartları. Erişim anahtarları ekranda gösterilmez.
+- **3B Homi:** `.glb` model yüklenince anasayfada three.js tabanlı model-viewer ile döner; yalnızca o zaman yüklenir.
 - **Görseller:** Yüklenen görseller otomatik küçültülüp WebP'ye çevrilir. Eski dosyalar silinir (django-cleanup).
 
 ## Yerelde çalıştırma (Windows)
@@ -160,6 +164,7 @@ team/       kadro
 dealers/    bayi formu, başvurular, bölgeler, Turnstile
 rewards/    yıldız programı: kupon kodları, yıldız kartları, hediye talepleri
 docs/       EKSIKLER.md: yayından önce tamamlanacaklar
+locale/     panel arayüzünün Türkçesi (değiştirince: python locale/build_mo.py)
 templates/  sayfa şablonları
 static/     CSS, JS, görseller, vendor/ (GLightbox, Swiper, cookieconsent, Lucide)
 deploy/     sunucu kurulum dosyaları

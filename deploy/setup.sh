@@ -66,6 +66,8 @@ cat > /etc/cron.d/homerum <<CRON
 10 4 * * * root /usr/local/bin/homerum-cloudflare-ips >/dev/null
 # Yedek (her gün 03:30)
 30 3 * * * homerum /usr/local/bin/homerum-backup >/dev/null
+# Instagram gönderilerini çek (panelde açıksa; her gün 06:15)
+15 6 * * * homerum cd $BASE/app && $BASE/venv/bin/python manage.py sync_instagram >/dev/null
 CRON
 
 echo "==> Güvenlik duvarı"

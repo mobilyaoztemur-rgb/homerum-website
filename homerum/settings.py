@@ -156,6 +156,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Dil ve saat (KKTC)
 LANGUAGE_CODE = "tr"
+# Unfold arayüzünün Türkçesi (locale/build_mo.py ile derlenir)
+LOCALE_PATHS = [BASE_DIR / "locale"]
 LANGUAGES = [("tr", "Türkçe")]
 TIME_ZONE = "Asia/Famagusta"
 USE_I18N = True
@@ -246,6 +248,18 @@ SECURE_CSP = {
 }
 if not DEBUG:
     SECURE_CSP["upgrade-insecure-requests"] = True
+
+# 3B Homi (model-viewer/three.js) açıkken yalnızca anasayfada: WebAssembly
+# çözücüler, gömülü dokular için blob: ve model-viewer'ın sabit <style> öbeği
+# (hash, static/vendor/model-viewer sürümüne bağlıdır; sürüm değişirse
+# tarayıcı konsolundaki yeni hash ile güncelleyin).
+HOMI_3D_CSP = {
+    **SECURE_CSP,
+    "script-src": [*SECURE_CSP["script-src"], "'wasm-unsafe-eval'"],
+    "style-src": [*SECURE_CSP["style-src"], "'sha256-PXtZZkJMMyc18o/DN1ZEFOJ2qEGq95IQbVaJFMOXOb0='"],
+    "img-src": [*SECURE_CSP["img-src"], "blob:"],
+    "connect-src": [*SECURE_CSP["connect-src"], "blob:"],
+}
 
 ADMIN_CSP = {
     "default-src": [CSP.SELF],
@@ -341,6 +355,12 @@ UNFOLD = {
                 "title": "Genel Bakış",
                 "items": [
                     {"title": "Gösterge Paneli", "icon": "dashboard", "link": reverse_lazy("admin:index")},
+                    {
+                        "title": "Yayına Hazırlık",
+                        "icon": "checklist",
+                        "link": reverse_lazy("admin:core_launchtask_changelist"),
+                        "badge": "core.launch.launch_badge",
+                    },
                     {"title": "Siteyi Görüntüle", "icon": "open_in_new", "link": "/"},
                 ],
             },
@@ -349,10 +369,12 @@ UNFOLD = {
                 "collapsible": True,
                 "items": [
                     {"title": "Genel Site Ayarları", "icon": "tune", "link": reverse_lazy("admin:core_sitesettings_changelist")},
+                    {"title": "Entegrasyonlar", "icon": "hub", "link": reverse_lazy("admin:core_integrations_changelist")},
                     {"title": "Sayfalar & SEO", "icon": "description", "link": reverse_lazy("admin:core_page_changelist")},
                     {"title": "Anasayfa Bölümleri", "icon": "view_agenda", "link": reverse_lazy("admin:core_homesection_changelist")},
                     {"title": "Bilgi Kartları", "icon": "style", "link": reverse_lazy("admin:core_infocard_changelist")},
                     {"title": "Rakamlarla Homerum", "icon": "monitoring", "link": reverse_lazy("admin:core_stat_changelist")},
+                    {"title": "Homi Pozları", "icon": "emoji_people", "link": reverse_lazy("admin:core_homipose_changelist")},
                     {"title": "Homi Ailesi", "icon": "family_restroom", "link": reverse_lazy("admin:core_homicharacter_changelist")},
                     {"title": "Instagram Görselleri", "icon": "photo_library", "link": reverse_lazy("admin:core_instagrampost_changelist")},
                 ],

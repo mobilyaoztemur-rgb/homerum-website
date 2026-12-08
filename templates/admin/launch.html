@@ -1,0 +1,61 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="hd">
+    <section class="hd-hero">
+        <div>
+            <p class="hd-kicker">Yayına hazırlık</p>
+            <h1 class="hd-title">{% if summary.left %}Yayına {{ summary.left }} madde kaldı{% else %}Site yayına hazır{% endif %}</h1>
+            <p class="hd-sub">Word dokümanındaki ve eksik listesindeki her madde burada. Yeşiller tamam; diğerlerine tıklayıp ilgili panele gidin. Bir kısmı kendiliğinden kontrol edilir, bir kısmını siz işaretlersiniz.</p>
+        </div>
+        <div class="hd-launch-score">
+            <strong>%{{ summary.pct }}</strong>
+            <span>{{ summary.done }}/{{ summary.total }} zorunlu madde</span>
+            <span class="hd-track hd-track-lg"><span class="hd-track-fill is-approved" style="width: {{ summary.pct }}%"></span></span>
+        </div>
+    </section>
+
+    <section class="hd-launch">
+        {% for s in sections %}
+            <div class="hd-card{% if s.optional %} is-optional{% endif %}">
+                <header class="hd-card-head">
+                    <h2><span class="material-symbols-outlined">{{ s.icon }}</span>{{ s.title }}</h2>
+                    <span class="hd-pill">{{ s.done }}/{{ s.items|length }}</span>
+                </header>
+                <ul class="hd-launch-list">
+                    {% for i in s.items %}
+                        <li class="{% if i.ok %}is-ok{% else %}is-todo{% endif %}"{% if i.key %} id="{{ i.key }}"{% endif %}>
+                            <span class="material-symbols-outlined hd-launch-icon" aria-hidden="true">{% if i.ok %}check_circle{% elif i.kind == 'manual' %}radio_button_unchecked{% else %}pending{% endif %}</span>
+                            <div class="hd-launch-body">
+                                <p class="hd-launch-title">
+                                    {% if i.url %}<a href="{{ i.url }}">{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}
+                                    <span class="hd-launch-kind">{% if i.kind == 'auto' %}otomatik{% else %}elle{% endif %}</span>
+                                </p>
+                                {% if i.detail %}<p class="hd-launch-detail">{{ i.detail }}</p>{% endif %}
+                                {% if i.task.note %}<p class="hd-launch-detail">Not: {{ i.task.note }}</p>{% endif %}
+                                {% if i.task.done %}<p class="hd-launch-detail">{{ i.task.done_by|default:"" }} · {{ i.task.done_at|date:"d.m.Y H:i" }}</p>{% endif %}
+                                {% if i.kind == 'manual' and can_change %}
+                                    <form method="post" class="hd-launch-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="key" value="{{ i.key }}">
+                                        <input type="hidden" name="done" value="{% if i.ok %}0{% else %}1{% endif %}">
+                                        <input type="text" name="note" value="{{ i.task.note|default:'' }}" placeholder="Not (isteğe bağlı)" aria-label="{{ i.title }} için not" class="hd-launch-note">
+                                        <button type="submit" class="hd-launch-btn{% if not i.ok %} is-primary{% endif %}">{% if i.ok %}Geri al{% else %}Tamamlandı{% endif %}</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

@@ -1,7 +1,7 @@
 {% load site_tags %}
 <section class="dealer-cta bg-{{ section.background }}">
   <div class="container dealer-cta-inner">
-    <img class="dealer-cta-homi" src="{% if section.image %}{{ section.image.url }}{% else %}{% homi_src 'ayakta' %}{% endif %}" alt="" loading="lazy" width="200" height="220">
+    <img class="dealer-cta-homi" src="{% if section.image %}{{ section.image.url }}{% else %}{% homi_src section.homi 'ayakta' %}{% endif %}" alt="" loading="lazy" width="200" height="220">
     <div>
       <h2 class="dealer-cta-title">{{ section.title|default:"Homerum bayisi olun" }}</h2>
       {% if section.subtitle %}<p class="dealer-cta-text">{{ section.subtitle }}</p>{% endif %}

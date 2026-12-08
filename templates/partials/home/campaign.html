@@ -11,7 +11,7 @@
         <a class="btn btn-paper btn-lg" href="{% if c.button_url %}{{ c.button_url }}{% else %}{% campaign_whatsapp site c %}{% endif %}"{% if not c.button_url %} target="_blank" rel="noopener"{% endif %}>{{ c.button_text }}</a>
       {% endif %}
     </div>
-    {% if c.image %}<img class="campaign-img" src="{{ c.image.url }}" alt="" loading="lazy">{% else %}<img class="campaign-img campaign-homi" src="{% homi_src 'oturan' %}" alt="" loading="lazy" width="260" height="243">{% endif %}
+    {% if c.image %}<img class="campaign-img" src="{{ c.image.url }}" alt="" loading="lazy">{% else %}<img class="campaign-img campaign-homi" src="{% homi_src section.homi 'oturan' %}" alt="" loading="lazy" width="260" height="243">{% endif %}
   </div>
 </section>
 {% endfor %}

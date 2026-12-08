@@ -93,20 +93,24 @@
 
         <div class="hd-card">
             <header class="hd-card-head">
-                <h2>Site sağlığı</h2>
-                <span class="hd-pill">{{ checks_done }}/{{ checks|length }}</span>
+                <h2>Yayına hazırlık</h2>
+                <span class="hd-pill">{{ launch.done }}/{{ launch.total }}</span>
             </header>
-            <span class="hd-track hd-track-lg"><span class="hd-track-fill is-approved" style="width: {{ checks_pct }}%"></span></span>
+            <span class="hd-track hd-track-lg"><span class="hd-track-fill is-approved" style="width: {{ launch.pct }}%"></span></span>
+            {% if launch_items %}
             <ul class="hd-checks">
-                {% for c in checks %}
-                    <li class="{% if c.ok %}is-ok{% else %}is-todo{% endif %}">
-                        <a href="{{ c.url }}">
-                            <span class="material-symbols-outlined">{% if c.ok %}check_circle{% else %}radio_button_unchecked{% endif %}</span>
-                            {{ c.label }}
+                {% for c in launch_items %}
+                    <li class="is-todo">
+                        <a href="{% if c.url %}{{ c.url }}{% else %}{% url 'admin:core_launchtask_changelist' %}{% if c.key %}#{{ c.key }}{% endif %}{% endif %}">
+                            <span class="material-symbols-outlined">radio_button_unchecked</span>{{ c.title }}
                         </a>
                     </li>
                 {% endfor %}
             </ul>
+            {% else %}
+            <p class="hd-empty">Zorunlu maddelerin hepsi tamam.</p>
+            {% endif %}
+            <p style="margin:12px 0 0"><a class="hd-link" href="{% url 'admin:core_launchtask_changelist' %}">Tüm liste ({{ launch.left }} madde kaldı) →</a></p>
         </div>
 
         {% if regions %}

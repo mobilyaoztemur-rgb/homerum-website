@@ -2,7 +2,7 @@
 
 Word dokümanına (homerum-website.docx) göre sitenin durumu. Son güncelleme: 8 Aralık 2026.
 
-Panelde **Gösterge Paneli › Site sağlığı** listesi, girilmemiş bilgileri tek tek gösterir.
+Bu listenin canlı hâli panelde: **Yayına Hazırlık** (`/yonetim/core/launchtask/`). Maddelerin çoğunu site kendisi kontrol eder; kontrol edemediklerini (alan adı, hukukçu onayı, telefon testi vb.) orada elle işaretlersiniz. Her madde ilgili panele bağlıdır.
 
 ## 1. Sitede görünen yer tutucular (yayından önce düzelmeli)
 
@@ -48,16 +48,21 @@ Hepsi panelden girilebilir.
 - [x] Alt bilgide açık renkli logo
 - [x] Yıldız Programı (kupon sistemi) taslağı: kupon seti üretme, kod girme, yıldız kartı, hediye talebi ve onayı
 - [x] Lighthouse ölçümü ve düzeltmeler (mobil, 7 sayfa): erişilebilirlik, iyi uygulamalar ve SEO 100; performans 94–97
+- [x] Panelde **Yayına Hazırlık** sayfası (bu liste, canlı)
+- [x] **Homi Pozları** kütüphanesi: yeni poz yüklenir, her sayfa ve anasayfa bölümü kendi pozunu seçer
+- [x] **Entegrasyonlar** paneli: e-posta gönderen adı/adresi ve test e-postası; WhatsApp bildirimi; Instagram otomatik akışı; Google ve Cloudflare durum kartları
+- [x] **3B Homi**: Genel Site Ayarları › 3B Homi'den `.glb` model yüklenince anasayfada döner (three.js tabanlı model-viewer)
+- [x] Panel arayüzünün eksik Türkçe metinleri çevrildi (giriş ekranı, filtreler, arama)
 
 ### Kararlar
 - Harita: yalnızca Google Haritalar (Apple Haritalar eklenmeyecek)
 - Panel için iki adımlı doğrulama: şimdilik gerek yok
 - İngilizce: site bittiğinde topluca ele alınacak
 
-### Bilgi/hesap bekleyenler
-- [ ] Başvuru bildirimini WhatsApp'a göndermek (Meta WhatsApp Business API hesabı gerekir)
-- [ ] Otomatik Instagram akışı (Meta uygulaması ve erişim anahtarı gerekir); şu an görseller panelden elle eklenir
-- [ ] three.js ile 3B Homi (tasarımcıdan 3B model, `.glb`, gelirse)
+### Kodu hazır, bilgi/hesap bekleyenler
+- [ ] WhatsApp bildirimi: Meta WhatsApp Business hesabı, numara kimliği, kalıcı anahtar ve onaylı şablon girilince açılır (Entegrasyonlar › WhatsApp Bildirimi). Gerçek Meta hesabıyla henüz denenmedi.
+- [ ] Instagram akışı: uzun ömürlü anahtar girilince her gün eşitlenir (Entegrasyonlar › Instagram Akışı). Gerçek hesapla henüz denenmedi; o zamana kadar görseller elle eklenir.
+- [ ] 3B Homi: tasarımcıdan `.glb` model gelince yüklenir (Genel Site Ayarları › 3B Homi)
 - [ ] Gerçek telefonlarda test (yayından sonra, gerçek alan adıyla)
 
 ## 5. Yol haritası (dokümanın 7. bölümü)

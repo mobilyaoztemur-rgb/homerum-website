@@ -1,19 +1,14 @@
-import logging
-
-from django.core.mail import send_mail
 from django.urls import reverse
 from django.utils import timezone
 
-logger = logging.getLogger(__name__)
+from core.integrations import whatsapp
+from core.integrations.mail import send_site_mail
 
 
 def notify_new_application(request, application, site):
     recipients = list(site.notify_email_list)
     if application.assigned_to and application.assigned_to.email:
         recipients.append(application.assigned_to.email)
-    recipients = sorted(set(recipients))
-    if not recipients:
-        return
     admin_url = request.build_absolute_uri(
         reverse("admin:dealers_dealerapplication_change", args=[application.pk])
     )
@@ -38,12 +33,8 @@ def notify_new_application(request, application, site):
             f"Panelde aç: {admin_url}",
         ]
     )
-    try:
-        send_mail(
-            subject=f"Yeni bayi başvurusu: {application.company} ({application.region})",
-            message=body,
-            from_email=None,
-            recipient_list=recipients,
-        )
-    except Exception:
-        logger.exception("Bayi başvurusu bildirimi gönderilemedi (id=%s)", application.pk)
+    send_site_mail(f"Yeni bayi başvurusu: {application.company} ({application.region})", body, recipients)
+    whatsapp.send_notification(
+        "Yeni bayi başvurusu",
+        f"{application.company} - {application.full_name} - {application.phone} - {application.region}",
+    )

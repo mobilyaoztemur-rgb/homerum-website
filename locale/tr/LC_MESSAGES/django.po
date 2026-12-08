@@ -1,0 +1,416 @@
+# Unfold yönetim paneli arayüzünün Türkçesi (Homerum).
+# Değiştirdikten sonra .mo dosyasını yeniden üretin: python locale/build_mo.py
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%(class_name)s %(instance)s"
+msgstr "%(class_name)s %(instance)s"
+
+msgid "(no comment exists)"
+msgstr "(açıklama yok)"
+
+msgid "Add new item"
+msgstr "Yeni öğe ekle"
+
+msgid "Add row"
+msgstr "Satır ekle"
+
+msgid "All applications"
+msgstr "Tüm uygulamalar"
+
+msgid "Apply Filters"
+msgstr "Filtrele"
+
+msgid "Available shortcuts"
+msgstr "Klavye kısayolları"
+
+msgid "Bold"
+msgstr "Kalın"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Change History"
+msgstr "Geçmişi değiştir"
+
+msgid "Change reason"
+msgstr "Değişiklik nedeni"
+
+msgid "Changed by"
+msgstr "Değiştiren"
+
+msgid "Changelist shortcuts"
+msgstr "Liste kısayolları"
+
+msgid "Changes"
+msgstr "Değişiklikler"
+
+msgid "Choose file to upload"
+msgstr "Yüklenecek dosyayı seçin"
+
+msgid "Click here to select the objects across all pages"
+msgstr "Tüm sayfalardaki kayıtları seçmek için tıklayın"
+
+msgid "Click to cancel"
+msgstr "Vazgeçmek için tıklayın"
+
+msgid "Click to download"
+msgstr "İndirmek için tıklayın"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Collapse"
+msgstr "Daralt"
+
+msgid "Command tool shortcuts"
+msgstr "Komut aracı kısayolları"
+
+msgid "Comment"
+msgstr "Açıklama"
+
+msgid "Confirm import"
+msgstr "İçe aktarmayı onayla"
+
+msgid "Create new record"
+msgstr "Yeni kayıt oluştur"
+
+msgid "Current file"
+msgstr "Mevcut dosya"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Date from"
+msgstr "Başlangıç"
+
+msgid "Date to"
+msgstr "Bitiş"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "Edit comment:"
+msgstr "Açıklamayı düzenle:"
+
+msgid "Enter an URL"
+msgstr "Bir adres girin"
+
+msgid "Export"
+msgstr "Dışa aktar"
+
+msgid "False"
+msgstr "Hayır"
+
+msgid "Field"
+msgstr "Alan"
+
+msgid "Filters"
+msgstr "Filtreler"
+
+msgid "From"
+msgstr "Başlangıç"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Global shortcuts"
+msgstr "Genel kısayollar"
+
+msgid "Go back"
+msgstr "Geri dön"
+
+msgid "Go back to history list"
+msgstr "Geçmiş listesine dön"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Group permissions"
+msgstr "Grup yetkileri"
+
+msgid "Heading"
+msgstr "Başlık"
+
+msgid "Image preview"
+msgstr "Görsel önizleme"
+
+msgid "Import"
+msgstr "İçe aktar"
+
+msgid "Indent decrease"
+msgstr "Girintiyi azalt"
+
+msgid "Indent increase"
+msgstr "Girintiyi artır"
+
+msgid "Invalid filter has been entered."
+msgstr "Geçersiz bir filtre girildi."
+
+msgid "Italic"
+msgstr "İtalik"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Line number"
+msgstr "Satır numarası"
+
+msgid "Link"
+msgstr "Bağlantı"
+
+msgid "Manage group"
+msgstr "Grubu yönet"
+
+msgid "Manage user"
+msgstr "Kullanıcıyı yönet"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Navigate"
+msgstr "Gezin"
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "New value"
+msgstr "Yeni değer"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "No data"
+msgstr "Veri yok"
+
+msgid "No results found"
+msgstr "Sonuç bulunamadı"
+
+msgid "Non field specific"
+msgstr "Belirli bir alana ait değil"
+
+msgid "Not enough data."
+msgstr "Yeterli veri yok."
+
+msgid "Nothing matched your search"
+msgstr "Aramanızla eşleşen bir şey yok"
+
+msgid "Object"
+msgstr "Kayıt"
+
+msgid "Object permissions"
+msgstr "Kayıt yetkileri"
+
+msgid "Old value"
+msgstr "Eski değer"
+
+msgid "Open command tool"
+msgstr "Komut aracını aç"
+
+msgid "Open selection"
+msgstr "Seçimi aç"
+
+msgid "Open selection in new tab"
+msgstr "Seçimi yeni sekmede aç"
+
+msgid "Open shortcuts list"
+msgstr "Kısayol listesini aç"
+
+msgid "Ordered list"
+msgstr "Numaralı liste"
+
+msgid "Paragraph"
+msgstr "Paragraf"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Quote"
+msgstr "Alıntı"
+
+msgid "Recent searches"
+msgstr "Son aramalar"
+
+msgid "Record picture"
+msgstr "Kayıt görseli"
+
+msgid "Redo"
+msgstr "Yinele"
+
+msgid "Reset filters"
+msgstr "Filtreleri temizle"
+
+msgid "Reset to default"
+msgstr "Varsayılana dön"
+
+msgid "Return to site"
+msgstr "Siteye dön"
+
+msgid "Revert"
+msgstr "Geri al"
+
+msgid "Revert to this version"
+msgstr "Bu sürüme dön"
+
+msgid "Row"
+msgstr "Satır"
+
+msgid "Run the selected action"
+msgstr "Seçili işlemi çalıştır"
+
+msgid "Search apps and models..."
+msgstr "Panelde ara..."
+
+msgid "Select"
+msgstr "Seç"
+
+msgid "Select action to run"
+msgstr "Çalıştırılacak işlemi seçin"
+
+msgid "Select currency"
+msgstr "Para birimi seçin"
+
+msgid "Select format"
+msgstr "Biçim seçin"
+
+msgid "Select record"
+msgstr "Kayıt seçin"
+
+msgid "Select value"
+msgstr "Değer seçin"
+
+msgid "Skipped"
+msgstr "Atlandı"
+
+msgid "Some rows failed to validate"
+msgstr "Bazı satırlar doğrulanamadı"
+
+msgid "Strike"
+msgstr "Üstü çizili"
+
+msgid "Submit"
+msgstr "Gönder"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "There are no differences."
+msgstr "Fark yok."
+
+msgid "This item will be deleted."
+msgstr "Bu öğe silinecek."
+
+msgid "This page yielded into no results."
+msgstr "Bu sayfada sonuç yok."
+
+msgid "To"
+msgstr "Bitiş"
+
+msgid "Toggle dark/light mode"
+msgstr "Koyu/açık görünüm"
+
+msgid "Toggle filter"
+msgstr "Filtreyi aç/kapat"
+
+msgid "Toggle password visibility"
+msgstr "Şifreyi göster/gizle"
+
+msgid "Toggle sidebar"
+msgstr "Kenar menüsünü aç/kapat"
+
+msgid "True"
+msgstr "Evet"
+
+msgid "Type to search"
+msgstr "Aramak için yazın"
+
+msgid "Underlined"
+msgstr "Altı çizili"
+
+msgid "Undo"
+msgstr "Geri al"
+
+msgid "Unlink"
+msgstr "Bağlantıyı kaldır"
+
+msgid "Unordered list"
+msgstr "Madde işaretli liste"
+
+msgid "Update"
+msgstr "Güncelle"
+
+msgid "User permissions"
+msgstr "Kullanıcı yetkileri"
+
+msgid "Value"
+msgstr "Değer"
+
+msgid "View traceback"
+msgstr "Hata ayrıntısını gör"
+
+msgid "Welcome"
+msgstr "Hoş geldiniz"
+
+msgid "Welcome back to"
+msgstr "Tekrar hoş geldiniz:"
+
+msgid "You can not create nested object without parent"
+msgstr "Üst kayıt olmadan alt kayıt oluşturulamaz"
+
+msgid "You have been successfully logged out from the administration"
+msgstr "Yönetim panelinden çıkış yaptınız"
+
+msgid "compare"
+msgstr "karşılaştır"
+
+msgid "hide warning"
+msgstr "uyarıyı gizle"
+
+msgid "next"
+msgstr "sonraki"
+
+msgid "previous"
+msgstr "önceki"
+
+msgid "%(full_result_count)s total"
+msgstr "toplam %(full_result_count)s"
+
+msgid "By %(filter_title)s"
+msgstr "%(filter_title)s"
+
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Sıralama önceliği: %(priority_number)s"
+
+msgid "Add another %(model)s"
+msgstr "Başka bir %(model)s ekle"
+
+msgid "Delete selected %(model)s"
+msgstr "Seçili %(model)s kayıtlarını sil"
+
+msgid "Change selected %(model)s"
+msgstr "Seçili %(model)s kaydını değiştir"
+
+msgid "View selected %(model)s"
+msgstr "Seçili %(model)s kaydını görüntüle"
+
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "%(total_count)s %(module_name)s kaydının tümünü seç"
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s sonuç"
+msgstr[1] "%(counter)s sonuç"
+
+msgid "Export %(len)s selected item."
+msgid_plural "Export %(len)s selected items."
+msgstr[0] "Seçili %(len)s öğeyi dışa aktar."
+msgstr[1] "Seçili %(len)s öğeyi dışa aktar."

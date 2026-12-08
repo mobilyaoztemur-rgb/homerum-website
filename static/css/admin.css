@@ -126,3 +126,32 @@
 .hd-checks .is-ok a { color: var(--hd-muted); }
 .hd-checks .is-todo .material-symbols-outlined { color: #c9450f; }
 .hd-checks .is-todo a { font-weight: 600; }
+
+/* Yayına hazırlık */
+.hd-launch-score { display: flex; flex-direction: column; gap: 4px; min-width: 220px; }
+.hd-launch-score strong { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: #f3eee4; }
+.hd-launch-score span { color: #d3c9b7; font-size: 13px; }
+.hd-launch-score .hd-track { background: rgba(243, 238, 228, .15); margin-top: 6px; }
+.hd-launch { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+.hd-launch .hd-card-head h2 { display: flex; align-items: center; gap: 8px; }
+.hd-launch .hd-card-head .material-symbols-outlined { color: var(--hd-orange); font-size: 20px; }
+.hd-card.is-optional { background: transparent; border-style: dashed; }
+.hd-launch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hd-launch-list li { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--hd-border); scroll-margin-top: 90px; }
+.hd-launch-list li:first-child { border-top: 0; padding-top: 0; }
+.hd-launch-icon { font-size: 20px !important; flex: none; margin-top: 1px; }
+.is-ok .hd-launch-icon { color: #16a34a; }
+.is-todo .hd-launch-icon { color: #c9450f; }
+.hd-launch-body { flex: 1; min-width: 0; }
+.hd-launch-title { margin: 0; font-size: 13px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.is-ok .hd-launch-title { color: var(--hd-muted); font-weight: 500; }
+.hd .hd-launch-title a { text-decoration: underline; text-decoration-color: var(--hd-border); text-underline-offset: 3px; }
+.hd .hd-launch-title a:hover { color: var(--hd-orange); text-decoration-color: currentColor; }
+.hd-launch-kind { font-size: 11px; font-weight: 600; color: var(--hd-muted); }
+.hd-launch-detail { margin: 2px 0 0; font-size: 12px; color: var(--hd-muted); }
+.hd-launch-form { display: flex; gap: 6px; margin-top: 8px; }
+.hd-launch-note { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid var(--hd-border); border-radius: 8px; background: transparent; color: inherit; font-size: 12px; }
+.hd-launch-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--hd-border); background: transparent; color: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.hd-launch-btn.is-primary { background: #161412; border-color: #161412; color: #f3eee4; }
+.dark .hd-launch-btn.is-primary { background: #c9450f; border-color: #c9450f; }
+.hd-launch-btn:hover { border-color: var(--hd-orange); }

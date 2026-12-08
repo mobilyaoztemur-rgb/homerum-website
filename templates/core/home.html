@@ -8,4 +8,5 @@
     {% with "partials/home/"|add:section.key|add:".html" as tpl %}{% include tpl %}{% endwith %}
   {% endfor %}
 {% endblock %}
-{% block extra_js %}<script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}" defer></script>
+{% if site.homi_3d_enabled and site.homi_3d_model %}<script type="module" src="{% static 'vendor/model-viewer/model-viewer.min.js' %}"></script>{% endif %}{% endblock %}
