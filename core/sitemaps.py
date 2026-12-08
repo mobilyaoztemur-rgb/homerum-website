@@ -1,7 +1,7 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
-from catalog.models import ProductGroup
+from catalog.models import Product, ProductGroup
 from core.models import Page, SiteSettings
 
 # Sitemap adı -> Page anahtarı (son güncelleme tarihi için)
@@ -51,3 +51,14 @@ class ProductGroupSitemap(Sitemap):
     def lastmod(self, obj):
         latest = obj.products.filter(is_active=True).order_by("-updated_at").values_list("updated_at", flat=True).first()
         return max(filter(None, [obj.updated_at, latest]), default=None)
+
+
+class ProductSitemap(Sitemap):
+    changefreq = "weekly"
+    priority = 0.6
+
+    def items(self):
+        return Product.objects.filter(is_active=True, group__is_active=True).select_related("group")
+
+    def lastmod(self, obj):
+        return obj.updated_at

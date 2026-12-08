@@ -71,6 +71,7 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - [x] SEO denetimi ve düzeltmeler: anahtar kelimeli başlık/açıklamalar, canonical, paylaşım görseli, JSON-LD (işletme, site, gezinti yolu, ürün listesi), sitemap tarihleri, `llms.txt`
 - [x] Saklama sürelerini uygulayan aylık temizlik (`purge_personal_data`), 14 günlük log saklama, haritanın yalnızca tıklayınca yüklenmesi
 - [x] GitHub Actions ile kurulum ve yayın: "Sunucu kurulumu", "Cloudflare ayarları", "Yayına al"; anahtarlar GitHub Secrets'ta
+- [x] Ürün detay sayfaları, Türkçeye duyarlı ürün arama, teklif listesi (WhatsApp'tan tek mesaj), Excel ile toplu ürün yükleme
 - [x] Otomatik testler (`python manage.py test`) ve GitHub CI: testler, güvenlik taraması, Lighthouse CI (erişilebilirlik ve SEO 100 şartı)
 - [ ] claude-seo (AgriciDaniel/claude-seo) eklentisi: Claude Code içinde `/plugin marketplace add AgriciDaniel/claude-seo` ve `/plugin install claude-seo@agricidaniel-claude-seo` ile kurulmalı (proje ayarına eklenmesi izin gerektirdi)
 

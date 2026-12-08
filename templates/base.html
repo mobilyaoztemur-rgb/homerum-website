@@ -16,7 +16,7 @@
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:image" content="{% block og_image %}{% og_image_url %}{% endblock %}">
   <meta name="twitter:card" content="summary_large_image">
-  {% if not site.search_indexing %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if not site.search_indexing %}<meta name="robots" content="noindex, nofollow">{% elif noindex %}<meta name="robots" content="noindex, follow">{% endif %}
   <meta name="theme-color" content="{{ site.color_black }}">
   {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
   <link rel="icon" type="image/png" href="{% if site.favicon %}{{ site.favicon.url }}{% else %}{% static 'img/favicon.png' %}{% endif %}">
@@ -38,6 +38,10 @@
       <a class="brand" href="{% url 'core:home' %}" aria-label="{{ site.site_name }} anasayfa">
         <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.webp' %}{% endif %}" alt="{{ site.site_name }}" width="327" height="200">
       </a>
+      <div class="header-tools">
+        <a class="header-tool" href="{% url 'catalog:search' %}" aria-label="Ürün ara">{% icon "search" %}</a>
+        <a class="header-tool" href="{% url 'catalog:quote' %}" aria-label="Teklif listem" data-quote-link>{% icon "clipboard-list" %}<span class="quote-count" data-quote-count hidden>0</span></a>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
         <span class="sr-only">Menüyü aç</span>{% icon "menu" css="nav-toggle-open" %}{% icon "x" css="nav-toggle-close" %}
       </button>
@@ -97,6 +101,7 @@
 
   {% block extra_js %}{% endblock %}
   <script src="{% static 'js/site.js' %}" defer></script>
+  <script src="{% static 'js/quote.js' %}" defer></script>
   {% if site.cookie_banner_enabled %}
     {{ site.cookie_banner_text|json_script:"cc-text" }}
     <script id="cc-config" type="application/json">{"ga": "{{ site.ga_measurement_id|escapejs }}", "policy": "{% url 'core:cookies' %}"}</script>

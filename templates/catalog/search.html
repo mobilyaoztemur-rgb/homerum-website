@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load site_tags %}
+{% block title %}{% if query %}“{{ query }}” arama sonuçları{% else %}Ürün ara{% endif %} | {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">Ürün ara</h1>
+    <form class="search-form" action="{% url 'catalog:search' %}" method="get" role="search">
+      <label class="sr-only" for="arama">Ürün adı, kodu ya da grubu</label>
+      <input id="arama" type="search" name="q" value="{{ query }}" placeholder="Ör. çakmak, bambu koku, HR-OK-101" autocomplete="off" maxlength="80"{% if not query %} autofocus{% endif %}>
+      <button class="btn btn-ink" type="submit">{% icon "search" %}Ara</button>
+    </form>
+  </div>
+</section>
+<section class="section section-flush-top">
+  <div class="container">
+    {% if query %}
+      {% if groups %}
+        <h2 class="subhead">Ürün grupları</h2>
+        <ul class="chip-list">
+          {% for g in groups %}<li><a class="chip" href="{{ g.get_absolute_url }}">{% icon g.icon %}{{ g.name }}</a></li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% if products %}
+        <h2 class="result-count">“{{ query }}” için {{ products|length }} ürün</h2>
+        <div class="product-grid">
+          {% for product in products %}{% include "partials/product_card.html" %}{% endfor %}
+        </div>
+      {% elif not groups %}
+        <div class="card empty-card">
+          <h2>“{{ query }}” ile eşleşen ürün yok</h2>
+          <p>Farklı bir kelime deneyin ya da aradığınız ürünü WhatsApp'tan sorun; listemizde olmayanları da tedarik edebiliyoruz.</p>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="{% url 'catalog:groups' %}">Tüm ürün grupları</a>
+            {% if site.whatsapp %}<a class="btn btn-wa" href="{% whatsapp site.whatsapp 'Merhaba, “'|add:query|add:'” ürününü arıyorum.' %}" target="_blank" rel="noopener">{% icon "whatsapp" %}WhatsApp'tan sor</a>{% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="muted">Ürün adı, ürün kodu ya da ürün grubu yazın. Türkçe karakter kullanmasanız da bulunur.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

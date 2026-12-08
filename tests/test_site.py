@@ -99,6 +99,59 @@ class PublicPagesTests(SeededTestCase):
         self.assertIn("Bir sorun oluştu", response.content.decode())
 
 
+class CatalogTests(SeededTestCase):
+    def test_product_page(self):
+        from catalog.models import Product
+
+        product = Product.objects.filter(is_active=True).first()
+        response = self.client.get(product.get_absolute_url())
+        self.assertContains(response, product.name)
+        self.assertContains(response, "data-quote-add")
+        self.assertContains(response, '"BreadcrumbList"')
+        self.assertIn(product.get_absolute_url(), self.client.get("/sitemap.xml").content.decode())
+
+    def test_passive_product_hidden(self):
+        from catalog.models import Product
+
+        product = Product.objects.first()
+        Product.objects.filter(pk=product.pk).update(is_active=False)
+        self.assertEqual(self.client.get(product.get_absolute_url()).status_code, 404)
+
+    def test_turkish_search(self):
+        for query in ("ÇAKMAK", "cakmak", "çakmak"):
+            html = self.client.get("/urunler/ara/", {"q": query}).content.decode()
+            self.assertIn("Çakmak", html, query)
+        empty = self.client.get("/urunler/ara/", {"q": "olmayanurunxyz"})
+        self.assertContains(empty, "eşleşen ürün yok")
+        self.assertContains(empty, 'content="noindex, follow"')
+
+    def test_quote_page(self):
+        response = self.client.get("/urunler/teklif-listesi/")
+        self.assertContains(response, "data-quote-page")
+        self.assertContains(response, 'data-whatsapp="')
+
+    def test_excel_round_trip(self):
+        import tablib
+
+        from catalog.models import Product
+        from catalog.resources import ProductResource
+
+        data = ProductResource().export()
+        self.assertEqual(data.headers[:2], ["Ürün grubu", "Ürün adı"])
+        rows = tablib.Dataset(headers=data.headers)
+        rows.append(["Çakmaklar", "Yeni Test Çakmağı", "HR-T-1", "", "", "", "evet", "", ""])
+        rows.append(["Olmayan", "Hatalı", "HR-T-2", "", "", "", "evet", "hayır", 0])
+        result = ProductResource().import_data(rows, dry_run=False, raise_errors=False)
+        self.assertTrue(result.has_validation_errors())
+        self.assertEqual(len(result.invalid_rows), 1)
+        ok = tablib.Dataset(headers=data.headers)
+        ok.append(["Çakmaklar", "Yeni Test Çakmağı", "HR-T-1", "", "", "", "evet", "", ""])
+        ProductResource().import_data(ok, dry_run=False, raise_errors=True)
+        product = Product.objects.get(code="HR-T-1")
+        self.assertTrue(product.is_active)
+        self.assertTrue(product.slug)
+
+
 class PrelaunchTests(SeededTestCase):
     def setUp(self):
         super().setUp()

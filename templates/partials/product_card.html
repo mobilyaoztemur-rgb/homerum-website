@@ -13,13 +13,18 @@
     {% if product.badge %}<span class="badge">{{ product.badge }}</span>{% endif %}
   </div>
   <div class="product-body">
-    <h3 class="product-name">{{ product.name }}</h3>
+    <h3 class="product-name"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
     {% if product.code %}<p class="product-code">Kod: {{ product.code }}</p>{% endif %}
     {% if product.short_description %}<p class="product-desc">{{ product.short_description }}</p>{% endif %}
-    {% if site.whatsapp %}
-      <a class="btn btn-ink btn-block" href="{% price_whatsapp site product %}" target="_blank" rel="noopener" data-track="fiyat_sor" data-product="{{ product.name }}">
-        {% icon "whatsapp" %}Fiyat Sor
-      </a>
-    {% endif %}
+    <div class="product-actions">
+      {% if site.whatsapp %}
+        <a class="btn btn-ink" href="{% price_whatsapp site product %}" target="_blank" rel="noopener" data-track="fiyat_sor" data-product="{{ product.name }}">
+          {% icon "whatsapp" %}Fiyat Sor
+        </a>
+      {% endif %}
+      <button type="button" class="btn btn-outline" data-quote-add data-id="{{ product.pk }}" data-name="{{ product.name }}" data-code="{{ product.code }}" data-url="{{ product.get_absolute_url }}" aria-label="{{ product.name }} ürününü teklif listesine ekle">
+        {% icon "plus" %}Listeye ekle
+      </button>
+    </div>
   </div>
 </article>

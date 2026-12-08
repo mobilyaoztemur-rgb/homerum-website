@@ -99,6 +99,7 @@ COOKIE_TEXT = """
 </tbody>
 </table>
 <p>Formlardaki robot koruması (Cloudflare Turnstile) varsayılan olarak çerez bırakmaz; tek kullanımlık bir doğrulama kodu üretir.</p>
+<p><strong>Teklif listesi:</strong> “Listeye ekle” dediğiniz ürünler ve adetleri, tarayıcınızın yerel depolama alanında (<em>localStorage</em>, “homerum-teklif”) tutulur. Bu bilgi sunucumuza gönderilmez; yalnızca siz listeyi WhatsApp'tan gönderdiğinizde mesaj olarak iletilir. “Listeyi temizle” ile ya da tarayıcı verilerini silerek kaldırabilirsiniz.</p>
 
 <h2>Ölçüm (analitik) çerezleri</h2>
 <p>Yalnızca çerez bildiriminde <strong>onay verirseniz</strong> çalışır. Hangi sayfaların ilgi gördüğünü toplu ve anonim istatistiklerle ölçmemizi sağlar. IP adresiniz Google'a kısaltılarak iletilir.</p>

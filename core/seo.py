@@ -85,6 +85,9 @@ def jsonld(context):
                 (getattr(products, "menu_label", "Ürünler"), products.get_absolute_url() if products else "/urunler/"),
                 (group.name, group.get_absolute_url()),
             ]
+            product = context.get("product")
+            if product is not None:
+                crumbs.append((product.name, product.get_absolute_url()))
         elif page is not None and getattr(page, "key", "home") != "home":
             crumbs = [(page.menu_label, request.path)]
     if crumbs:

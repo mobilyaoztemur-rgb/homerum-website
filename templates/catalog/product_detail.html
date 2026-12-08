@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static site_tags thumbnail %}
+{% block title %}{{ product.page_title }} | {{ site.site_name }}{% endblock %}
+{% block description %}{{ product.page_description }}{% endblock %}
+{% block og_title %}{{ product.page_title }}{% endblock %}
+{% block og_description %}{{ product.page_description }}{% endblock %}
+{% block og_image %}{% if product.image %}{{ request.scheme }}://{{ request.get_host }}{{ product.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'vendor/glightbox/glightbox.min.css' %}">{% endblock %}
+{% block content %}
+<section class="section product-page">
+  <div class="container">
+    <nav class="crumbs" aria-label="Konum">
+      <a href="{% url 'catalog:groups' %}">{{ page.menu_label|default:"Ürünler" }}</a>{% icon "chevron-right" %}
+      <a href="{{ group.get_absolute_url }}">{{ group.name }}</a>{% icon "chevron-right" %}
+      <span aria-current="page">{{ product.name }}</span>
+    </nav>
+
+    <div class="product-layout">
+      <div class="product-gallery">
+        {% if product.image %}
+          <a href="{{ product.image.url }}" class="glightbox card product-gallery-main" data-gallery="urun" data-title="{{ product.name }}" aria-label="{{ product.name }} fotoğrafını büyüt">
+            {% thumbnail product.image "900x900" crop="center" as im %}<img src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}" alt="{{ product.name }}" fetchpriority="high">{% endthumbnail %}
+            <span class="zoom">{% icon "zoom-in" %}</span>
+          </a>
+          {% if product.images.all %}
+            <ul class="product-thumbs">
+              {% for extra in product.images.all %}
+                <li><a href="{{ extra.image.url }}" class="glightbox" data-gallery="urun" data-title="{{ extra.alt|default:product.name }}">
+                  {% thumbnail extra.image "200x200" crop="center" as im %}<img src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}" alt="{{ extra.alt|default:product.name }}" loading="lazy">{% endthumbnail %}
+                </a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% else %}
+          <div class="card product-gallery-main product-placeholder">{% icon group.icon %}</div>
+        {% endif %}
+      </div>
+
+      <div class="product-info" data-quote-box>
+        {% if product.badge %}<span class="badge">{{ product.badge }}</span>{% endif %}
+        <h1 class="page-title">{{ product.name }}</h1>
+        {% if product.code %}<p class="product-code">Ürün kodu: {{ product.code }}</p>{% endif %}
+        {% if product.short_description %}<p class="lead">{{ product.short_description }}</p>{% endif %}
+        {% if product.description %}<div class="product-text">{{ product.description|linebreaks }}</div>{% endif %}
+
+        <div class="product-buy">
+          <label class="product-qty">
+            <span>Adet</span>
+            <input type="number" inputmode="numeric" min="1" max="99999" value="1" data-quote-qty>
+          </label>
+          <button type="button" class="btn btn-orange btn-lg" data-quote-add data-id="{{ product.pk }}" data-name="{{ product.name }}" data-code="{{ product.code }}" data-url="{{ product.get_absolute_url }}">
+            {% icon "clipboard-list" %}Teklif listesine ekle
+          </button>
+          {% if site.whatsapp %}
+            <a class="btn btn-wa btn-lg" href="{% price_whatsapp site product %}" target="_blank" rel="noopener" data-track="fiyat_sor" data-product="{{ product.name }}">
+              {% icon "whatsapp" %}Fiyatı WhatsApp'tan sor
+            </a>
+          {% endif %}
+        </div>
+        <p class="muted">Toptan fiyatlarımız bayilerimize özeldir. Birden fazla ürün için teklif listesi oluşturup tek mesajla gönderebilirsiniz.</p>
+      </div>
+    </div>
+
+    {% if related %}
+      <h2 class="subhead">{{ group.name }} grubundan diğer ürünler</h2>
+      <div class="product-grid">
+        {% for product in related %}{% include "partials/product_card.html" %}{% endfor %}
+      </div>
+      <p class="section-more"><a class="btn btn-outline" href="{{ group.get_absolute_url }}">Tüm {{ group.name }} ürünleri</a></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'vendor/glightbox/glightbox.min.js' %}" defer></script>{% endblock %}

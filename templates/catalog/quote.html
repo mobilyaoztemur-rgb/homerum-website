@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load site_tags %}
+{% block title %}Teklif listem | {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">Teklif listem</h1>
+    <p class="lead">Fiyatını öğrenmek istediğiniz ürünleri adetleriyle birlikte listeye ekleyin; listenin tamamını tek mesajla WhatsApp'tan satış ekibimize gönderin.</p>
+  </div>
+</section>
+<section class="section section-flush-top">
+  <div class="container quote-layout" data-quote-page>
+    <div class="card quote-card">
+      <ul class="quote-items" data-quote-items></ul>
+      <div class="quote-empty" data-quote-empty>
+        <h2>Listeniz boş</h2>
+        <p>Ürün kartlarındaki <strong>Listeye ekle</strong> düğmesiyle ürün ekleyebilirsiniz.</p>
+        <div class="btn-row">
+          <a class="btn btn-ink" href="{% url 'catalog:groups' %}">Ürünlere göz at</a>
+          <a class="btn btn-outline" href="{% url 'catalog:search' %}">{% icon "search" %}Ürün ara</a>
+        </div>
+      </div>
+      <noscript><p class="form-alert">Teklif listesi için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+    </div>
+
+    <form class="card form-card quote-form" data-quote-form data-whatsapp="{{ site.whatsapp }}" hidden>
+      <h2 class="section-title-sm">Teklif iste</h2>
+      <div class="field">
+        <label for="q-name">Adınız <span class="optional">(isteğe bağlı)</span></label>
+        <input id="q-name" name="name" autocomplete="name" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="q-company">Firma / mağaza <span class="optional">(isteğe bağlı)</span></label>
+        <input id="q-company" name="company" autocomplete="organization" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="q-note">Not <span class="optional">(isteğe bağlı)</span></label>
+        <textarea id="q-note" name="note" rows="3" maxlength="400" placeholder="Ör. teslimat bölgesi, renk tercihi"></textarea>
+      </div>
+      {% if site.whatsapp %}
+        <button class="btn btn-wa btn-lg btn-block" type="submit">{% icon "whatsapp" %}Listeyi WhatsApp'tan gönder</button>
+      {% endif %}
+      <button class="link-btn" type="button" data-quote-clear>{% icon "trash" %}Listeyi temizle</button>
+      <p class="muted">Liste yalnızca bu cihazda tutulur; göndermeden önce WhatsApp'ta mesajı görebilirsiniz.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

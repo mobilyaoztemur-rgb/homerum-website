@@ -10,6 +10,9 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
 - Sayfalar: Anasayfa, Ürünler (gruplar ve ürünler), Hakkında, Kadromuz, İletişim, Bayimiz Olun, Yıldız Programı, KVKK ve Çerez Politikası.
 - Her sayfanın başında konuşma balonuyla Homi.
 - Ürünlerde fiyat yok; **Fiyat Sor** butonu WhatsApp'ı ürün adı ve koduyla açar.
+- Her ürünün kendi sayfası var (`/urunler/<grup>/<ürün>/`, sitemap'te).
+- **Teklif listesi:** ziyaretçi ürünleri adetleriyle listeye ekler, listenin tamamını tek mesajla WhatsApp'tan gönderir (liste tarayıcıda tutulur).
+- **Ürün arama** (`/urunler/ara/`): ad, kod ve gruba göre; Türkçe karakter yazılmasa da bulur.
 - İletişim bilgilerinin hepsi tek dokunuşla çalışır: arama, WhatsApp, Instagram, e-posta, harita ve **Yol tarifi al**.
 - Sağ altta sabit WhatsApp butonu.
 - Önce telefona göre tasarlandı.
@@ -30,7 +33,7 @@ Python / Django 6.1, SQLite ve Unfold yönetim paneliyle yapılmıştır. Ubuntu
 - **Genel site ayarları:** logo, **site renkleri**, iletişim ve konum, WhatsApp mesajları, alt bilgi, bayi formu metinleri, SEO ve Analytics, çerez bildirimi, **bakım modu**.
 - **Sayfalar ve SEO:** menü adı, menüde görünürlük, başlık ve giriş metni, Homi pozu ve balonu, sayfa içeriği (zengin metin), SEO alanları.
 - **Anasayfa bölümleri:** sürükle-bırakla sıralanır, tek tıkla açılıp kapanır; her bölümün metni, butonları ve arka plan rengi düzenlenebilir.
-- **Ürün grupları ve ürünler:** fotoğraf, rozet, öne çıkarma, toplu yayına alma/kaldırma.
+- **Ürün grupları ve ürünler:** fotoğraf, rozet, öne çıkarma, toplu yayına alma/kaldırma. **Excel ile toplu yükleme**: listede “İçe aktar / Dışa aktar” (xlsx, CSV); dışa aktarılan dosya şablon olarak kullanılır, ürün koduyla eşleşenler güncellenir, hatalı satırlar önizlemede gösterilir.
 - **Kampanyalar:** başlangıç ve bitiş tarihi; tarihi geçince kendiliğinden gizlenir. Turuncu, altın veya siyah tema.
 - **Diğer içerik:** Kadro, Homi Ailesi, bilgi kartları, rakamlar, Instagram görselleri.
 - **Bayi başvuruları:**

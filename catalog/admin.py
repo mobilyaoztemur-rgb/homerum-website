@@ -2,11 +2,15 @@ from django.contrib import admin, messages
 from django.db.models import Count, Q
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.contrib.filters.admin import RelatedDropdownFilter
+from import_export.admin import ImportExportModelAdmin
+from import_export.formats.base_formats import CSV, XLSX
+from unfold.contrib.import_export.forms import ExportForm, ImportForm
 from unfold.decorators import action, display
 
 from core.admin import thumb
 
 from .models import Campaign, Product, ProductGroup, ProductImage
+from .resources import ProductGroupResource, ProductResource
 
 
 class ProductInline(TabularInline):
@@ -20,8 +24,17 @@ class ProductInline(TabularInline):
     verbose_name_plural = "Bu gruptaki ürünler"
 
 
+class ExcelMixin(ImportExportModelAdmin):
+    """Listede “İçe aktar” / “Dışa aktar” düğmeleri: Excel (xlsx) ve CSV."""
+
+    import_form_class = ImportForm
+    export_form_class = ExportForm
+    formats = [XLSX, CSV]
+
+
 @admin.register(ProductGroup)
-class ProductGroupAdmin(ModelAdmin):
+class ProductGroupAdmin(ModelAdmin, ExcelMixin):
+    resource_classes = [ProductGroupResource]
     list_display = ["preview", "name", "product_count", "badge", "show_on_home", "is_active"]
     list_display_links = ["preview", "name"]
     list_editable = ["show_on_home", "is_active"]
@@ -67,7 +80,8 @@ class ProductImageInline(TabularInline):
 
 
 @admin.register(Product)
-class ProductAdmin(ModelAdmin):
+class ProductAdmin(ModelAdmin, ExcelMixin):
+    resource_classes = [ProductResource]
     list_display = ["preview", "name", "code", "group", "badge", "is_featured", "is_active"]
     list_display_links = ["preview", "name"]
     list_editable = ["is_featured", "is_active"]
@@ -79,7 +93,8 @@ class ProductAdmin(ModelAdmin):
     inlines = [ProductImageInline]
     actions = ["make_active", "make_passive", "make_featured"]
     fieldsets = (
-        ("Ürün", {"classes": ["tab"], "fields": ("group", ("name", "code"), "short_description", "image", "badge")}),
+        ("Ürün", {"classes": ["tab"], "fields": ("group", ("name", "code"), "short_description", "description", "image", "badge")}),
+        ("Adres", {"classes": ["tab"], "fields": ("slug",)}),
         ("Görünürlük", {"classes": ["tab"], "fields": (("is_active", "is_featured"), "order")}),
     )
 

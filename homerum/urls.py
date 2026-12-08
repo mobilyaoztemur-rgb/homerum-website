@@ -3,10 +3,10 @@ from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
-from core.sitemaps import ProductGroupSitemap, StaticSitemap
+from core.sitemaps import ProductGroupSitemap, ProductSitemap, StaticSitemap
 from core.views import llms_txt, robots_txt
 
-sitemaps = {"static": StaticSitemap, "groups": ProductGroupSitemap}
+sitemaps = {"static": StaticSitemap, "groups": ProductGroupSitemap, "products": ProductSitemap}
 
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
