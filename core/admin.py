@@ -133,7 +133,14 @@ class SiteSettingsAdmin(ModelAdmin):
             },
         ),
         ("Çerezler", {"classes": ["tab"], "fields": ("cookie_banner_enabled", "cookie_banner_text")}),
-        ("Bakım Modu", {"classes": ["tab"], "fields": ("maintenance_mode", "maintenance_message")}),
+        (
+            "Bakım & Yayın",
+            {
+                "classes": ["tab"],
+                "description": "Site yayına açılırken: bakım modunu kapatın, “Arama motorlarına açık”ı işaretleyin.",
+                "fields": ("maintenance_mode", "maintenance_message", "search_indexing"),
+            },
+        ),
     )
 
     def has_add_permission(self, request):

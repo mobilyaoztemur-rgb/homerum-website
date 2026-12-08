@@ -33,7 +33,8 @@ yazılacağını gösterir, sonra iş akışlarını çalıştırıp sonucu kont
 | `TURNSTILE_SITE_KEY` | Turnstile site anahtarı (gizli değil) | Cloudflare › Turnstile › homicy.com | Evet |
 | `TURNSTILE_SECRET_KEY` | Turnstile gizli anahtarı | Aynı yer | Evet |
 | `DJANGO_ADMIN_URL` | Panel adresi, ör. `homerum-yonetim/` (tahmin edilmesi zor olsun) | Siz seçin | Hayır (`yonetim/`) |
-| `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` | Sunucudaki ilk yönetici hesabı (şifre en az 12 karakter) | Siz belirleyin | İlk kurulumda |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL` | Kalıcı yönetici: `homerumofis@gmail.com` (girildi) | | İlk kurulumda |
+| `ADMIN_PASSWORD` | Bu yöneticinin şifresi | Siz yapıştırın | İlk kurulumda |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Servis hesabı JSON dosyasının **içeriği** | Aşağıda "Google" | Sonra |
 | `GA4_ACCOUNT_ID` | Analytics hesap numarası | Analytics › Yönetici › Hesap ayarları | Sonra |
 

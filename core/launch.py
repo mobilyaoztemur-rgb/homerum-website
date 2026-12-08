@@ -130,7 +130,9 @@ def build_sections():
             "items": [
                 manual("phone_test", "Gerçek telefonlarda denendi", "iPhone ve Android'de menü, formlar, WhatsApp ve harita.", None),
                 manual("design_ok", "Tasarım onaylandı", "", None),
-                auto(not site.maintenance_mode, "Bakım modu kapalı", "Bakım modu açık; ziyaretçiler siteyi göremiyor.", s_url),
+                auto(not site.maintenance_mode, "Bakım modu kapalı", "Bakım modu açık; ziyaretçiler “Yakında buradayız” sayfasını görüyor.", s_url),
+                auto(site.search_indexing, "Arama motorlarına açık", "Kapalı: Google siteyi dizine eklemiyor. Açılışta Genel Site Ayarları › Bakım & Yayın'dan açın.", s_url),
+                manual("dev_admin_removed", "Geliştirme yöneticisi (admin) kaldırıldı", "Yerel denemelerde kullanılan “admin” hesabı silinmeli; kalıcı yönetici homerumofis@gmail.com.", _admin("auth_user_changelist")),
             ],
         },
         {

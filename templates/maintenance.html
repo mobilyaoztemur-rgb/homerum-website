@@ -1,9 +1,57 @@
-{% load static %}<!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{{ site.site_name }} | Bakımdayız</title>
-<link rel="stylesheet" href="{% static 'css/site.css' %}">
-<style nonce="{{ csp_nonce }}">:root{--cream:{{ site.color_cream }};--ink:{{ site.color_black }};--orange:{{ site.color_orange }};--paper:{{ site.color_white }};--gold:{{ site.color_gold }}}</style></head>
-<body><main class="section thanks"><div class="container thanks-inner">
-<div class="homi-spot homi-spot-md"><img class="homi" src="{% static 'img/homi-oturan.webp' %}" alt="" width="260" height="243"></div>
-<div><h1 class="page-title">Kısa bir moladayız</h1><p class="lead">{{ site.maintenance_message }}</p>
-{% if site.phone %}<p>Acil durumlar için: <a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></p>{% endif %}</div>
-</div></main></body></html>
+{% load static site_tags %}<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ site.site_name }} | Çok yakında</title>
+  <link rel="icon" type="image/png" href="{% if site.favicon %}{{ site.favicon.url }}{% else %}{% static 'img/favicon.png' %}{% endif %}">
+  <link rel="preload" href="{% static 'fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <style nonce="{{ csp_nonce }}">:root{--cream:{{ site.color_cream }};--ink:{{ site.color_black }};--orange:{{ site.color_orange }};--paper:{{ site.color_white }};--gold:{{ site.color_gold }}}</style>
+</head>
+<body class="page-soon">
+  <main class="soon">
+    <div class="soon-inner">
+      <img class="soon-logo" src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.webp' %}{% endif %}" alt="{{ site.site_name }}" width="327" height="200">
+
+      <div class="homi-spot homi-spot-md">
+        <p class="bubble">Hazırlanıyoruz!</p>
+        <img class="homi" src="{% static 'img/homi-ayakta.webp' %}" alt="" width="260" height="285">
+      </div>
+
+      <h1 class="display soon-title">Çok yakında buradayız</h1>
+      <p class="lead soon-lead">{{ site.maintenance_message }}</p>
+
+      <div class="soon-contact">
+        {% if site.phone %}<a class="btn btn-ink" href="{{ site.phone|tel }}">{% icon "phone" %}{{ site.phone }}</a>{% endif %}
+        {% if site.whatsapp %}<a class="btn btn-wa" href="{% whatsapp site.whatsapp 'Merhaba Homerum, bilgi almak istiyorum.' %}" target="_blank" rel="noopener">{% icon "whatsapp" %}WhatsApp</a>{% endif %}
+        {% if site.instagram %}<a class="btn btn-outline" href="{{ site.instagram|instagram_url }}" target="_blank" rel="noopener">{% icon "instagram" %}@{{ site.instagram }}</a>{% endif %}
+      </div>
+
+      <details class="card soon-login"{% if request.user.is_authenticated %} open{% endif %}>
+        <summary>Yönetici girişi</summary>
+        {% if request.user.is_authenticated %}
+          <p class="soon-login-note">{{ request.user.get_username }} olarak giriş yaptınız ama bu hesabın yönetici yetkisi yok.</p>
+        {% else %}
+          <form method="post" action="{{ login_url }}" class="soon-login-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <div class="field">
+              <label for="soon-user">Kullanıcı adı ya da e-posta</label>
+              <input id="soon-user" name="username" type="text" autocomplete="username" required>
+            </div>
+            <div class="field">
+              <label for="soon-pass">Şifre</label>
+              <input id="soon-pass" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-orange btn-block" type="submit">Giriş yap</button>
+          </form>
+          <p class="soon-login-note">Giriş yapan yöneticiler siteyi ve paneli bakım sırasında da görebilir.</p>
+        {% endif %}
+      </details>
+    </div>
+  </main>
+  {% include "partials/icons.svg" %}
+</body>
+</html>

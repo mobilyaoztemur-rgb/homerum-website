@@ -61,6 +61,9 @@ def legal(request, key):
 def robots_txt(request):
     from django.conf import settings
 
+    if not SiteSettings.load().search_indexing:
+        # Site yayına açılana kadar arama motorları hiçbir sayfayı taramasın
+        return HttpResponse("User-agent: *\nDisallow: /\n", content_type="text/plain")
     lines = [
         "User-agent: *",
         f"Disallow: /{settings.ADMIN_URL}",

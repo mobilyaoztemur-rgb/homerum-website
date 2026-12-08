@@ -165,11 +165,20 @@ class SiteSettings(OptimizedImagesMixin, SingletonModel):
         default="Sitemizi geliştirmek için çerezler kullanıyoruz. Ayrıntılar için Çerez Politikası'na göz atabilirsiniz.",
     )
 
-    # Bakım modu
+    # Bakım modu ve yayın (site açılana kadar ikisi de kapalı tutulur)
     maintenance_mode = models.BooleanField(
-        "Bakım modu", default=False, help_text="Açıkken ziyaretçiler bakım sayfası görür; panele giriş yapmış yöneticiler siteyi görmeye devam eder."
+        "Bakım modu",
+        default=True,
+        help_text="Açıkken ziyaretçiler “Yakında buradayız” sayfasını görür. Sayfadaki formdan giriş yapan yöneticiler siteyi ve paneli normal görür.",
     )
-    maintenance_message = models.TextField("Bakım mesajı", default="Homi sitemizi yeniliyor. Çok yakında buradayız!")
+    maintenance_message = models.TextField(
+        "Bakım mesajı", default="Homi sitemizi hazırlıyor. Toptan ev gereçlerinde yeni adresimiz çok yakında burada!"
+    )
+    search_indexing = models.BooleanField(
+        "Arama motorlarına açık",
+        default=False,
+        help_text="Kapalıyken Google ve diğer arama motorlarına siteyi dizine eklememeleri söylenir (robots.txt ve noindex). Site yayına açılınca işaretleyin.",
+    )
 
     class Meta:
         verbose_name = "Genel site ayarları"

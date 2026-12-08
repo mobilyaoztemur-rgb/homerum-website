@@ -34,6 +34,10 @@ class SeededTestCase(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_site", verbosity=0)
+        # Site yayında gibi test edilir; bakım modu ayrıca test edilir
+        from core.models import SiteSettings
+
+        SiteSettings.objects.filter(pk=1).update(maintenance_mode=False, search_indexing=True)
         cls.admin_user = get_user_model().objects.create_superuser("yonetici", "yonetici@example.com", "test-sifre-123")
 
     def setUp(self):
@@ -93,6 +97,33 @@ class PublicPagesTests(SeededTestCase):
         response = server_error(RequestFactory().get("/"))
         self.assertEqual(response.status_code, 500)
         self.assertIn("Bir sorun oluştu", response.content.decode())
+
+
+class PrelaunchTests(SeededTestCase):
+    def setUp(self):
+        super().setUp()
+        from core.models import SiteSettings
+
+        SiteSettings.objects.filter(pk=1).update(maintenance_mode=True, search_indexing=False)
+
+    def test_visitors_see_coming_soon_with_login(self):
+        response = self.client.get("/urunler/")
+        self.assertEqual(response.status_code, 503)
+        self.assertContains(response, "Çok yakında buradayız", status_code=503)
+        self.assertContains(response, 'name="password"', status_code=503)
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+
+    def test_robots_blocks_everything(self):
+        self.assertEqual(self.client.get("/robots.txt").content.decode(), "User-agent: *\nDisallow: /\n")
+
+    def test_login_form_lets_staff_in(self):
+        response = self.client.post(
+            reverse("admin:login"), {"username": "yonetici", "password": "test-sifre-123", "next": "/urunler/"}
+        )
+        self.assertRedirects(response, "/urunler/", fetch_redirect_response=False)
+        page = self.client.get("/urunler/")
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'name="robots" content="noindex, nofollow"')
 
 
 class PrivacyTests(SeededTestCase):

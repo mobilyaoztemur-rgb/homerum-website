@@ -16,6 +16,7 @@
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:image" content="{% block og_image %}{% og_image_url %}{% endblock %}">
   <meta name="twitter:card" content="summary_large_image">
+  {% if not site.search_indexing %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="theme-color" content="{{ site.color_black }}">
   {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
   <link rel="icon" type="image/png" href="{% if site.favicon %}{{ site.favicon.url }}{% else %}{% static 'img/favicon.png' %}{% endif %}">

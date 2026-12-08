@@ -74,6 +74,12 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - [x] Otomatik testler (`python manage.py test`) ve GitHub CI: testler, güvenlik taraması, Lighthouse CI (erişilebilirlik ve SEO 100 şartı)
 - [ ] claude-seo (AgriciDaniel/claude-seo) eklentisi: Claude Code içinde `/plugin marketplace add AgriciDaniel/claude-seo` ve `/plugin install claude-seo@agricidaniel-claude-seo` ile kurulmalı (proje ayarına eklenmesi izin gerektirdi)
 
+### Yayın öncesi durum
+- Site **bakım modunda**: ziyaretçiler “Çok yakında buradayız” sayfasını görür; sayfadaki **Yönetici girişi** formundan giriş yapan yöneticiler siteyi ve paneli normal görür.
+- **Arama motorlarına kapalı**: robots.txt her şeyi engeller, sayfalarda noindex var.
+- Açılışta: Genel Site Ayarları › Bakım & Yayın'dan bakım modunu kapatın ve “Arama motorlarına açık”ı işaretleyin; Search Console'a sitemap gönderin.
+- Kalıcı yönetici: homerumofis@gmail.com. Yerel denemelerdeki “admin” hesabı açılışta silinecek (Yayına Hazırlık listesinde).
+
 ### Kararlar
 - Harita: yalnızca Google Haritalar (Apple Haritalar eklenmeyecek)
 - Panel için iki adımlı doğrulama: şimdilik gerek yok
