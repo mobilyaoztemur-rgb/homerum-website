@@ -142,6 +142,10 @@ kurulumunda sunucu yöneticisi bu komuta izin verip uygulama konteynerinde
 `python manage.py backup_archive` çalıştıracak şekilde eşlemelidir (çıktı standart çıktıya
 yazılan `.tar.gz`'dir, sunucuda dosya bırakmaz).
 
+Sunucunun kendi yedekleri de var: her gece 03:40'ta `/srv/homerum/yedek` (14 gün), her yayından
+önce bir veritabanı kopyası (son 10) ve bunların her gece 04:20'de ofis bilgisayarına
+(`~/ai-workspace/web/homerum-yedek`) çekilmesi. GitHub yedeği bunlara ek, sunucu dışı bir kopyadır.
+
 Geri açmak (bilgisayarda, Git Bash'te):
 
 ```bash
