@@ -211,8 +211,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # E-posta: .env içinde EMAIL_HOST verilirse SMTP, yoksa konsola yazar.
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Homerum Web <no-reply@localhost>")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
-# Sitede beklenmeyen bir hata (500) olunca ayrıntısı bu adreslere e-postayla gider.
-ADMINS = env_list("ADMIN_EMAIL")
 if os.getenv("EMAIL_HOST"):
     MAILERS = {
         "default": {
@@ -318,7 +316,18 @@ X_FRAME_OPTIONS = "DENY"
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "filters": {"require_debug_false": {"()": "django.utils.log.RequireDebugFalse"}},
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+        # Sitede beklenmeyen bir hata (500) olunca ayrıntısı panelde girilen
+        # "Bildirim e-postaları" adreslerine gider.
+        "site_admins": {
+            "level": "ERROR",
+            "filters": ["require_debug_false"],
+            "class": "core.integrations.mail.ErrorEmailHandler",
+        },
+    },
+    "loggers": {"django.request": {"handlers": ["site_admins"], "level": "ERROR"}},
     "root": {"handlers": ["console"], "level": "INFO"},
 }
 

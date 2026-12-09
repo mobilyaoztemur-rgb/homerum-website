@@ -80,6 +80,7 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - **Arama motorlarına kapalı**: robots.txt her şeyi engeller, sayfalarda noindex var.
 - Açılışta: Genel Site Ayarları › Bakım & Yayın'dan bakım modunu kapatın ve “Arama motorlarına açık”ı işaretleyin; Search Console'a sitemap gönderin.
 - Kalıcı ve tek yönetici: homerumofis@gmail.com. Panel adresi `/yonetim-8107/` (`DJANGO_ADMIN_URL` secret'ı). Sunucu kurulumunda açılan `yonetici` hesabı pasif yapıldı (09.12.2026); şimdilik başka kullanıcı açılmayacak. Yerel denemelerdeki “admin” hesabı yalnızca geliştirme bilgisayarında.
+- Bildirim e-postaları (homerumofis@gmail.com) bayi başvurularını, hediye taleplerini ve sitede oluşan sunucu hatalarını (500) alır. Başvuran e-posta verdiyse ona da "başvurunuz alındı" e-postası gider; bildirimde "Yanıtla" başvurana yazar.
 - Kod `main` dalına push'lanınca CI geçerse **Yayına al** kendiliğinden çalışır ve canlıya yansır.
 
 ### Sunucu yöneticisine iletilecekler

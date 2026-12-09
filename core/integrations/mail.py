@@ -5,6 +5,7 @@ from email.utils import formataddr, parseaddr
 
 from django.conf import settings
 from django.core.mail import EmailMessage
+from django.utils.log import AdminEmailHandler
 
 logger = logging.getLogger(__name__)
 
@@ -48,3 +49,16 @@ def smtp_options():
 
 def smtp_configured():
     return bool(smtp_options())
+
+
+class ErrorEmailHandler(AdminEmailHandler):
+    """Sunucu hatalarını (500) paneldeki "Bildirim e-postaları" adreslerine gönderir."""
+
+    def send_mail(self, subject, message, *args, **kwargs):
+        from core.models import SiteSettings
+
+        try:
+            recipients = SiteSettings.load().notify_email_list
+        except Exception:  # Veritabanı da çalışmıyorsa sessizce vazgeç
+            return
+        send_site_mail(f"[Homerum hata] {subject}"[:200], message, recipients)

@@ -261,6 +261,23 @@ class DealerFormTests(SeededTestCase):
         self.assertEqual(confirmation.reply_to, ["ofis@example.com"])
         self.assertIn("Yılmaz Market", confirmation.body)
 
+    def test_server_errors_emailed_to_notify_list(self):
+        import logging
+
+        from django.core import mail
+
+        from core.integrations.mail import ErrorEmailHandler
+        from core.models import SiteSettings
+
+        site = SiteSettings.load()
+        site.notify_emails = "ofis@example.com"
+        site.save()
+        record = logging.LogRecord("django.request", logging.ERROR, __file__, 1, "Sunucu hatası: /x/", None, None)
+        with self.settings(MAILERS={"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}):
+            ErrorEmailHandler().emit(record)
+        self.assertEqual(mail.outbox[-1].to, ["ofis@example.com"])
+        self.assertIn("[Homerum hata]", mail.outbox[-1].subject)
+
     def test_no_confirmation_without_applicant_email(self):
         from django.core import mail
 

@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "homerum/settings.py": {
-    "mtime": 1796801281.4195912,
-    "seen": 1796801783.5055795,
-    "ast_hash": "61d20d8d544b0f13113a8fc6372eb8af",
+    "mtime": 1796802063.7511811,
+    "seen": 1796802086.3265576,
+    "ast_hash": "28882e3e4f5cca50126e9048eaf9fd41",
     "semantic_hash": ""
   },
   "homerum/urls.py": {
@@ -1092,9 +1092,9 @@
     "semantic_hash": ""
   },
   "docs/EKSIKLER.md": {
-    "mtime": 1796801774.560562,
-    "seen": 1796801783.5056262,
-    "ast_hash": "f93380611aa89b9dfb834806d8a0ad60",
+    "mtime": 1796802083.4211378,
+    "seen": 1796802086.3266046,
+    "ast_hash": "368f48fe1719abc9e5d771d6872d21cc",
     "semantic_hash": ""
   },
   "static/fonts/OFL-bricolage-grotesque.txt": {
@@ -1152,9 +1152,9 @@
     "semantic_hash": ""
   },
   "core/integrations/mail.py": {
-    "mtime": 1796801274.8225474,
-    "seen": 1796801783.505533,
-    "ast_hash": "fc07d5f767b3363fd0c32254c6300f7b",
+    "mtime": 1796802063.7511811,
+    "seen": 1796802086.3265107,
+    "ast_hash": "7f4424d38f9beaa82e22e900bd01bd1a",
     "semantic_hash": ""
   },
   "core/integrations/whatsapp.py": {
@@ -1254,9 +1254,9 @@
     "semantic_hash": ""
   },
   "tests/test_site.py": {
-    "mtime": 1796801747.718409,
-    "seen": 1796801783.5056121,
-    "ast_hash": "aff104444f422c5f7ee0a9ddecd62114",
+    "mtime": 1796802071.855237,
+    "seen": 1796802086.3265908,
+    "ast_hash": "82bdcb7262c254f40831e870e2746f97",
     "semantic_hash": ""
   },
   "static/img/og-default.jpg": {
@@ -1266,15 +1266,15 @@
     "semantic_hash": ""
   },
   "docs/API-ANAHTARLARI.md": {
-    "mtime": 1796801774.560562,
-    "seen": 1796801783.5056252,
-    "ast_hash": "db8097e00970ad2fab7a3a931115cb2c",
+    "mtime": 1796802083.4211378,
+    "seen": 1796802086.326604,
+    "ast_hash": "3161e48a131a8a95dd84acfa6d3319d6",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
-    "mtime": 1796801281.4195912,
-    "seen": 1796801783.5055115,
-    "ast_hash": "79bfa08cce1f9a2972c846ab4ed8f02b",
+    "mtime": 1796802063.7506444,
+    "seen": 1796802086.326489,
+    "ast_hash": "8c8063f261a036090082787da7b7b656",
     "semantic_hash": ""
   },
   ".github/workflows/provision.yml": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": ""
   },
   "deploy/ci_push_secrets.sh": {
-    "mtime": 1796801281.4195912,
-    "seen": 1796801783.5055716,
-    "ast_hash": "f997f412eddf701f7572958241f0eef5",
+    "mtime": 1796802063.7506444,
+    "seen": 1796802086.3265498,
+    "ast_hash": "1eb84b027bba0440c8a11af58ec8ed57",
     "semantic_hash": ""
   },
   "deploy/ci_ssh_setup.sh": {
