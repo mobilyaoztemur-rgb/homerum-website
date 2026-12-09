@@ -34,7 +34,7 @@ Hepsi panelden girilebilir.
 - [ ] Yıldız Programı kuralları: hangi alışverişe kaç yıldız, kodlar nereye basılacak (fatura, koli), geçerlilik süresi, her karakter için kaç yıldız ve hediyenin ne olduğu
 - [ ] Logo: asıl dosya (vektör/SVG tercih edilir). Alt bilgideki krem logo, mevcut PNG'den üretildi
 - [ ] Alan adı kararı
-- [ ] Başvuru ve hediye talebi bildirimlerinin gideceği e-posta adresleri
+- [x] Başvuru ve hediye talebi bildirimlerinin gideceği e-posta adresleri: homerumofis@gmail.com (Genel Site Ayarları › Bayi Formu)
 
 ## 3. Dış kurulumlar (hesaplar)
 
@@ -47,10 +47,10 @@ Hepsi panelden girilebilir.
 
 Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-ANAHTARLARI.md). Anahtarlar yazılınca kurulumu Claude yapar.
 
-- [ ] Alan adının VPS'e yönlendirilmesi (Güzel DNS: homicy.com ve www A kayıtları)
-- [ ] VPS kurulumu (`deploy/setup.sh` hazır)
-- [ ] SMTP e-posta hesabı
-- [ ] Cloudflare Turnstile anahtarları (GitHub Secrets)
+- [x] Alan adının VPS'e yönlendirilmesi (Güzel DNS: homicy.com A kaydı 151.80.155.102; www homicy.com'a bağlı)
+- [x] VPS kurulumu: sunucuda Caddy + Docker çalışıyor (sunucu yöneticisinin kurulumu; depodaki nginx/`setup.sh` bu sunucuda kullanılmaz, **Sunucu kurulumu** iş akışını çalıştırmayın)
+- [x] SMTP e-posta hesabı: info@homicy.com, Güzel'in sunucusu `mt-bilbo.guzelhosting.com:587`; panelden test e-postası gönderildi (09.12.2026)
+- [x] Cloudflare Turnstile anahtarları (GitHub Secrets)
 - [ ] Google İşletme Profili (haritada "Homerum" olarak görünmek için)
 - [x] Google Analytics: "Homerum" hesabı, homicy.com mülkü, ölçüm kimliği G-R41W5ZEF2P (yalnızca çerez onayıyla çalışır; Google ile ek veri paylaşımı kapalı)
 - [ ] Search Console: URL ön eki mülkü, HTML etiketiyle doğrulanacak (kod panele girilir; bakım sayfasında da bulunur)
@@ -79,7 +79,13 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - Site **bakım modunda**: ziyaretçiler “Çok yakında buradayız” sayfasını görür; sayfadaki **Yönetici girişi** formundan giriş yapan yöneticiler siteyi ve paneli normal görür.
 - **Arama motorlarına kapalı**: robots.txt her şeyi engeller, sayfalarda noindex var.
 - Açılışta: Genel Site Ayarları › Bakım & Yayın'dan bakım modunu kapatın ve “Arama motorlarına açık”ı işaretleyin; Search Console'a sitemap gönderin.
-- Kalıcı yönetici: homerumofis@gmail.com. Yerel denemelerdeki “admin” hesabı açılışta silinecek (Yayına Hazırlık listesinde).
+- Kalıcı ve tek yönetici: homerumofis@gmail.com. Panel adresi `/yonetim-8107/` (`DJANGO_ADMIN_URL` secret'ı). Sunucu kurulumunda açılan `yonetici` hesabı pasif yapıldı (09.12.2026); şimdilik başka kullanıcı açılmayacak. Yerel denemelerdeki “admin” hesabı yalnızca geliştirme bilgisayarında.
+- Kod `main` dalına push'lanınca CI geçerse **Yayına al** kendiliğinden çalışır ve canlıya yansır.
+
+### Sunucu yöneticisine iletilecekler
+- `migrate` ayrı bir konteynerde çalışıyor ve o konteynere `media` klasörü bağlı değil; migration'ların yazdığı dosyalar kayboluyor (Homi pozları bu yüzden kaybolmuştu, site artık kendisi geri koyuyor).
+- Caddy, `/media/` altındaki 404 yanıtlarını da 7 gün önbelleğe aldırıyor; kayıp bir görsel düzelse bile tarayıcılarda kırık kalabiliyor.
+- Logo ve Homi için daha yüksek çözünürlüklü kaynak gerekiyor (logo SVG ya da en az 700 px; Homi en az 1200 px yükseklik), yoksa yüksek çözünürlüklü ekranlarda yumuşak görünür.
 
 ### Kararlar
 - Harita: yalnızca Google Haritalar (Apple Haritalar eklenmeyecek)

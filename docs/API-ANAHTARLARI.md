@@ -95,9 +95,18 @@ alınana kadar sunucu yalnızca doğrulama dosyalarını sunar.
 
 ## E-posta (SMTP)
 
-Site bildirimleri mevcut Güzel Hosting e-posta paketiyle gönderilebilir (`info@homicy.com`).
-SMTP sunucu adını ve portunu e-posta paketinin "Web Admin"/ayarlar sayfası verir
-(genelde `mail.homicy.com`, port 587). DNS Güzel'de kaldığı için e-posta kayıtları değişmez.
+Site bildirimleri Güzel Hosting e-posta paketindeki `info@homicy.com` hesabından gönderilir (kuruldu, 09.12.2026):
+
+| Secret | Değer |
+|---|---|
+| `EMAIL_HOST` | `mt-bilbo.guzelhosting.com` (Güzel'in kendi sertifikası; `mail.homicy.com` sertifikası alan adı VPS'e geçtiği için yenilenemeyebilir) |
+| `EMAIL_PORT` | `587` (STARTTLS) |
+| `EMAIL_HOST_USER` | `info@homicy.com` |
+| `EMAIL_HOST_PASSWORD` | posta kutusunun şifresi |
+| `DEFAULT_FROM_EMAIL` | `Homerum <info@homicy.com>` |
+
+Şifre değişirse yalnızca `EMAIL_HOST_PASSWORD` güncellenip **Yayına al** çalıştırılır.
+DNS Güzel'de kaldığı için e-posta kayıtları (MX, SPF, DKIM, DMARC) değişmez.
 
 ## Google (Analytics ve Search Console)
 
