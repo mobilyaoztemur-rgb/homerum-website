@@ -84,7 +84,7 @@ Anahtarların nereden alınıp nereye yazılacağı: [API-ANAHTARLARI.md](API-AN
 - Kod `main` dalına push'lanınca CI geçerse **Yayına al** kendiliğinden çalışır ve canlıya yansır.
 
 ### Sunucu yöneticisine iletilecekler
-- **Yedek:** `sudo bash /srv/homerum/app/deploy/backup_stream.sh` komutuna izin verilmeli ve uygulama konteynerinde `python manage.py backup_archive` çalıştıracak şekilde eşlenmeli (çıktıyı standart çıktıya yazar). GitHub'daki **Yedek al** iş akışı bunu her gece çağırır. Sunucunun kendi yedeği var mı, o da sorulmalı.
+- **Yedek:** GitHub'daki **Yedek al** iş akışı her gece 03:30'da sunucudan şifreli yedek alıyor (ilk yedek 09.12.2026, çalıştı). Sunucunun kendi (disk/VPS) yedeği var mı, o da sorulmalı.
 - `migrate` ayrı bir konteynerde çalışıyor ve o konteynere `media` klasörü bağlı değil; migration'ların yazdığı dosyalar kayboluyor (Homi pozları bu yüzden kaybolmuştu, site artık kendisi geri koyuyor).
 - Caddy, `/media/` altındaki 404 yanıtlarını da 7 gün önbelleğe aldırıyor; kayıp bir görsel düzelse bile tarayıcılarda kırık kalabiliyor.
 - Logo ve Homi için daha yüksek çözünürlüklü kaynak gerekiyor (logo SVG ya da en az 700 px; Homi en az 1200 px yükseklik), yoksa yüksek çözünürlüklü ekranlarda yumuşak görünür.
