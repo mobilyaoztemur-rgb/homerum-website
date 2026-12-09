@@ -17,6 +17,12 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
+# Sunucudaki env dosyası değerleri "..." içinde yazar; bazı okuyucular (docker --env-file)
+# tırnakları silmeden geçirir. Burada tek tip hale getirilir.
+for _key, _value in list(os.environ.items()):
+    if len(_value) >= 2 and _value[0] == _value[-1] == '"':
+        os.environ[_key] = _value[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+
 
 def env_bool(name, default=False):
     return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
