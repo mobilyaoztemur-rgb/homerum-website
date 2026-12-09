@@ -50,8 +50,10 @@ jobs:
           stamp=$(TZ=Asia/Nicosia date +%F-%H%M)
           ssh homerum-vps "$SUDO bash /srv/homerum/app/deploy/backup_stream.sh" > yedek.tar.gz
           # Arşiv sağlam mı ve veritabanı içinde mi?
-          tar -tzf yedek.tar.gz | grep -qx 'db.sqlite3'
-          echo "Yedek boyutu: $(du -h yedek.tar.gz | cut -f1), dosya sayısı: $(tar -tzf yedek.tar.gz | wc -l)"
+          tar -tzf yedek.tar.gz > icerik.txt
+          grep -qx 'db.sqlite3' icerik.txt
+          echo "Yedek boyutu: $(du -h yedek.tar.gz | cut -f1), dosya sayısı: $(wc -l < icerik.txt)"
+          rm icerik.txt
           openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
             -pass env:BACKUP_PASSPHRASE -in yedek.tar.gz -out "homerum-yedek-$stamp.tar.gz.enc"
           shred -u yedek.tar.gz
