@@ -1,0 +1,65 @@
+# Yedek al: her gece veritabanı ve yüklenen görselleri sunucudan alır,
+# ŞİFRELEYİP GitHub'da 30 gün saklar (Actions › Yedek al › çalıştırma › Artifacts).
+# Depo herkese açık olduğu için yedek şifresiz asla yüklenmez.
+# Gerekli secret: BACKUP_PASSPHRASE (yedeği açmak için de gerekir; kaybetmeyin).
+# Geri açma: docs/API-ANAHTARLARI.md › "Yedekler".
+name: Yedek al
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # her gün 03:30 (Kıbrıs saati)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER || 'root' }}
+      VPS_PORT: ${{ secrets.VPS_SSH_PORT || '22' }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Ayarlar var mı?
+        run: |
+          if [ -z "$VPS_HOST" ]; then echo "::error::VPS_HOST secret'ı yok."; exit 1; fi
+          if [ ${#BACKUP_PASSPHRASE} -lt 16 ]; then
+            echo "::error::BACKUP_PASSPHRASE secret'ı yok ya da 16 karakterden kısa; yedek şifresiz yüklenmez."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: SSH hazırlığı
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
+        run: bash deploy/ci_ssh_setup.sh
+
+      - name: Yedeği al ve şifrele
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp=$(TZ=Asia/Nicosia date +%F-%H%M)
+          ssh homerum-vps "$SUDO bash /srv/homerum/app/deploy/backup_stream.sh" > yedek.tar.gz
+          # Arşiv sağlam mı ve veritabanı içinde mi?
+          tar -tzf yedek.tar.gz | grep -qx 'db.sqlite3'
+          echo "Yedek boyutu: $(du -h yedek.tar.gz | cut -f1), dosya sayısı: $(tar -tzf yedek.tar.gz | wc -l)"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+            -pass env:BACKUP_PASSPHRASE -in yedek.tar.gz -out "homerum-yedek-$stamp.tar.gz.enc"
+          shred -u yedek.tar.gz
+          echo "STAMP=$stamp" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homerum-yedek-${{ env.STAMP }}
+          path: homerum-yedek-${{ env.STAMP }}.tar.gz.enc
+          retention-days: 30
+          if-no-files-found: error

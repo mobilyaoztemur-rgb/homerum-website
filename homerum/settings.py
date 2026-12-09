@@ -211,6 +211,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # E-posta: .env içinde EMAIL_HOST verilirse SMTP, yoksa konsola yazar.
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Homerum Web <no-reply@localhost>")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
+# Sitede beklenmeyen bir hata (500) olunca ayrıntısı bu adreslere e-postayla gider.
+ADMINS = env_list("ADMIN_EMAIL")
 if os.getenv("EMAIL_HOST"):
     MAILERS = {
         "default": {

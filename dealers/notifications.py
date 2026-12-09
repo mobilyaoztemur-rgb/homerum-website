@@ -33,8 +33,40 @@ def notify_new_application(request, application, site):
             f"Panelde aç: {admin_url}",
         ]
     )
-    send_site_mail(f"Yeni bayi başvurusu: {application.company} ({application.region})", body, recipients)
+    send_site_mail(
+        f"Yeni bayi başvurusu: {application.company} ({application.region})",
+        body,
+        recipients,
+        reply_to=[application.email],
+    )
+    send_applicant_confirmation(application, site)
     whatsapp.send_notification(
         "Yeni bayi başvurusu",
         f"{application.company} - {application.full_name} - {application.phone} - {application.region}",
+    )
+
+
+def send_applicant_confirmation(application, site):
+    """Başvuran e-posta verdiyse "başvurunuz alındı" e-postası; yanıtı bize gelir."""
+    if not application.email:
+        return False
+    contact = [f"Telefon : {site.phone}" if site.phone else "", f"E-posta : {site.email}" if site.email else ""]
+    body = "\n".join(
+        [
+            f"Merhaba {application.full_name},",
+            "",
+            f"{application.company} adına yaptığınız bayilik başvurusu bize ulaştı.",
+            site.dealer_success_message,
+            "",
+            "Sorunuz olursa bu e-postayı yanıtlayabilir ya da bize ulaşabilirsiniz:",
+            *[line for line in contact if line],
+            "",
+            site.site_name or "Homerum",
+        ]
+    )
+    return send_site_mail(
+        f"Başvurunuz alındı – {site.site_name or 'Homerum'}",
+        body,
+        [application.email],
+        reply_to=site.notify_email_list or [site.email],
     )

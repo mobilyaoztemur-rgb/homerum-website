@@ -56,6 +56,7 @@ jobs:
       - name: GitHub Secrets'ı sunucuya yaz
         if: steps.gate.outputs.ready == 'true'
         env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
           EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
           EMAIL_HOST_USER: ${{ secrets.EMAIL_HOST_USER }}

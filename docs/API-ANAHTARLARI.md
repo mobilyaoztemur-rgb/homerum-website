@@ -30,7 +30,8 @@ yazılacağını gösterir, sonra iş akışlarını çalıştırıp sonucu kont
 | `TURNSTILE_SITE_KEY` | Turnstile site anahtarı (gizli değil) | Cloudflare › Turnstile › homicy.com | Evet |
 | `TURNSTILE_SECRET_KEY` | Turnstile gizli anahtarı | Aynı yer | Evet |
 | `DJANGO_ADMIN_URL` | Panel adresi, ör. `homerum-yonetim/` (tahmin edilmesi zor olsun) | Siz seçin | Hayır (`yonetim/`) |
-| `ADMIN_USERNAME`, `ADMIN_EMAIL` | Kalıcı yönetici: `homerumofis@gmail.com` (girildi) | | İlk kurulumda |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL` | Kalıcı yönetici: `homerumofis@gmail.com` (girildi). Sitede hata (500) olunca ayrıntısı `ADMIN_EMAIL`'e gider | | İlk kurulumda |
+| `BACKUP_PASSPHRASE` | Yedekleri şifreleyen parola, en az 16 karakter. **Kaybolursa yedekler açılamaz**; parola yöneticisinde saklayın | Siz belirleyin | Yedek için |
 | `ADMIN_PASSWORD` | Bu yöneticinin şifresi | Siz yapıştırın | İlk kurulumda |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Servis hesabı JSON dosyasının **içeriği** | Aşağıda "Google" | Sonra |
 | `GA4_ACCOUNT_ID` | Analytics hesap numarası | Analytics › Yönetici › Hesap ayarları | Sonra |
@@ -47,6 +48,7 @@ Sunucuya özel iki gizli değer hiç GitHub'a girmez, sunucuda üretilir ve orad
 | **CI** | Her push | Testler, güvenlik taraması, Lighthouse |
 | **Sunucu kurulumu** | Bir kez, elle (`EVET` yazarak) | Paketler, Python, nginx, gunicorn, Let's Encrypt, yedek, güvenlik duvarı, yönetici hesabı |
 | **Yayına al** | main'e her push'ta CI geçince, otomatik | Kodu kopyalar, yedek alır, veritabanını günceller, yeniden başlatır |
+| **Yedek al** | Her gece 03:30, ya da elle | Veritabanı + yüklenen görselleri sunucudan alır, şifreleyip 30 gün saklar |
 
 ## Sıra
 
@@ -127,6 +129,26 @@ Etiket bakım sayfasında da bulunur; site açılmadan doğrulanabilir.
 
 Bunlar GitHub'a değil **panelden** girilir: Panel › Entegrasyonlar (anahtarlar orada gizli tutulur).
 Adımlar panelin WhatsApp Bildirimi ve Instagram Akışı sekmelerinde yazar.
+
+## Yedekler
+
+**Yedek al** iş akışı her gece veritabanının ve yüklenen görsellerin yedeğini alır,
+`BACKUP_PASSPHRASE` ile şifreler ve GitHub'da 30 gün saklar
+(Actions › Yedek al › bir çalıştırma › **Artifacts**). Depo herkese açık olduğu için yedek
+şifresiz asla yüklenmez; parola secret'ı yoksa iş akışı hata verir ve hiçbir şey yüklemez.
+
+Sunucuda çalışan komut `sudo bash /srv/homerum/app/deploy/backup_stream.sh`'dir. Docker
+kurulumunda sunucu yöneticisi bu komuta izin verip uygulama konteynerinde
+`python manage.py backup_archive` çalıştıracak şekilde eşlemelidir (çıktı standart çıktıya
+yazılan `.tar.gz`'dir, sunucuda dosya bırakmaz).
+
+Geri açmak (bilgisayarda, Git Bash'te):
+
+```bash
+unzip homerum-yedek-2026-12-10-0330.zip
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in homerum-yedek-2026-12-10-0330.tar.gz.enc -out yedek.tar.gz
+tar -xzf yedek.tar.gz   # db.sqlite3 ve media/ çıkar
+```
 
 ## Kurulum bitince
 

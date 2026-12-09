@@ -8,7 +8,7 @@ from unittest import mock
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
 from django.urls import reverse
 from PIL import Image
 
@@ -243,6 +243,31 @@ class DealerFormTests(SeededTestCase):
         self.client.post("/bayimiz-olun/", self.form_data(website="http://spam.example"))
         self.assertFalse(DealerApplication.objects.exists())
 
+    def test_notification_reply_to_and_applicant_confirmation(self):
+        from django.core import mail
+
+        from core.models import SiteSettings
+
+        site = SiteSettings.load()
+        site.notify_emails = "ofis@example.com"
+        site.save()
+        with self.settings(MAILERS={"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}):
+            self.client.post("/bayimiz-olun/", self.form_data(email="ayse@example.com"))
+        self.assertEqual(len(mail.outbox), 2)
+        notice, confirmation = mail.outbox
+        self.assertEqual(notice.to, ["ofis@example.com"])
+        self.assertEqual(notice.reply_to, ["ayse@example.com"])
+        self.assertEqual(confirmation.to, ["ayse@example.com"])
+        self.assertEqual(confirmation.reply_to, ["ofis@example.com"])
+        self.assertIn("Yılmaz Market", confirmation.body)
+
+    def test_no_confirmation_without_applicant_email(self):
+        from django.core import mail
+
+        with self.settings(MAILERS={"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}):
+            self.client.post("/bayimiz-olun/", self.form_data())
+        self.assertFalse([m for m in mail.outbox if "Başvurunuz alındı" in m.subject])
+
 
 class RewardsTests(SeededTestCase):
     def setUp(self):
@@ -396,3 +421,27 @@ class HomiImageTests(SeededTestCase):
 
         pose = HomiPose(name="Kayıp", image="homi/kayip.webp")
         self.assertIn("/static/img/homi-ayakta", homi_src(pose))
+
+
+class BackupTests(TransactionTestCase):
+    """İşlem (transaction) dışında çalışır: SQLite yedeği açık işlemi bekler."""
+
+    def test_backup_archive_contains_database(self):
+        ProductGroup.objects.create(name="Yedek Deneme", slug="yedek-deneme")
+        import sqlite3
+        import tarfile
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "yedek.tar.gz"
+            call_command("backup_archive", output=str(out))
+            with tarfile.open(out) as tar:
+                tar.extract("db.sqlite3", tmp, filter="data")
+            db = sqlite3.connect(Path(tmp) / "db.sqlite3")
+            try:
+                count = db.execute("select count(*) from catalog_productgroup").fetchone()[0]
+            finally:
+                db.close()
+        self.assertEqual(count, ProductGroup.objects.count())
+

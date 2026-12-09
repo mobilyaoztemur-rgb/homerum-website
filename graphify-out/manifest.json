@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "dealers/notifications.py": {
-    "mtime": 1796711497.1317105,
-    "seen": 1796712059.7213433,
-    "ast_hash": "a8adeb0ec5baab03cb73c9b20ce9cf85",
+    "mtime": 1796801302.0783162,
+    "seen": 1796801783.5055654,
+    "ast_hash": "54f9d49db730114db53b453b3c2bba34",
     "semantic_hash": ""
   },
   "dealers/tests.py": {
@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "homerum/settings.py": {
-    "mtime": 1796797191.8919902,
-    "seen": 1796797212.4042692,
-    "ast_hash": "464138a7b5f96c9fb6b21d6c8a421c5a",
+    "mtime": 1796801281.4195912,
+    "seen": 1796801783.5055795,
+    "ast_hash": "61d20d8d544b0f13113a8fc6372eb8af",
     "semantic_hash": ""
   },
   "homerum/urls.py": {
@@ -1092,9 +1092,9 @@
     "semantic_hash": ""
   },
   "docs/EKSIKLER.md": {
-    "mtime": 1796732833.251048,
-    "seen": 1796732855.1677601,
-    "ast_hash": "988bb4016391c08dd3c7166190a3ac21",
+    "mtime": 1796801774.560562,
+    "seen": 1796801783.5056262,
+    "ast_hash": "f93380611aa89b9dfb834806d8a0ad60",
     "semantic_hash": ""
   },
   "static/fonts/OFL-bricolage-grotesque.txt": {
@@ -1152,9 +1152,9 @@
     "semantic_hash": ""
   },
   "core/integrations/mail.py": {
-    "mtime": 1796797666.968203,
-    "seen": 1796797782.4311507,
-    "ast_hash": "3dabe2ed3c7b6514fc6652981c92cbb3",
+    "mtime": 1796801274.8225474,
+    "seen": 1796801783.505533,
+    "ast_hash": "fc07d5f767b3363fd0c32254c6300f7b",
     "semantic_hash": ""
   },
   "core/integrations/whatsapp.py": {
@@ -1254,9 +1254,9 @@
     "semantic_hash": ""
   },
   "tests/test_site.py": {
-    "mtime": 1796797714.13171,
-    "seen": 1796797782.4312289,
-    "ast_hash": "fc3dcaab8de14410f9fbd6e852f0786c",
+    "mtime": 1796801747.718409,
+    "seen": 1796801783.5056121,
+    "ast_hash": "aff104444f422c5f7ee0a9ddecd62114",
     "semantic_hash": ""
   },
   "static/img/og-default.jpg": {
@@ -1266,15 +1266,15 @@
     "semantic_hash": ""
   },
   "docs/API-ANAHTARLARI.md": {
-    "mtime": 1796732833.251048,
-    "seen": 1796732855.1677594,
-    "ast_hash": "f313da29e4eb247c46579e9b682b5629",
+    "mtime": 1796801774.560562,
+    "seen": 1796801783.5056252,
+    "ast_hash": "db8097e00970ad2fab7a3a931115cb2c",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
-    "mtime": 1796718334.8807037,
-    "seen": 1796718654.7914796,
-    "ast_hash": "8c8063f261a036090082787da7b7b656",
+    "mtime": 1796801281.4195912,
+    "seen": 1796801783.5055115,
+    "ast_hash": "79bfa08cce1f9a2972c846ab4ed8f02b",
     "semantic_hash": ""
   },
   ".github/workflows/provision.yml": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": ""
   },
   "deploy/ci_push_secrets.sh": {
-    "mtime": 1796718334.8807037,
-    "seen": 1796718654.7915368,
-    "ast_hash": "1eb84b027bba0440c8a11af58ec8ed57",
+    "mtime": 1796801281.4195912,
+    "seen": 1796801783.5055716,
+    "ast_hash": "f997f412eddf701f7572958241f0eef5",
     "semantic_hash": ""
   },
   "deploy/ci_ssh_setup.sh": {
@@ -1377,6 +1377,24 @@
     "mtime": 1796732743.9794257,
     "seen": 1796732855.1677086,
     "ast_hash": "8d05574ddd132692c8e41e78b1deb61b",
+    "semantic_hash": ""
+  },
+  ".github/workflows/backup.yml": {
+    "mtime": 1796801345.7992449,
+    "seen": 1796801783.5055087,
+    "ast_hash": "723ebbe1c2e648861089ef262dc6bf9f",
+    "semantic_hash": ""
+  },
+  "core/management/commands/backup_archive.py": {
+    "mtime": 1796801364.038674,
+    "seen": 1796801783.505538,
+    "ast_hash": "15732f2484252136793a637313168fe0",
+    "semantic_hash": ""
+  },
+  "deploy/backup_stream.sh": {
+    "mtime": 1796801345.7869422,
+    "seen": 1796801783.505571,
+    "ast_hash": "4f42b2575d383c3736c6462bc3c73576",
     "semantic_hash": ""
   }
 }

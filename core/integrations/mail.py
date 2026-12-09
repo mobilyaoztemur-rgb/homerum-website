@@ -4,7 +4,7 @@ import logging
 from email.utils import formataddr, parseaddr
 
 from django.conf import settings
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 
 logger = logging.getLogger(__name__)
 
@@ -18,13 +18,21 @@ def from_address():
     return formataddr((integ.email_from_name or default_name, address))
 
 
-def send_site_mail(subject, body, recipients):
-    """Bildirim e-postası gönderir; hata siteyi durdurmaz. Başarılıysa True."""
+def send_site_mail(subject, body, recipients, reply_to=None):
+    """Bildirim e-postası gönderir; hata siteyi durdurmaz. Başarılıysa True.
+
+    reply_to: "Yanıtla" denince yanıtın gideceği adresler (ör. başvuranın e-postası)."""
     recipients = sorted({r for r in recipients if r})
     if not recipients:
         return False
     try:
-        send_mail(subject, body, from_address(), recipients)
+        EmailMessage(
+            subject=subject,
+            body=body,
+            from_email=from_address(),
+            to=recipients,
+            reply_to=[r for r in (reply_to or []) if r],
+        ).send()
         return True
     except Exception:
         logger.exception("E-posta gönderilemedi: %s", subject)
