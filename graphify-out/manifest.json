@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "core/admin.py": {
-    "mtime": 1796732784.1651578,
-    "seen": 1796732855.1676586,
-    "ast_hash": "98b7524b8045029b9891c16a817f368e",
+    "mtime": 1796797666.9692075,
+    "seen": 1796797782.4311428,
+    "ast_hash": "96c0a2591596e5c26b21b4a4de3f7e33",
     "semantic_hash": ""
   },
   "core/apps.py": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "core/templatetags/site_tags.py": {
-    "mtime": 1796716749.3256676,
-    "seen": 1796717722.2340066,
-    "ast_hash": "1fedc9990d253f54f077d1ca51d46e61",
+    "mtime": 1796797702.1375897,
+    "seen": 1796797782.4311728,
+    "ast_hash": "17ecdb5a7ff257038b8c37a42083ec49",
     "semantic_hash": ""
   },
   "core/tests.py": {
@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "homerum/settings.py": {
-    "mtime": 1796732784.1651578,
-    "seen": 1796732855.1677127,
-    "ast_hash": "78bcda42b7965358c71f9a21c9b6ae16",
+    "mtime": 1796797191.8919902,
+    "seen": 1796797212.4042692,
+    "ast_hash": "464138a7b5f96c9fb6b21d6c8a421c5a",
     "semantic_hash": ""
   },
   "homerum/urls.py": {
@@ -594,9 +594,9 @@
     "semantic_hash": ""
   },
   "static/css/site.css": {
-    "mtime": 1796722210.8910148,
-    "seen": 1796722369.0702925,
-    "ast_hash": "8191c05256f489fc0308c9b613b22761",
+    "mtime": 1796797760.8125405,
+    "seen": 1796797782.4312105,
+    "ast_hash": "d690f4469036e2db1acec7e512e5e918",
     "semantic_hash": ""
   },
   "static/js/consent.js": {
@@ -1152,9 +1152,9 @@
     "semantic_hash": ""
   },
   "core/integrations/mail.py": {
-    "mtime": 1796711488.8656974,
-    "seen": 1796712059.7213163,
-    "ast_hash": "a56c80b0ee91843682607ebf8209bd20",
+    "mtime": 1796797666.968203,
+    "seen": 1796797782.4311507,
+    "ast_hash": "3dabe2ed3c7b6514fc6652981c92cbb3",
     "semantic_hash": ""
   },
   "core/integrations/whatsapp.py": {
@@ -1254,9 +1254,9 @@
     "semantic_hash": ""
   },
   "tests/test_site.py": {
-    "mtime": 1796722155.5646057,
-    "seen": 1796722369.0703156,
-    "ast_hash": "a0b919ce34d2172150c5944b7a6a5179",
+    "mtime": 1796797714.13171,
+    "seen": 1796797782.4312289,
+    "ast_hash": "fc3dcaab8de14410f9fbd6e852f0786c",
     "semantic_hash": ""
   },
   "static/img/og-default.jpg": {
@@ -1308,9 +1308,9 @@
     "semantic_hash": ""
   },
   "deploy/ci_ssh_setup.sh": {
-    "mtime": 1796717351.8639772,
-    "seen": 1796717722.2340221,
-    "ast_hash": "d1c195f33e8158e42f2780cc11f7a3b9",
+    "mtime": 1796735225.645916,
+    "seen": 1796797212.40426,
+    "ast_hash": "52c3127a7eef02a72e96f058bbe477bf",
     "semantic_hash": ""
   },
   "deploy/ci_sync.sh": {

@@ -84,11 +84,11 @@
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
 .home-hero .homi, .page-hero .homi { view-transition-name: homi; }
-::view-transition-old(root) { animation: vt-out .18s var(--ease) both; }
-::view-transition-new(root) { animation: vt-in .32s var(--ease) both; }
-::view-transition-group(homi) { animation-duration: .45s; animation-timing-function: var(--ease); }
-@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+::view-transition-old(root) { animation: vt-out .08s linear both; }
+::view-transition-new(root) { animation: vt-in .16s var(--ease) both; }
+::view-transition-group(homi) { animation-duration: .28s; animation-timing-function: var(--ease); }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(4px); } }
 
 /* ---------- Temel ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -148,8 +148,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Üst menü ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--cream) 92%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
+  background: var(--cream);
   border-bottom: 2px solid transparent;
   transition: border-color .2s;
 }
@@ -242,8 +241,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Tek "imza" hareket: Homi sayfa açılınca selam verir */
 @media (prefers-reduced-motion: no-preference) {
-  .homi-spot .homi { animation: homi-hop .9s var(--ease) .15s both; transform-origin: 50% 100%; }
-  .homi-spot .bubble { animation: bubble-pop .45s var(--ease) .75s both; transform-origin: 10% 100%; }
+  .homi-spot .homi { animation: homi-hop .6s var(--ease) both; transform-origin: 50% 100%; }
+  .homi-spot .bubble { animation: bubble-pop .3s var(--ease) .35s both; transform-origin: 10% 100%; }
 }
 @keyframes homi-hop {
   0% { transform: translateY(24px) scale(.96, 1.04); }

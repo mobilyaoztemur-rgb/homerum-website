@@ -1,7 +1,7 @@
 """Site e-postaları: gönderen adı/adresi panelden (Entegrasyonlar) gelir."""
 
 import logging
-from email.utils import formataddr
+from email.utils import formataddr, parseaddr
 
 from django.conf import settings
 from django.core.mail import send_mail
@@ -13,8 +13,9 @@ def from_address():
     from core.models import Integrations
 
     integ = Integrations.load()
-    address = integ.email_from_address or settings.DEFAULT_FROM_EMAIL
-    return formataddr((integ.email_from_name, address)) if integ.email_from_name else address
+    default_name, default_address = parseaddr(settings.DEFAULT_FROM_EMAIL)
+    address = integ.email_from_address or default_address
+    return formataddr((integ.email_from_name or default_name, address))
 
 
 def send_site_mail(subject, body, recipients):
@@ -30,5 +31,12 @@ def send_site_mail(subject, body, recipients):
         return False
 
 
+def smtp_options():
+    """SMTP sunucusu girildiyse varsayılan gönderici ayarları, yoksa boş sözlük."""
+    mailer = getattr(settings, "MAILERS", {}).get("default", {})
+    options = mailer.get("OPTIONS", {})
+    return options if "smtp" in mailer.get("BACKEND", "") and options.get("host") else {}
+
+
 def smtp_configured():
-    return bool(getattr(settings, "EMAIL_HOST", "")) and "smtp" in settings.EMAIL_BACKEND
+    return bool(smtp_options())

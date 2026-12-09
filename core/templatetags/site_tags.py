@@ -1,6 +1,9 @@
+from pathlib import Path
 from urllib.parse import quote
 
 from django import template
+from django.contrib.staticfiles import finders
+from django.core.files import File
 from django.templatetags.static import static
 from django.utils.html import format_html
 
@@ -56,6 +59,30 @@ def campaign_whatsapp(site, campaign):
     return wa_url(site.whatsapp, f"Merhaba, \"{campaign.title}\" kampanyası hakkında bilgi almak istiyorum.")
 
 
+def _builtin_name(filename):
+    """homi/homi-ayakta.webp → "ayakta" (yerleşik pozlardan biriyse)."""
+    for name, path in HOMI_STATIC.items():
+        if Path(filename).name == Path(path).name:
+            return name
+    return None
+
+
+def _restore_builtin(image):
+    """Yerleşik poz dosyası yüklemeler klasöründe yoksa statik kopyadan geri koyar.
+
+    (Sunucuda migrate ayrı bir konteynerde çalıştığında dosyalar kaybolabiliyor.)"""
+    name = _builtin_name(image.name)
+    source = finders.find(HOMI_STATIC[name]) if name else None
+    if not source:
+        return False
+    try:
+        with open(source, "rb") as fh:
+            saved = image.storage.save(image.name, File(fh))
+    except OSError:
+        return False
+    return saved == image.name
+
+
 @register.simple_tag
 def homi_src(pose=None, fallback="ayakta"):
     """Poz kütüphanesindeki görsel; yoksa yerleşik ayakta/oturan Homi.
@@ -63,7 +90,9 @@ def homi_src(pose=None, fallback="ayakta"):
     pose: HomiPose nesnesi ya da "ayakta"/"oturan" adı."""
     image = getattr(pose, "image", None)
     if image:
-        return image.url
+        if image.storage.exists(image.name) or _restore_builtin(image):
+            return image.url
+        fallback = _builtin_name(image.name) or fallback
     name = pose if isinstance(pose, str) else fallback
     return static(HOMI_STATIC.get(name, HOMI_STATIC["ayakta"]))
 

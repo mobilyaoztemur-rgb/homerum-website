@@ -22,7 +22,7 @@ from dealers import turnstile
 from . import launch
 from .integrations import instagram, whatsapp
 from .integrations.http import ApiError
-from .integrations.mail import send_site_mail, smtp_configured
+from .integrations.mail import send_site_mail, smtp_configured, smtp_options
 from .models import HomeSection, HomiCharacter, HomiPose, InfoCard, InstagramPost, Integrations, LaunchTask, Page, SiteSettings, Stat
 
 # ---------------------------------------------------------------------------
@@ -459,7 +459,8 @@ class IntegrationsAdmin(ModelAdmin):
     @display(description="SMTP sunucusu")
     def smtp_state(self, obj):
         if smtp_configured():
-            return f"Bağlı: {settings.EMAIL_HOST}:{settings.EMAIL_PORT}"
+            options = smtp_options()
+            return f"Bağlı: {options['host']}:{options.get('port', '')}"
         return "Bağlı değil. Sunucudaki .env dosyasına EMAIL_HOST, EMAIL_HOST_USER ve EMAIL_HOST_PASSWORD girilmeli."
 
     @display(description="Bağlantıların durumu")

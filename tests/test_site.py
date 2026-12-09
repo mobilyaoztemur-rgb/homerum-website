@@ -356,3 +356,43 @@ class IntegrationTests(SeededTestCase):
 
         with self.assertRaises(ApiError):
             download("https://evil.example.com/x.jpg", allowed_hosts=("cdninstagram.com",))
+
+    def test_sender_address_from_settings_with_name(self):
+        from core.integrations.mail import from_address
+
+        integ = Integrations.load()
+        integ.email_from_name = "Homerum"
+        integ.email_from_address = ""
+        integ.save()
+        with self.settings(DEFAULT_FROM_EMAIL="Homerum Web <info@homicy.com>"):
+            self.assertEqual(from_address(), "Homerum <info@homicy.com>")
+
+    def test_smtp_status_reads_mailers(self):
+        from core.integrations.mail import smtp_configured
+
+        smtp = {"default": {"BACKEND": "django.core.mail.backends.smtp.EmailBackend", "OPTIONS": {"host": "mail.example.com"}}}
+        with self.settings(MAILERS=smtp):
+            self.assertTrue(smtp_configured())
+        with self.settings(MAILERS={"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}):
+            self.assertFalse(smtp_configured())
+
+
+class HomiImageTests(SeededTestCase):
+    def test_missing_builtin_pose_file_is_restored(self):
+        from core.models import HomiPose
+        from core.templatetags.site_tags import homi_src
+
+        pose = HomiPose.objects.filter(image__endswith="homi-ayakta.webp").first()
+        self.assertIsNotNone(pose)
+        storage = pose.image.storage
+        if storage.exists(pose.image.name):
+            storage.delete(pose.image.name)
+        self.assertEqual(homi_src(pose), pose.image.url)
+        self.assertTrue(storage.exists(pose.image.name))
+
+    def test_missing_custom_pose_falls_back_to_static(self):
+        from core.models import HomiPose
+        from core.templatetags.site_tags import homi_src
+
+        pose = HomiPose(name="Kayıp", image="homi/kayip.webp")
+        self.assertIn("/static/img/homi-ayakta", homi_src(pose))
